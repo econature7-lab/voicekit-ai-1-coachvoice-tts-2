@@ -16,7 +16,7 @@ function App() {
     <div style={{ maxWidth: '480px', margin: '0 auto', minHeight: '100vh' }}>
       {currentModule === 'home' && <Home onNavigate={handleNavigate} />}
       {currentModule === 'coach' && <CoachVoice onNavigate={handleNavigate} />}
-      {currentModule === 'vocal' && <VocalCoach onBack={() => handleNavigate('home')} />}
+      {currentModule === 'vocal' && <VocalCoach onNavigate={handleNavigate} />}
     </div>
   );
 }
