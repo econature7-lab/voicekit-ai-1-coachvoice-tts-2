@@ -104,7 +104,7 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
     setStep('demo');
     setIsFlashing(true);
     setTimeout(() => setIsFlashing(false), 600);
-    speak(phrase.text, { rate: 1.1, pitch: 0.85, volume: 1.0 });
+    speak(phrase.label, { rate: 1.1, pitch: 0.85, volume: 1.0 });
   };
 
   const handleRecord = async () => {
