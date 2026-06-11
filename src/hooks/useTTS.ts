@@ -11,36 +11,39 @@ export function useTTS() {
     return available;
   }, []);
 
-  // 가장 낮은 음 남성 한국어 목소리 선택
-  const getKoreanVoice = useCallback(() => {
-    let voiceList = window.speechSynthesis.getVoices();
-    if (voiceList.length === 0) voiceList = loadVoices();
-    // 남성 한국어 목소리 우선
-    const male = voiceList.find(
-      (v) => (v.lang.startsWith('ko') || v.lang === 'ko-KR') &&
-        (/male|남|man|heamale/i.test(v.name))
-    );
-    if (male) return male;
-    // 그냥 한국어 목소리
-    return voiceList.find((v) => v.lang.startsWith('ko') || v.lang === 'ko-KR') ?? null;
-  }, [loadVoices]);
+  // 선택된 URI로 목소리 찾기, 없으면 한국어 목소리 fallback
+  const resolveVoice = useCallback(
+    (voiceURI?: string): SpeechSynthesisVoice | null => {
+      const list = window.speechSynthesis.getVoices();
+      if (voiceURI) {
+        const found = list.find((v) => v.voiceURI === voiceURI);
+        if (found) return found;
+      }
+      // 남성 한국어 우선
+      const male = list.find(
+        (v) => v.lang.startsWith('ko') && /male|남|man/i.test(v.name),
+      );
+      if (male) return male;
+      // 그냥 한국어
+      return list.find((v) => v.lang.startsWith('ko')) ?? null;
+    },
+    [],
+  );
 
-  // 일반 TTS
+  // 일반 TTS (워밍업 단계 안내 등)
   const speak = useCallback(
-    (text: string, options?: { rate?: number; pitch?: number; volume?: number; voiceIndex?: number }) => {
+    (
+      text: string,
+      options?: { rate?: number; pitch?: number; volume?: number; voiceURI?: string },
+    ) => {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
 
       const utterance = new SpeechSynthesisUtterance(text);
       utteranceRef.current = utterance;
 
-      const voice = getKoreanVoice();
-      if (options?.voiceIndex !== undefined) {
-        const list = window.speechSynthesis.getVoices();
-        if (list[options.voiceIndex]) utterance.voice = list[options.voiceIndex];
-      } else if (voice) {
-        utterance.voice = voice;
-      }
+      const voice = resolveVoice(options?.voiceURI);
+      if (voice) utterance.voice = voice;
 
       utterance.rate = options?.rate ?? 1.0;
       utterance.pitch = options?.pitch ?? 1.0;
@@ -53,18 +56,16 @@ export function useTTS() {
 
       window.speechSynthesis.speak(utterance);
     },
-    [getKoreanVoice],
+    [resolveVoice],
   );
 
-  // 🎙️ 코치 드릴 외침 — 단어를 하나씩 끊어서 시합장 스타일로
+  // 🎙️ 코치 드릴 외침 — 단어를 끊어서 시합장 스타일 / voiceURI로 목소리 지정 가능
   const speakShout = useCallback(
-    (label: string) => {
+    (label: string, voiceURI?: string) => {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
 
-      const voice = getKoreanVoice();
-
-      // 단어 분리 후 각각 "펀치" 발화
+      const voice = resolveVoice(voiceURI);
       const clean = label.replace(/[!！？?。.]/g, '').trim();
       const words = clean.split(/\s+/);
 
@@ -82,28 +83,25 @@ export function useTTS() {
         const u = new SpeechSynthesisUtterance(word + '!');
         if (voice) u.voice = voice;
         u.lang = 'ko-KR';
-        u.pitch = 0;         // 바닥 피치 — 가장 묵직한 목소리
-        u.rate = 0.72;       // 태권도 사범처럼 느리고 강하게
+        u.pitch = 0;      // 바닥 피치 — 가장 묵직한 목소리
+        u.rate = 0.72;    // 태권도 사범처럼 느리고 강하게
         u.volume = 1.0;
 
         u.onend = () => {
           if (isLast) {
             setIsSpeaking(false);
           } else {
-            // 단어 사이 침묵 — 코치가 끊어치는 느낌
-            setTimeout(speakNext, 350);
+            setTimeout(speakNext, 350); // 끊어치는 침묵
           }
         };
-        u.onerror = () => {
-          setIsSpeaking(false);
-        };
+        u.onerror = () => setIsSpeaking(false);
 
         window.speechSynthesis.speak(u);
       };
 
       speakNext();
     },
-    [getKoreanVoice],
+    [resolveVoice],
   );
 
   const stop = useCallback(() => {

@@ -8,7 +8,6 @@ interface CoachVoiceProps {
   onNavigate: (module: Module) => void;
 }
 
-// 카테고리별 발성 코칭 노트
 const VOICE_NOTE: Record<string, string> = {
   '기본': '배에서 힘을 끌어올려 크고 또렷하게 외치세요',
   '공격': '공격적인 에너지로! 배에서 터뜨리듯 소리치세요',
@@ -24,6 +23,8 @@ const CAT_COLOR: Record<string, string> = {
 };
 
 type DrillStep = 'ready' | 'demo' | 'record' | 'feedback';
+
+const VOICE_STORAGE_KEY = 'voxy_coach_voice_uri';
 
 async function getAIFeedback(phrase: string, category: string, duration: number): Promise<string> {
   const apiKey = import.meta.env.VITE_CLAUDE_API_KEY;
@@ -61,7 +62,7 @@ async function getAIFeedback(phrase: string, category: string, duration: number)
 }
 
 export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
-  const { speakShout, stop, isSpeaking, loadVoices } = useTTS();
+  const { speakShout, stop, isSpeaking, voices, loadVoices } = useTTS();
   const { isRecording, audioUrl, duration, error, startRecording, stopRecording, clearRecording } = useRecorder();
 
   const [category, setCategory] = useState('전체');
@@ -71,15 +72,33 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
   const [feedback, setFeedback] = useState('');
   const [score, setScore] = useState<number | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showVoiceSettings, setShowVoiceSettings] = useState(false);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>('');
 
   useEffect(() => {
-    if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+    const saved = localStorage.getItem(VOICE_STORAGE_KEY) ?? '';
+    setSelectedVoiceURI(saved);
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
   }, [loadVoices]);
 
   const filtered = category === '전체' ? coachPhrases : coachPhrases.filter(p => p.category === category);
   const phrase = filtered[idx] ?? filtered[0];
   const color = phrase ? CAT_COLOR[phrase.category] ?? '#6C63FF' : '#6C63FF';
   const voiceNote = phrase ? VOICE_NOTE[phrase.category] ?? VOICE_NOTE['기본'] : '';
+
+  // 현재 선택된 목소리 표시 이름
+  const selectedVoice = voices.find(v => v.voiceURI === selectedVoiceURI);
+  const selectedVoiceName = selectedVoice?.name ?? '기본 (자동 선택)';
+
+  const handleSelectVoice = (uri: string) => {
+    setSelectedVoiceURI(uri);
+    localStorage.setItem(VOICE_STORAGE_KEY, uri);
+    // 바로 테스트
+    speakShout('준비', uri);
+  };
 
   const goTo = (newIdx: number) => {
     stop();
@@ -103,13 +122,11 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
   const handleDemo = () => {
     stop();
     setStep('demo');
-    // 화면 2번 번쩍 — 시합장 긴장감
     setIsFlashing(true);
     setTimeout(() => setIsFlashing(false), 250);
     setTimeout(() => setIsFlashing(true), 400);
     setTimeout(() => setIsFlashing(false), 700);
-    // 시합장 코치 스타일: 단어를 끊어 외침 + 매우 낮은 피치
-    speakShout(phrase.label);
+    speakShout(phrase.label, selectedVoiceURI || undefined);
   };
 
   const handleRecord = async () => {
@@ -134,19 +151,130 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
 
   if (!phrase) return null;
 
+  // 목소리 패널 — 한국어 우선, 그 다음 기타
+  const koreanVoices = voices.filter(v => v.lang.startsWith('ko'));
+  const otherVoices = voices.filter(v => !v.lang.startsWith('ko'));
+
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#0F0F1A' }}>
+
+      {/* 목소리 설정 오버레이 */}
+      {showVoiceSettings && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end"
+          style={{ background: 'rgba(0,0,0,0.7)' }}
+          onClick={() => setShowVoiceSettings(false)}>
+          <div className="rounded-t-3xl p-5 max-h-[75vh] overflow-y-auto"
+            style={{ background: '#1A1A2E', border: '1px solid rgba(255,255,255,0.1)' }}
+            onClick={e => e.stopPropagation()}>
+
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-bold text-white text-base">🎙️ 코치 목소리 선택</h3>
+              <button onClick={() => setShowVoiceSettings(false)}
+                className="w-8 h-8 rounded-full flex items-center justify-center"
+                style={{ background: 'rgba(255,255,255,0.1)', color: '#A8A8C0' }}>✕</button>
+            </div>
+
+            <p className="text-xs mb-3" style={{ color: '#A8A8C0' }}>
+              탭하면 바로 "준비!" 테스트 재생됩니다.
+            </p>
+
+            {/* 자동 선택 옵션 */}
+            <button onClick={() => handleSelectVoice('')}
+              className="w-full p-3 rounded-xl mb-2 text-left flex items-center gap-3"
+              style={{
+                background: !selectedVoiceURI ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.05)',
+                border: `1px solid ${!selectedVoiceURI ? '#6C63FF60' : 'transparent'}`,
+              }}>
+              <span className="text-lg">🤖</span>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-white">자동 선택</p>
+                <p className="text-xs" style={{ color: '#A8A8C0' }}>기기에서 최적 한국어 목소리</p>
+              </div>
+              {!selectedVoiceURI && <span style={{ color: '#6C63FF' }}>✓</span>}
+            </button>
+
+            {/* 한국어 목소리 */}
+            {koreanVoices.length > 0 && (
+              <>
+                <p className="text-xs font-semibold mt-3 mb-2" style={{ color: '#43D9AD' }}>
+                  🇰🇷 한국어 목소리 ({koreanVoices.length}개)
+                </p>
+                <div className="space-y-2">
+                  {koreanVoices.map(v => (
+                    <button key={v.voiceURI}
+                      onClick={() => handleSelectVoice(v.voiceURI)}
+                      className="w-full p-3 rounded-xl text-left flex items-center gap-3"
+                      style={{
+                        background: selectedVoiceURI === v.voiceURI ? 'rgba(67,217,173,0.15)' : 'rgba(255,255,255,0.04)',
+                        border: `1px solid ${selectedVoiceURI === v.voiceURI ? '#43D9AD50' : 'rgba(255,255,255,0.06)'}`,
+                      }}>
+                      <span className="text-lg">
+                        {/male|남|man/i.test(v.name) ? '👨' : /female|여|woman/i.test(v.name) ? '👩' : '🎙️'}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-white truncate">{v.name}</p>
+                        <p className="text-xs" style={{ color: '#A8A8C0' }}>{v.lang}</p>
+                      </div>
+                      {selectedVoiceURI === v.voiceURI && <span style={{ color: '#43D9AD' }}>✓</span>}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* 기타 목소리 (접힘) */}
+            {otherVoices.length > 0 && (
+              <>
+                <p className="text-xs font-semibold mt-4 mb-2" style={{ color: '#A8A8C0' }}>
+                  기타 ({otherVoices.length}개)
+                </p>
+                <div className="space-y-1.5">
+                  {otherVoices.slice(0, 8).map(v => (
+                    <button key={v.voiceURI}
+                      onClick={() => handleSelectVoice(v.voiceURI)}
+                      className="w-full p-2.5 rounded-xl text-left flex items-center gap-3"
+                      style={{
+                        background: selectedVoiceURI === v.voiceURI ? 'rgba(108,99,255,0.15)' : 'rgba(255,255,255,0.03)',
+                        border: `1px solid ${selectedVoiceURI === v.voiceURI ? '#6C63FF50' : 'transparent'}`,
+                      }}>
+                      <span className="text-base">🔊</span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs text-white truncate">{v.name}</p>
+                        <p className="text-xs" style={{ color: '#666' }}>{v.lang}</p>
+                      </div>
+                      {selectedVoiceURI === v.voiceURI && <span className="text-xs" style={{ color: '#6C63FF' }}>✓</span>}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {voices.length === 0 && (
+              <p className="text-center py-6 text-sm" style={{ color: '#A8A8C0' }}>
+                목소리를 불러오는 중...
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="glass px-4 pt-10 pb-3 flex-shrink-0">
         <div className="flex items-center gap-3 mb-3">
           <button onClick={() => onNavigate('home')}
             className="w-10 h-10 rounded-full flex items-center justify-center text-white"
             style={{ background: 'rgba(255,255,255,0.1)' }}>←</button>
-          <div>
+          <div className="flex-1 min-w-0">
             <h1 className="font-bold text-white text-lg">⚔️ Voxy Coach</h1>
-            <p className="text-xs" style={{ color: '#A8A8C0' }}>펜싱 코칭 드릴</p>
+            <p className="text-xs truncate" style={{ color: '#A8A8C0' }}>🎙️ {selectedVoiceName}</p>
           </div>
-          <span className="ml-auto text-xs px-2 py-1 rounded-full"
+          {/* 목소리 설정 버튼 */}
+          <button onClick={() => { loadVoices(); setShowVoiceSettings(true); }}
+            className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+            style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
+            <span className="text-base">⚙️</span>
+          </button>
+          <span className="text-xs px-2 py-1 rounded-full flex-shrink-0"
             style={{ background: `${color}22`, color }}>
             {idx + 1}/{filtered.length}
           </span>
@@ -171,26 +299,22 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
       <div className="flex-1 flex flex-col px-4 py-4 gap-4">
 
         {/* BIG phrase card */}
-        <div
-          className="rounded-3xl p-6 flex flex-col items-center justify-center text-center transition-all"
+        <div className="rounded-3xl p-6 flex flex-col items-center justify-center text-center transition-all"
           style={{
             background: isFlashing ? `${color}40` : `${color}12`,
             border: `2px solid ${color}${isFlashing ? 'CC' : '30'}`,
             boxShadow: isFlashing ? `0 0 40px ${color}60` : 'none',
             minHeight: '200px',
             transition: 'all 0.15s ease',
-          }}
-        >
+          }}>
           <div className="text-4xl mb-3">{phrase.icon}</div>
-          <div
-            className="font-black leading-none mb-3"
+          <div className="font-black leading-none mb-3"
             style={{
               fontSize: phrase.label.length <= 4 ? '64px' : phrase.label.length <= 8 ? '48px' : '36px',
               color: '#FFFFFF',
               textShadow: `0 0 30px ${color}80`,
               letterSpacing: '-0.02em',
-            }}
-          >
+            }}>
             {phrase.label}
           </div>
           <p className="text-sm leading-relaxed" style={{ color: '#A8A8C0', maxWidth: '280px' }}>
@@ -211,19 +335,13 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
         {/* Controls */}
         {step !== 'feedback' && (
           <div className="space-y-2.5">
-            {/* Demo button */}
-            <button
-              onClick={handleDemo}
-              disabled={isRecording}
+            <button onClick={handleDemo} disabled={isRecording}
               className="w-full py-4 rounded-2xl font-bold text-white text-base active:scale-95 transition-transform flex items-center justify-center gap-3"
               style={{
-                background: isSpeaking
-                  ? `linear-gradient(135deg,${color},#6C63FF)`
-                  : `${color}22`,
+                background: isSpeaking ? `linear-gradient(135deg,${color},#6C63FF)` : `${color}22`,
                 border: `1.5px solid ${color}60`,
                 color: isSpeaking ? 'white' : color,
-              }}
-            >
+              }}>
               {isSpeaking ? (
                 <>
                   <span className="flex gap-0.5">
@@ -232,14 +350,13 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
                         style={{ background: 'white', animationDelay: `${i*0.08}s` }} />
                     ))}
                   </span>
-                  코치 외치는 중... (탭하면 중지)
+                  코치 외치는 중...
                 </>
               ) : (
                 <>🔊 코치 시범 듣기</>
               )}
             </button>
 
-            {/* Record / Stop button */}
             {!isRecording ? (
               <button onClick={handleRecord}
                 className="w-full py-4 rounded-2xl font-bold text-white text-base active:scale-95 transition-transform"
@@ -273,9 +390,8 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
           <div className="space-y-3">
             {isAnalyzing ? (
               <div className="text-center py-8">
-                <div className="text-4xl mb-2" style={{ display: 'inline-block', animation: 'spin-slow 2s linear infinite' }}>🤖</div>
+                <div className="text-4xl mb-2">🤖</div>
                 <p className="text-white font-bold">AI 분석 중...</p>
-                <p className="text-xs mt-1" style={{ color: '#A8A8C0' }}>발성 피드백을 생성하고 있어요</p>
               </div>
             ) : (
               <>
@@ -283,31 +399,24 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
                   <div className="text-center py-3">
                     <span className="text-5xl font-black"
                       style={{
-                        background: score >= 80
-                          ? 'linear-gradient(135deg,#43D9AD,#6C63FF)'
-                          : 'linear-gradient(135deg,#FFB347,#FF6584)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                      }}>
-                      {score}점
-                    </span>
+                        background: score >= 80 ? 'linear-gradient(135deg,#43D9AD,#6C63FF)' : 'linear-gradient(135deg,#FFB347,#FF6584)',
+                        WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+                      }}>{score}점</span>
                     <span className="text-2xl ml-2">
                       {score >= 90 ? '🌟' : score >= 80 ? '✨' : score >= 70 ? '👍' : '💪'}
                     </span>
                   </div>
                 )}
-
                 <div className="p-4 rounded-2xl"
                   style={{ background: '#1A1A2E', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p className="text-xs font-bold mb-2" style={{ color: color }}>🤖 AI 발성 피드백</p>
-                  <div className="text-sm leading-relaxed whitespace-pre-wrap" style={{ color: '#D0D0E8' }}
+                  <p className="text-xs font-bold mb-2" style={{ color }}>🤖 AI 발성 피드백</p>
+                  <div className="text-sm leading-relaxed" style={{ color: '#D0D0E8' }}
                     dangerouslySetInnerHTML={{
                       __html: feedback
                         .replace(/\*\*(.*?)\*\*/g, '<strong style="color:white">$1</strong>')
                         .replace(/\n/g, '<br>')
                     }} />
                 </div>
-
                 {audioUrl && (
                   <div className="p-3 rounded-xl" style={{ background: '#1A1A2E' }}>
                     <p className="text-xs mb-1.5" style={{ color: '#A8A8C0' }}>🎵 내 녹음</p>
@@ -316,7 +425,6 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
                 )}
               </>
             )}
-
             <div className="flex gap-2">
               <button onClick={() => { clearRecording(); setFeedback(''); setScore(null); setStep('ready'); }}
                 className="flex-1 py-3 rounded-2xl font-semibold text-white active:scale-95"
@@ -332,7 +440,6 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
           </div>
         )}
 
-        {/* Prev / Next navigation */}
         {step !== 'feedback' && (
           <div className="flex gap-2 mt-auto">
             <button onClick={() => goTo(idx - 1)}
