@@ -1,0 +1,69 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Suno Logo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "Suno Logo" [ref=e5]
+    - link "Upgrade" [ref=e12] [cursor=pointer]:
+      - /url: /account?source=mobileTopBar
+      - generic [ref=e13]: Upgrade
+    - button "Search" [ref=e15] [cursor=pointer]:
+      - img [ref=e17]
+    - button "Notifications" [ref=e21] [cursor=pointer]:
+      - img [ref=e23]
+    - button "More from Suno" [ref=e26] [cursor=pointer]:
+      - img [ref=e28]
+  - generic [ref=e37]:
+    - generic [ref=e38]:
+      - generic [ref=e41]:
+        - generic [ref=e43]:
+          - 'link "Playbar: Title for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e44] [cursor=pointer]':
+            - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548
+            - 'img "Playbar: Cover image for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e45]'
+          - generic [ref=e46]:
+            - 'link "Playbar: Title for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e51] [cursor=pointer]':
+              - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548
+              - text: 꾸러기꿀잠 빗소리 오르골 자장가
+            - 'link "Playbar: Artist for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e52] [cursor=pointer]':
+              - /url: /@econature7
+              - generic [ref=e53]: econature7
+            - generic [ref=e54]:
+              - 'button "Playbar: Like" [ref=e56] [cursor=pointer]':
+                - img [ref=e58]
+              - 'link "Playbar: Comment" [ref=e61] [cursor=pointer]':
+                - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548?show_comments=true
+                - img [ref=e63]
+              - button "More menu contents" [ref=e68] [cursor=pointer]:
+                - img [ref=e70]
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - 'button "Playbar: Previous Song button" [ref=e75] [cursor=pointer]':
+              - img [ref=e77]
+            - 'button "Playbar: Play button" [ref=e80] [cursor=pointer]':
+              - img [ref=e82]
+            - 'button "Playbar: Next Song button" [ref=e85] [cursor=pointer]':
+              - img [ref=e87]
+          - generic [ref=e90]: 0:12 / 2:00
+      - generic [ref=e92]:
+        - generic:
+          - slider "Playback progress" [disabled]: "10"
+    - generic [ref=e98]:
+      - link "Hooks" [ref=e99] [cursor=pointer]:
+        - /url: /hooks
+        - img [ref=e101]
+      - link "Home" [ref=e106] [cursor=pointer]:
+        - /url: /
+        - img [ref=e108]
+      - link "Create" [ref=e113] [cursor=pointer]:
+        - /url: /create
+        - img [ref=e115]
+      - link "Library" [ref=e119] [cursor=pointer]:
+        - /url: /me
+        - img [ref=e121]
+      - link "Profile" [ref=e125] [cursor=pointer]:
+        - /url: /@econature7
+        - img "econature7" [ref=e126]
+  - alert [ref=e127]
+  - generic:
+    - region "Bottom notifications"
+  - generic:
+    - region "Top notifications"

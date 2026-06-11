@@ -1,0 +1,748 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Suno Logo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "Suno Logo" [ref=e5]
+    - button "Search" [active] [ref=e15] [cursor=pointer]:
+      - img [ref=e17]
+    - button "Notifications" [ref=e21] [cursor=pointer]:
+      - img [ref=e23]
+    - button "More from Suno" [ref=e26] [cursor=pointer]:
+      - img [ref=e28]
+  - generic [ref=e31]:
+    - generic [ref=e37]:
+      - generic [ref=e39]:
+        - img [ref=e40]
+        - textbox "Search for songs, playlists, creators, or genres" [ref=e43]
+      - generic [ref=e45]:
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - heading "직원 추천" [level=2] [ref=e88]
+            - link "See all" [ref=e89] [cursor=pointer]:
+              - /url: /playlist/990fd5fe-70d2-449b-8a4d-3cb0a7d3e805
+              - generic [ref=e90]:
+                - text: See all
+                - img [ref=e91]
+          - generic [ref=e95]:
+            - generic [ref=e98]:
+              - generic [ref=e100]:
+                - generic [ref=e101] [cursor=pointer]:
+                  - img "All speak for your life" [ref=e103]
+                  - generic [ref=e104]:
+                    - button "Play" [ref=e105]:
+                      - img [ref=e106]
+                    - button "More menu contents" [ref=e112]:
+                      - img [ref=e114]
+                - generic [ref=e117]:
+                  - generic [ref=e118]:
+                    - link "All speak for your life" [ref=e121] [cursor=pointer]:
+                      - /url: /song/156a8275-3583-4b1e-8866-db12b5bfda63
+                    - generic [ref=e123]: Studio
+                  - link "Darren mac" [ref=e125] [cursor=pointer]:
+                    - /url: /@dmacd
+                  - generic [ref=e126]:
+                    - button "346K" [ref=e127] [cursor=pointer]:
+                      - generic [ref=e128]:
+                        - img [ref=e129]
+                        - text: 346K
+                    - button "4.6K" [ref=e132] [cursor=pointer]:
+                      - generic [ref=e133]:
+                        - img [ref=e134]
+                        - text: 4.6K
+                    - link "907" [ref=e137] [cursor=pointer]:
+                      - /url: /song/156a8275-3583-4b1e-8866-db12b5bfda63?show_comments=true
+                      - generic [ref=e138]:
+                        - img [ref=e139]
+                        - text: "907"
+              - generic [ref=e143]:
+                - generic [ref=e144] [cursor=pointer]:
+                  - img "might clean the crib" [ref=e146]
+                  - generic [ref=e147]:
+                    - button "Play" [ref=e148]:
+                      - img [ref=e149]
+                    - generic [ref=e153]:
+                      - button "Remix" [ref=e154]:
+                        - img [ref=e156]
+                      - button "More menu contents" [ref=e160]:
+                        - img [ref=e162]
+                - generic [ref=e165]:
+                  - generic [ref=e166]:
+                    - link "might clean the crib" [ref=e169] [cursor=pointer]:
+                      - /url: /song/b372852d-c39e-4a5f-8117-d0c86b643e82
+                    - generic [ref=e171]: Studio
+                  - generic [ref=e172]:
+                    - link "itsumiii" [ref=e173] [cursor=pointer]:
+                      - /url: /@itsumiii
+                    - img "Verified" [ref=e174]:
+                      - img [ref=e176]
+                  - generic [ref=e179]:
+                    - button "47K" [ref=e180] [cursor=pointer]:
+                      - generic [ref=e181]:
+                        - img [ref=e182]
+                        - text: 47K
+                    - button "649" [ref=e185] [cursor=pointer]:
+                      - generic [ref=e186]:
+                        - img [ref=e187]
+                        - text: "649"
+                    - link "94" [ref=e190] [cursor=pointer]:
+                      - /url: /song/b372852d-c39e-4a5f-8117-d0c86b643e82?show_comments=true
+                      - generic [ref=e191]:
+                        - img [ref=e192]
+                        - text: "94"
+              - generic [ref=e196]:
+                - generic [ref=e197] [cursor=pointer]:
+                  - img "tensions v2" [ref=e199]
+                  - generic [ref=e200]:
+                    - button "Play" [ref=e201]:
+                      - img [ref=e202]
+                    - generic [ref=e206]:
+                      - button "Remix" [ref=e207]:
+                        - img [ref=e209]
+                      - button "More menu contents" [ref=e213]:
+                        - img [ref=e215]
+                - generic [ref=e218]:
+                  - generic [ref=e219]:
+                    - link "tensions v2" [ref=e222] [cursor=pointer]:
+                      - /url: /song/6a9bc006-45ca-4c79-ae5d-47ea408d7837
+                    - generic [ref=e223]: v5
+                  - link "VISOR ⊛" [ref=e225] [cursor=pointer]:
+                    - /url: /@visorss
+                  - generic [ref=e226]:
+                    - button "231K" [ref=e227] [cursor=pointer]:
+                      - generic [ref=e228]:
+                        - img [ref=e229]
+                        - text: 231K
+                    - button "4.3K" [ref=e232] [cursor=pointer]:
+                      - generic [ref=e233]:
+                        - img [ref=e234]
+                        - text: 4.3K
+                    - link "480" [ref=e237] [cursor=pointer]:
+                      - /url: /song/6a9bc006-45ca-4c79-ae5d-47ea408d7837?show_comments=true
+                      - generic [ref=e238]:
+                        - img [ref=e239]
+                        - text: "480"
+              - generic [ref=e243]:
+                - generic [ref=e244] [cursor=pointer]:
+                  - img "Falling Down" [ref=e246]
+                  - generic [ref=e247]:
+                    - button "Play" [ref=e248]:
+                      - img [ref=e249]
+                    - generic [ref=e253]:
+                      - button "Remix" [ref=e254]:
+                        - img [ref=e256]
+                      - button "More menu contents" [ref=e260]:
+                        - img [ref=e262]
+                - generic [ref=e265]:
+                  - generic [ref=e266]:
+                    - link "Falling Down" [ref=e269] [cursor=pointer]:
+                      - /url: /song/1c478427-5176-4e13-851d-cc0ec59a9651
+                    - generic [ref=e270]: v5
+                  - generic [ref=e271]:
+                    - link "hudson" [ref=e272] [cursor=pointer]:
+                      - /url: /@hudson2
+                    - img "Verified" [ref=e273]:
+                      - img [ref=e275]
+                    - text: ·
+                    - link "pain" [ref=e278] [cursor=pointer]:
+                      - /url: /voice/8b53d748-36c0-4712-b54b-a92196111064
+                  - generic [ref=e279]:
+                    - button "174K" [ref=e280] [cursor=pointer]:
+                      - generic [ref=e281]:
+                        - img [ref=e282]
+                        - text: 174K
+                    - button "3.5K" [ref=e285] [cursor=pointer]:
+                      - generic [ref=e286]:
+                        - img [ref=e287]
+                        - text: 3.5K
+                    - link "364" [ref=e290] [cursor=pointer]:
+                      - /url: /song/1c478427-5176-4e13-851d-cc0ec59a9651?show_comments=true
+                      - generic [ref=e291]:
+                        - img [ref=e292]
+                        - text: "364"
+              - generic [ref=e296]:
+                - generic [ref=e297] [cursor=pointer]:
+                  - img "stay with me" [ref=e299]
+                  - generic [ref=e300]:
+                    - button "Play" [ref=e301]:
+                      - img [ref=e302]
+                    - generic [ref=e306]:
+                      - button "Remix" [ref=e307]:
+                        - img [ref=e309]
+                      - button "More menu contents" [ref=e313]:
+                        - img [ref=e315]
+                - generic [ref=e318]:
+                  - generic [ref=e319]:
+                    - link "stay with me" [ref=e322] [cursor=pointer]:
+                      - /url: /song/2cfc56a0-505c-45f9-92fe-2f352bfb2c18
+                    - generic [ref=e323]: v4.5-all
+                  - link "melø" [ref=e325] [cursor=pointer]:
+                    - /url: /@cassette24
+                  - generic [ref=e326]:
+                    - button "131K" [ref=e327] [cursor=pointer]:
+                      - generic [ref=e328]:
+                        - img [ref=e329]
+                        - text: 131K
+                    - button "3.0K" [ref=e332] [cursor=pointer]:
+                      - generic [ref=e333]:
+                        - img [ref=e334]
+                        - text: 3.0K
+                    - link "287" [ref=e337] [cursor=pointer]:
+                      - /url: /song/2cfc56a0-505c-45f9-92fe-2f352bfb2c18?show_comments=true
+                      - generic [ref=e338]:
+                        - img [ref=e339]
+                        - text: "287"
+              - generic [ref=e343]:
+                - generic [ref=e344] [cursor=pointer]:
+                  - img "Run & Hide" [ref=e346]
+                  - generic [ref=e347]:
+                    - button "Play" [ref=e348]:
+                      - img [ref=e349]
+                    - button "More menu contents" [ref=e355]:
+                      - img [ref=e357]
+                - generic [ref=e360]:
+                  - generic [ref=e361]:
+                    - link "Run & Hide" [ref=e364] [cursor=pointer]:
+                      - /url: /song/d6070f87-10f2-4bd0-9013-5d02d550b860
+                    - generic [ref=e365]: v4.5-all
+                  - link "NaVy" [ref=e367] [cursor=pointer]:
+                    - /url: /@mercurialcadence316
+                  - generic [ref=e368]:
+                    - button "78K" [ref=e369] [cursor=pointer]:
+                      - generic [ref=e370]:
+                        - img [ref=e371]
+                        - text: 78K
+                    - button "2.1K" [ref=e374] [cursor=pointer]:
+                      - generic [ref=e375]:
+                        - img [ref=e376]
+                        - text: 2.1K
+                    - link "194" [ref=e379] [cursor=pointer]:
+                      - /url: /song/d6070f87-10f2-4bd0-9013-5d02d550b860?show_comments=true
+                      - generic [ref=e380]:
+                        - img [ref=e381]
+                        - text: "194"
+              - generic [ref=e385]:
+                - generic [ref=e386] [cursor=pointer]:
+                  - img "Onion" [ref=e388]
+                  - generic [ref=e389]:
+                    - button "Play" [ref=e390]:
+                      - img [ref=e391]
+                    - generic [ref=e395]:
+                      - button "Remix" [ref=e396]:
+                        - img [ref=e398]
+                      - button "More menu contents" [ref=e402]:
+                        - img [ref=e404]
+                - generic [ref=e407]:
+                  - generic [ref=e408]:
+                    - link "Onion" [ref=e411] [cursor=pointer]:
+                      - /url: /song/d9a726c4-3529-43dd-b68d-84ddf3df1342
+                    - generic [ref=e412]: v5
+                  - link "Trazoc" [ref=e414] [cursor=pointer]:
+                    - /url: /@trazoc
+                  - generic [ref=e415]:
+                    - button "82K" [ref=e416] [cursor=pointer]:
+                      - generic [ref=e417]:
+                        - img [ref=e418]
+                        - text: 82K
+                    - button "1.4K" [ref=e421] [cursor=pointer]:
+                      - generic [ref=e422]:
+                        - img [ref=e423]
+                        - text: 1.4K
+                    - link "131" [ref=e426] [cursor=pointer]:
+                      - /url: /song/d9a726c4-3529-43dd-b68d-84ddf3df1342?show_comments=true
+                      - generic [ref=e427]:
+                        - img [ref=e428]
+                        - text: "131"
+              - generic [ref=e432]:
+                - generic [ref=e433] [cursor=pointer]:
+                  - img "Cosmic Déjà Vu" [ref=e435]
+                  - generic [ref=e436]:
+                    - button "Play" [ref=e437]:
+                      - img [ref=e438]
+                    - generic [ref=e442]:
+                      - button "Remix" [ref=e443]:
+                        - img [ref=e445]
+                      - button "More menu contents" [ref=e449]:
+                        - img [ref=e451]
+                - generic [ref=e454]:
+                  - generic [ref=e455]:
+                    - link "Cosmic Déjà Vu" [ref=e458] [cursor=pointer]:
+                      - /url: /song/09e2ac28-799c-459a-8423-8ba6ee04feb6
+                    - generic [ref=e459]: v5.5
+                  - link "Dream Relic" [ref=e461] [cursor=pointer]:
+                    - /url: /@dreamrelic
+                  - generic [ref=e462]:
+                    - button "735K" [ref=e463] [cursor=pointer]:
+                      - generic [ref=e464]:
+                        - img [ref=e465]
+                        - text: 735K
+                    - button "13K" [ref=e468] [cursor=pointer]:
+                      - generic [ref=e469]:
+                        - img [ref=e470]
+                        - text: 13K
+                    - link "1.5K" [ref=e473] [cursor=pointer]:
+                      - /url: /song/09e2ac28-799c-459a-8423-8ba6ee04feb6?show_comments=true
+                      - generic [ref=e474]:
+                        - img [ref=e475]
+                        - text: 1.5K
+              - generic [ref=e479]:
+                - generic [ref=e480] [cursor=pointer]:
+                  - img "Out Yo Head - Remix" [ref=e482]
+                  - generic [ref=e483]:
+                    - button "Play" [ref=e484]:
+                      - img [ref=e485]
+                    - generic [ref=e489]:
+                      - button "Remix" [ref=e490]:
+                        - img [ref=e492]
+                      - button "More menu contents" [ref=e496]:
+                        - img [ref=e498]
+                - generic [ref=e501]:
+                  - generic [ref=e502]:
+                    - link "Out Yo Head - Remix" [ref=e505] [cursor=pointer]:
+                      - /url: /song/9a21c7f0-eba1-4782-8b81-e92a041e0746
+                    - generic [ref=e506]: v5.5
+                  - link "Gallis" [ref=e508] [cursor=pointer]:
+                    - /url: /@gallis
+                  - generic [ref=e509]:
+                    - button "357K" [ref=e510] [cursor=pointer]:
+                      - generic [ref=e511]:
+                        - img [ref=e512]
+                        - text: 357K
+                    - button "8.3K" [ref=e515] [cursor=pointer]:
+                      - generic [ref=e516]:
+                        - img [ref=e517]
+                        - text: 8.3K
+                    - link "693" [ref=e520] [cursor=pointer]:
+                      - /url: /song/9a21c7f0-eba1-4782-8b81-e92a041e0746?show_comments=true
+                      - generic [ref=e521]:
+                        - img [ref=e522]
+                        - text: "693"
+              - generic [ref=e526]:
+                - generic [ref=e527] [cursor=pointer]:
+                  - img "The Questions" [ref=e529]
+                  - generic [ref=e530]:
+                    - button "Play" [ref=e531]:
+                      - img [ref=e532]
+                    - generic [ref=e536]:
+                      - button "Remix" [ref=e537]:
+                        - img [ref=e539]
+                      - button "More menu contents" [ref=e543]:
+                        - img [ref=e545]
+                - generic [ref=e548]:
+                  - generic [ref=e549]:
+                    - link "The Questions" [ref=e552] [cursor=pointer]:
+                      - /url: /song/9c6cb532-415a-4ea8-9a0b-696cb9673f6e
+                    - generic [ref=e553]: v4.5-all
+                  - link "Alejopastran" [ref=e555] [cursor=pointer]:
+                    - /url: /@alejopastran
+                  - generic [ref=e556]:
+                    - button "256K" [ref=e557] [cursor=pointer]:
+                      - generic [ref=e558]:
+                        - img [ref=e559]
+                        - text: 256K
+                    - button "3.9K" [ref=e562] [cursor=pointer]:
+                      - generic [ref=e563]:
+                        - img [ref=e564]
+                        - text: 3.9K
+                    - link "342" [ref=e567] [cursor=pointer]:
+                      - /url: /song/9c6cb532-415a-4ea8-9a0b-696cb9673f6e?show_comments=true
+                      - generic [ref=e568]:
+                        - img [ref=e569]
+                        - text: "342"
+            - generic:
+              - button "Previous":
+                - generic:
+                  - img
+            - button "Next" [disabled] [ref=e573] [cursor=pointer]:
+              - img [ref=e575]
+        - generic [ref=e579]:
+          - generic [ref=e580]:
+            - heading "Best of v5.5" [level=2] [ref=e582]
+            - link "See all" [ref=e583] [cursor=pointer]:
+              - /url: /playlist/3338b2fc-ff37-4a59-a2c5-3f09781a99e2
+              - generic [ref=e584]:
+                - text: See all
+                - img [ref=e585]
+          - generic [ref=e589]:
+            - generic [ref=e592]:
+              - generic [ref=e594]:
+                - generic [ref=e595] [cursor=pointer]:
+                  - img "Puzzle Me Whole" [ref=e597]
+                  - generic [ref=e598]:
+                    - button "Play" [ref=e599]:
+                      - img [ref=e600]
+                    - generic [ref=e604]:
+                      - button "Remix" [ref=e605]:
+                        - img [ref=e607]
+                      - button "More menu contents" [ref=e611]:
+                        - img [ref=e613]
+                - generic [ref=e616]:
+                  - generic [ref=e617]:
+                    - link "Puzzle Me Whole" [ref=e620] [cursor=pointer]:
+                      - /url: /song/5312e3e0-bafa-4ac9-96d2-407e11be1164
+                    - generic [ref=e621]: v5.5
+                  - link "trixycreatrix" [ref=e623] [cursor=pointer]:
+                    - /url: /@trixycreatrix
+                  - generic [ref=e624]:
+                    - button "252K" [ref=e625] [cursor=pointer]:
+                      - generic [ref=e626]:
+                        - img [ref=e627]
+                        - text: 252K
+                    - button "3.9K" [ref=e630] [cursor=pointer]:
+                      - generic [ref=e631]:
+                        - img [ref=e632]
+                        - text: 3.9K
+                    - link "365" [ref=e635] [cursor=pointer]:
+                      - /url: /song/5312e3e0-bafa-4ac9-96d2-407e11be1164?show_comments=true
+                      - generic [ref=e636]:
+                        - img [ref=e637]
+                        - text: "365"
+              - generic [ref=e641]:
+                - generic [ref=e642] [cursor=pointer]:
+                  - img "너의 곁에는 내가 항상 있을게(2015)/강세민" [ref=e644]
+                  - generic [ref=e645]:
+                    - button "Play" [ref=e646]:
+                      - img [ref=e647]
+                    - generic [ref=e651]:
+                      - button "Remix" [ref=e652]:
+                        - img [ref=e654]
+                      - button "More menu contents" [ref=e658]:
+                        - img [ref=e660]
+                - generic [ref=e663]:
+                  - generic [ref=e664]:
+                    - link "너의 곁에는 내가 항상 있을게(2015)/강세민" [ref=e667] [cursor=pointer]:
+                      - /url: /song/4056b724-a380-4ad0-858f-033f7c2c7a9a
+                    - generic [ref=e668]: v5.5
+                  - link "Sunlion" [ref=e670] [cursor=pointer]:
+                    - /url: /@sunlion13
+                  - generic [ref=e671]:
+                    - button "139K" [ref=e672] [cursor=pointer]:
+                      - generic [ref=e673]:
+                        - img [ref=e674]
+                        - text: 139K
+                    - button "2.6K" [ref=e677] [cursor=pointer]:
+                      - generic [ref=e678]:
+                        - img [ref=e679]
+                        - text: 2.6K
+                    - link "196" [ref=e682] [cursor=pointer]:
+                      - /url: /song/4056b724-a380-4ad0-858f-033f7c2c7a9a?show_comments=true
+                      - generic [ref=e683]:
+                        - img [ref=e684]
+                        - text: "196"
+              - generic [ref=e688]:
+                - generic [ref=e689] [cursor=pointer]:
+                  - img "You feel it all" [ref=e691]
+                  - generic [ref=e692]:
+                    - button "Play" [ref=e693]:
+                      - img [ref=e694]
+                    - generic [ref=e698]:
+                      - button "Remix" [ref=e699]:
+                        - img [ref=e701]
+                      - button "More menu contents" [ref=e705]:
+                        - img [ref=e707]
+                - generic [ref=e710]:
+                  - generic [ref=e711]:
+                    - link "You feel it all" [ref=e714] [cursor=pointer]:
+                      - /url: /song/32e316de-6eb5-4ac4-b070-1b618296cf8d
+                    - generic [ref=e715]: v5.5
+                  - link "NH" [ref=e717] [cursor=pointer]:
+                    - /url: /@selferasure
+                  - generic [ref=e718]:
+                    - button "101K" [ref=e719] [cursor=pointer]:
+                      - generic [ref=e720]:
+                        - img [ref=e721]
+                        - text: 101K
+                    - button "2.0K" [ref=e724] [cursor=pointer]:
+                      - generic [ref=e725]:
+                        - img [ref=e726]
+                        - text: 2.0K
+                    - link "169" [ref=e729] [cursor=pointer]:
+                      - /url: /song/32e316de-6eb5-4ac4-b070-1b618296cf8d?show_comments=true
+                      - generic [ref=e730]:
+                        - img [ref=e731]
+                        - text: "169"
+              - generic [ref=e735]:
+                - generic [ref=e736] [cursor=pointer]:
+                  - img "Just friends" [ref=e738]
+                  - generic [ref=e739]:
+                    - button "Play" [ref=e740]:
+                      - img [ref=e741]
+                    - button "More menu contents" [ref=e747]:
+                      - img [ref=e749]
+                - generic [ref=e752]:
+                  - generic [ref=e753]:
+                    - link "Just friends" [ref=e756] [cursor=pointer]:
+                      - /url: /song/36092cfd-0187-415c-8cd1-f38ef2e6b6df
+                    - generic [ref=e757]: v5.5
+                  - generic [ref=e758]:
+                    - link "NUKIM" [ref=e759] [cursor=pointer]:
+                      - /url: /@nukim26
+                    - text: ·
+                    - link "Female 1" [ref=e760] [cursor=pointer]:
+                      - /url: /voice/c7e86dd0-4b30-43ae-9694-e2b01da99071
+                  - generic [ref=e761]:
+                    - button "97K" [ref=e762] [cursor=pointer]:
+                      - generic [ref=e763]:
+                        - img [ref=e764]
+                        - text: 97K
+                    - button "2.0K" [ref=e767] [cursor=pointer]:
+                      - generic [ref=e768]:
+                        - img [ref=e769]
+                        - text: 2.0K
+                    - link "185" [ref=e772] [cursor=pointer]:
+                      - /url: /song/36092cfd-0187-415c-8cd1-f38ef2e6b6df?show_comments=true
+                      - generic [ref=e773]:
+                        - img [ref=e774]
+                        - text: "185"
+              - generic [ref=e778]:
+                - generic [ref=e779] [cursor=pointer]:
+                  - img "American Graffiti" [ref=e781]
+                  - generic [ref=e782]:
+                    - button "Play" [ref=e783]:
+                      - img [ref=e784]
+                    - generic [ref=e788]:
+                      - button "Remix" [ref=e789]:
+                        - img [ref=e791]
+                      - button "More menu contents" [ref=e795]:
+                        - img [ref=e797]
+                - generic [ref=e800]:
+                  - generic [ref=e801]:
+                    - link "American Graffiti" [ref=e804] [cursor=pointer]:
+                      - /url: /song/5e4744ef-1679-483a-bba3-70c097cb96e1
+                    - generic [ref=e805]: v5.5
+                  - link "Kreamy" [ref=e807] [cursor=pointer]:
+                    - /url: /@somuchkreamy
+                  - generic [ref=e808]:
+                    - button "167K" [ref=e809] [cursor=pointer]:
+                      - generic [ref=e810]:
+                        - img [ref=e811]
+                        - text: 167K
+                    - button "3.4K" [ref=e814] [cursor=pointer]:
+                      - generic [ref=e815]:
+                        - img [ref=e816]
+                        - text: 3.4K
+                    - link "227" [ref=e819] [cursor=pointer]:
+                      - /url: /song/5e4744ef-1679-483a-bba3-70c097cb96e1?show_comments=true
+                      - generic [ref=e820]:
+                        - img [ref=e821]
+                        - text: "227"
+              - generic [ref=e825]:
+                - generic [ref=e826] [cursor=pointer]:
+                  - img "Boom!" [ref=e828]
+                  - generic [ref=e829]:
+                    - button "Play" [ref=e830]:
+                      - img [ref=e831]
+                    - generic [ref=e835]:
+                      - button "Remix" [ref=e836]:
+                        - img [ref=e838]
+                      - button "More menu contents" [ref=e842]:
+                        - img [ref=e844]
+                - generic [ref=e847]:
+                  - generic [ref=e848]:
+                    - link "Boom!" [ref=e851] [cursor=pointer]:
+                      - /url: /song/6e08d4b6-4edb-4adb-81f6-7c1ddd6e3d59
+                    - generic [ref=e852]: v5.5
+                  - link "⊹ 𓈒 MAI ๋ ⁺" [ref=e854] [cursor=pointer]:
+                    - /url: /@itsalwaysmagi
+                  - generic [ref=e855]:
+                    - button "220K" [ref=e856] [cursor=pointer]:
+                      - generic [ref=e857]:
+                        - img [ref=e858]
+                        - text: 220K
+                    - button "3.3K" [ref=e861] [cursor=pointer]:
+                      - generic [ref=e862]:
+                        - img [ref=e863]
+                        - text: 3.3K
+                    - link "232" [ref=e866] [cursor=pointer]:
+                      - /url: /song/6e08d4b6-4edb-4adb-81f6-7c1ddd6e3d59?show_comments=true
+                      - generic [ref=e867]:
+                        - img [ref=e868]
+                        - text: "232"
+              - generic [ref=e872]:
+                - generic [ref=e873] [cursor=pointer]:
+                  - img "annihilation" [ref=e875]
+                  - generic [ref=e876]:
+                    - button "Play" [ref=e877]:
+                      - img [ref=e878]
+                    - generic [ref=e882]:
+                      - button "Remix" [ref=e883]:
+                        - img [ref=e885]
+                      - button "More menu contents" [ref=e889]:
+                        - img [ref=e891]
+                - generic [ref=e894]:
+                  - generic [ref=e895]:
+                    - link "annihilation" [ref=e898] [cursor=pointer]:
+                      - /url: /song/c4dcdecb-dac6-4dad-9cd1-3f54244dacf0
+                    - generic [ref=e899]: v5.5
+                  - generic [ref=e900]:
+                    - link "sonoa" [ref=e901] [cursor=pointer]:
+                      - /url: /@sonoa
+                    - img "Verified" [ref=e902]:
+                      - img [ref=e904]
+                  - generic [ref=e907]:
+                    - button "402K" [ref=e908] [cursor=pointer]:
+                      - generic [ref=e909]:
+                        - img [ref=e910]
+                        - text: 402K
+                    - button "5.7K" [ref=e913] [cursor=pointer]:
+                      - generic [ref=e914]:
+                        - img [ref=e915]
+                        - text: 5.7K
+                    - link "496" [ref=e918] [cursor=pointer]:
+                      - /url: /song/c4dcdecb-dac6-4dad-9cd1-3f54244dacf0?show_comments=true
+                      - generic [ref=e919]:
+                        - img [ref=e920]
+                        - text: "496"
+              - generic [ref=e924]:
+                - generic [ref=e925] [cursor=pointer]:
+                  - img "Liquid Gold" [ref=e927]
+                  - generic [ref=e928]:
+                    - button "Play" [ref=e929]:
+                      - img [ref=e930]
+                    - button "More menu contents" [ref=e936]:
+                      - img [ref=e938]
+                - generic [ref=e941]:
+                  - generic [ref=e942]:
+                    - link "Liquid Gold" [ref=e945] [cursor=pointer]:
+                      - /url: /song/37511ec6-a083-4bbb-9f68-2290e6992737
+                    - generic [ref=e946]: v5.5
+                  - link "Velvet Claw" [ref=e948] [cursor=pointer]:
+                    - /url: /@velvetclaw
+                  - generic [ref=e949]:
+                    - button "518K" [ref=e950] [cursor=pointer]:
+                      - generic [ref=e951]:
+                        - img [ref=e952]
+                        - text: 518K
+                    - button "9.2K" [ref=e955] [cursor=pointer]:
+                      - generic [ref=e956]:
+                        - img [ref=e957]
+                        - text: 9.2K
+                    - link "780" [ref=e960] [cursor=pointer]:
+                      - /url: /song/37511ec6-a083-4bbb-9f68-2290e6992737?show_comments=true
+                      - generic [ref=e961]:
+                        - img [ref=e962]
+                        - text: "780"
+              - generic [ref=e966]:
+                - generic [ref=e967] [cursor=pointer]:
+                  - img "Mulholland v1" [ref=e969]
+                  - generic [ref=e970]:
+                    - button "Play" [ref=e971]:
+                      - img [ref=e972]
+                    - generic [ref=e976]:
+                      - button "Remix" [ref=e977]:
+                        - img [ref=e979]
+                      - button "More menu contents" [ref=e983]:
+                        - img [ref=e985]
+                - generic [ref=e988]:
+                  - generic [ref=e989]:
+                    - link "Mulholland v1" [ref=e992] [cursor=pointer]:
+                      - /url: /song/919ec850-168b-46f9-82ed-e4e2fb17493b
+                    - generic [ref=e993]: v5.5
+                  - link "Abe" [ref=e995] [cursor=pointer]:
+                    - /url: /@abesux
+                  - generic [ref=e996]:
+                    - button "335K" [ref=e997] [cursor=pointer]:
+                      - generic [ref=e998]:
+                        - img [ref=e999]
+                        - text: 335K
+                    - button "5.6K" [ref=e1002] [cursor=pointer]:
+                      - generic [ref=e1003]:
+                        - img [ref=e1004]
+                        - text: 5.6K
+                    - link "399" [ref=e1007] [cursor=pointer]:
+                      - /url: /song/919ec850-168b-46f9-82ed-e4e2fb17493b?show_comments=true
+                      - generic [ref=e1008]:
+                        - img [ref=e1009]
+                        - text: "399"
+              - generic [ref=e1013]:
+                - generic [ref=e1014] [cursor=pointer]:
+                  - img "Falling Through the Sky" [ref=e1016]
+                  - generic [ref=e1017]:
+                    - button "Play" [ref=e1018]:
+                      - img [ref=e1019]
+                    - generic [ref=e1023]:
+                      - button "Remix" [ref=e1024]:
+                        - img [ref=e1026]
+                      - button "More menu contents" [ref=e1030]:
+                        - img [ref=e1032]
+                - generic [ref=e1035]:
+                  - generic [ref=e1036]:
+                    - link "Falling Through the Sky" [ref=e1039] [cursor=pointer]:
+                      - /url: /song/cc4fc510-1626-4c7e-85fb-de1b37f09e74
+                    - generic [ref=e1040]: v5.5
+                  - link "Jaiden Dismantled" [ref=e1042] [cursor=pointer]:
+                    - /url: /@jaidendismantled
+                  - generic [ref=e1043]:
+                    - button "652K" [ref=e1044] [cursor=pointer]:
+                      - generic [ref=e1045]:
+                        - img [ref=e1046]
+                        - text: 652K
+                    - button "9.0K" [ref=e1049] [cursor=pointer]:
+                      - generic [ref=e1050]:
+                        - img [ref=e1051]
+                        - text: 9.0K
+                    - link "767" [ref=e1054] [cursor=pointer]:
+                      - /url: /song/cc4fc510-1626-4c7e-85fb-de1b37f09e74?show_comments=true
+                      - generic [ref=e1055]:
+                        - img [ref=e1056]
+                        - text: "767"
+            - generic:
+              - button "Previous":
+                - generic:
+                  - img
+            - button "Next" [disabled] [ref=e1060] [cursor=pointer]:
+              - img [ref=e1062]
+    - generic [ref=e52]:
+      - generic [ref=e1065]:
+        - generic [ref=e1068]:
+          - generic [ref=e1070]:
+            - 'link "Playbar: Title for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e1071] [cursor=pointer]':
+              - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548
+              - 'img "Playbar: Cover image for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e1072]'
+            - generic [ref=e1073]:
+              - 'link "Playbar: Title for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e1078] [cursor=pointer]':
+                - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548
+                - text: 꾸러기꿀잠 빗소리 오르골 자장가
+              - 'link "Playbar: Artist for 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e1079] [cursor=pointer]':
+                - /url: /@econature7
+                - generic [ref=e1080]: econature7
+              - generic [ref=e1081]:
+                - 'button "Playbar: Like" [ref=e1083] [cursor=pointer]':
+                  - img [ref=e1085]
+                - 'link "Playbar: Comment" [ref=e1088] [cursor=pointer]':
+                  - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548?show_comments=true
+                  - img [ref=e1090]
+                - button "More menu contents" [ref=e1095] [cursor=pointer]:
+                  - img [ref=e1097]
+          - generic [ref=e1100]:
+            - generic [ref=e1101]:
+              - 'button "Playbar: Previous Song button" [ref=e1102] [cursor=pointer]':
+                - img [ref=e1104]
+              - 'button "Playbar: Play button" [ref=e1107] [cursor=pointer]':
+                - img [ref=e1109]
+              - 'button "Playbar: Next Song button" [ref=e1112] [cursor=pointer]':
+                - img [ref=e1114]
+            - generic [ref=e1117]: 0:12 / 2:00
+        - generic [ref=e1119]:
+          - generic:
+            - slider "Playback progress" [disabled]: "10"
+      - generic [ref=e54]:
+        - link "Hooks" [ref=e55] [cursor=pointer]:
+          - /url: /hooks
+          - img [ref=e57]
+        - link "Home" [ref=e62] [cursor=pointer]:
+          - /url: /
+          - img [ref=e64]
+        - link "Create" [ref=e69] [cursor=pointer]:
+          - /url: /create
+          - img [ref=e71]
+        - link "Library" [ref=e75] [cursor=pointer]:
+          - /url: /me
+          - img [ref=e77]
+        - link "Profile" [ref=e81] [cursor=pointer]:
+          - /url: /@econature7
+          - img "econature7" [ref=e82]
+  - alert [ref=e83]
+  - generic:
+    - region "Bottom notifications"
+  - generic:
+    - region "Top notifications"

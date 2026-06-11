@@ -1,0 +1,475 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "가이드" [active] [ref=e9] [cursor=pointer]:
+            - generic [ref=e12]:
+              - img
+          - generic [ref=e13]:
+            - link "YouTube 홈" [ref=e14] [cursor=pointer]:
+              - /url: /
+              - generic [ref=e19]:
+                - img
+            - generic [ref=e20]: KR
+          - button "탐색 건너뛰기" [ref=e24] [cursor=pointer]:
+            - generic [ref=e25]: 탐색 건너뛰기
+        - generic [ref=e29]:
+          - search [ref=e30]:
+            - generic [ref=e31]:
+              - generic [ref=e32]:
+                - combobox "검색" [expanded] [ref=e34]: 밤편지 TJ노래방 instrumental
+                - button [ref=e37] [cursor=pointer]
+                - button "검색어 삭제" [ref=e39] [cursor=pointer]:
+                  - generic [ref=e42]:
+                    - img
+              - button "Search" [ref=e46] [cursor=pointer]:
+                - generic [ref=e49]:
+                  - img
+          - generic [ref=e51]:
+            - button "음성으로 검색" [ref=e53] [cursor=pointer]
+            - tooltip "tooltip"
+        - generic [ref=e60]:
+          - button "만들기" [ref=e63] [cursor=pointer]:
+            - generic [ref=e66]: 만들기
+          - generic [ref=e70]:
+            - button "알림" [ref=e72] [cursor=pointer]
+            - tooltip "tooltip"
+          - button "계정 메뉴" [ref=e78]:
+            - img "아바타 이미지" [ref=e80] [cursor=pointer]
+    - main [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e85]:
+          - generic [ref=e88]:
+            - tablist [ref=e90]:
+              - tab "전체" [selected] [ref=e94] [cursor=pointer]:
+                - generic [ref=e96]: 전체
+              - tab "Shorts" [ref=e103] [cursor=pointer]:
+                - generic [ref=e105]: Shorts
+              - tab "시청하지 않음" [ref=e112] [cursor=pointer]:
+                - generic [ref=e114]: 시청하지 않음
+              - tab "감상한 동영상" [ref=e121] [cursor=pointer]:
+                - generic [ref=e123]: 감상한 동영상
+              - tab "동영상" [ref=e130] [cursor=pointer]:
+                - generic [ref=e132]: 동영상
+              - tab "최근에 업로드된 동영상" [ref=e139] [cursor=pointer]:
+                - generic [ref=e141]: 최근에 업로드된 동영상
+              - tab "라이브" [ref=e148] [cursor=pointer]:
+                - generic [ref=e150]: 라이브
+            - button "다음" [ref=e158] [cursor=pointer]
+          - generic [ref=e165]:
+            - button "검색 필터" [ref=e167] [cursor=pointer]:
+              - generic [ref=e168]: 필터
+            - tooltip "tooltip"
+        - generic [ref=e179]:
+          - generic [ref=e188] [cursor=pointer]:
+            - link [ref=e189]:
+              - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CFz0-fgMqaurPIay5rfcP8ImkiQmFqOLThwHa3P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEuAJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypQnFndyK8MUBC921F6rZBE-tjotXvYHZ-KT5QxFh3llhRcOzJyhyM7Ighbatb2Msh0m6IV6wK6OHCx_kYbH-ijoGau8h3HCIBZvk-4VWkgUICBN4o4C_rRygBqEBgAfcg4KSHIgHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAfVzhuoB77ZsQKoB6vFG6gHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLMWNVSUFMY0dIbjCoCAGwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRRodHRwczovL2NoYXRncHQuY29tL7EJSMmGqM9soPLICRfICY8ByAnCAZgLAboLXwgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJgobIAPauAQVMhM6EQoPKDBIsrTZ2sMFmBkBuCAB0AEBqAIFwAICqAEB2AEBgAIBiAIFugMJdml0cGV6YWFh0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCYKCxCwgIDl3dyyvIIBEgIBAxoNGJvk-4VWINOwj8rMBUABSgIQH5oNARKqDQJLUsgNAdINsANodHRwczovL2NoYXRncHQuY29tLz9tb2RlPWRlZmF1bHQmcHJvbXB0PT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXByb2dyYW1tYXRpYyZ1dG1fY2FtcGFpZ249R09PR19DX1BTRF9ER05fQ29yZV9DSFRfU0VBX0FDUV9QRVJfSU5UX1dFQl9BUEFDX0tSX0tPXzEwMTQyNSZ1dG1fY29udGVudD1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JmNfaWQ9MjMwOTc5NjMwMzUmY19hZ2lkPTE5MjM1NTIyNzczMSZjX2NyaWQ9ODA4ODUwMjc2MzQ0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzA5Nzk2MzAzNSZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlSRTNqWEp2bXFXRVkxZmMzZ09Gc1pwNkhXVmJSZkRZT2dhd3hqSTNQVnh1bnlVWk1teVNaWG9oend2bUxSRFNSb0NJZTC4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRmAiHz3GmEm6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiq_jS29pXxm0abOeU23_3AeHl2V5IxnlvIa3qbPo2pHsCJogiL9RoaAp3VEALw_wcB&num=1&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_38NHxkgJIfmDDyjjRVwbmCwjxGgg&ctype=110&video_id=1cUIALcGHn0&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - button [ref=e194]
+            - generic [ref=e200]:
+              - generic [ref=e201]:
+                - generic [ref=e202]:
+                  - link "더 새롭게 업그레이드된 ChatGPT 이미지와 함께 사업을 더 성장시켜 보세요." [ref=e205]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CFz0-fgMqaurPIay5rfcP8ImkiQmFqOLThwHa3P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEuAJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypQnFndyK8MUBC921F6rZBE-tjotXvYHZ-KT5QxFh3llhRcOzJyhyM7Ighbatb2Msh0m6IV6wK6OHCx_kYbH-ijoGau8h3HCIBZvk-4VWkgUICBN4o4C_rRygBqEBgAfcg4KSHIgHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAfVzhuoB77ZsQKoB6vFG6gHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLMWNVSUFMY0dIbjCoCAGwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRRodHRwczovL2NoYXRncHQuY29tL7EJSMmGqM9soPLICRfICY8ByAnCAZgLAboLXwgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJgobIAPauAQVMhM6EQoPKDBIsrTZ2sMFmBkBuCAB0AEBqAIFwAICqAEB2AEBgAIBiAIFugMJdml0cGV6YWFh0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCYKCxCwgIDl3dyyvIIBEgIBAxoNGJvk-4VWINOwj8rMBUABSgIQH5oNARKqDQJLUsgNAdINsANodHRwczovL2NoYXRncHQuY29tLz9tb2RlPWRlZmF1bHQmcHJvbXB0PT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXByb2dyYW1tYXRpYyZ1dG1fY2FtcGFpZ249R09PR19DX1BTRF9ER05fQ29yZV9DSFRfU0VBX0FDUV9QRVJfSU5UX1dFQl9BUEFDX0tSX0tPXzEwMTQyNSZ1dG1fY29udGVudD1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JmNfaWQ9MjMwOTc5NjMwMzUmY19hZ2lkPTE5MjM1NTIyNzczMSZjX2NyaWQ9ODA4ODUwMjc2MzQ0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzA5Nzk2MzAzNSZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlSRTNqWEp2bXFXRVkxZmMzZ09Gc1pwNkhXVmJSZkRZT2dhd3hqSTNQVnh1bnlVWk1teVNaWG9oend2bUxSRFNSb0NJZTC4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRmAiHz3GmEm6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiq_jS29pXxm0abOeU23_3AeHl2V5IxnlvIa3qbPo2pHsCJogiL9RoaAp3VEALw_wcB&num=1&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_38NHxkgJIfmDDyjjRVwbmCwjxGgg&ctype=110&video_id=1cUIALcGHn0&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - link "로고부터 SNS 포스팅까지, 모두 무료로 체험해 보세요." [ref=e208]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CFz0-fgMqaurPIay5rfcP8ImkiQmFqOLThwHa3P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEuAJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypQnFndyK8MUBC921F6rZBE-tjotXvYHZ-KT5QxFh3llhRcOzJyhyM7Ighbatb2Msh0m6IV6wK6OHCx_kYbH-ijoGau8h3HCIBZvk-4VWkgUICBN4o4C_rRygBqEBgAfcg4KSHIgHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAfVzhuoB77ZsQKoB6vFG6gHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLMWNVSUFMY0dIbjCoCAGwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRRodHRwczovL2NoYXRncHQuY29tL7EJSMmGqM9soPLICRfICY8ByAnCAZgLAboLXwgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJgobIAPauAQVMhM6EQoPKDBIsrTZ2sMFmBkBuCAB0AEBqAIFwAICqAEB2AEBgAIBiAIFugMJdml0cGV6YWFh0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCYKCxCwgIDl3dyyvIIBEgIBAxoNGJvk-4VWINOwj8rMBUABSgIQH5oNARKqDQJLUsgNAdINsANodHRwczovL2NoYXRncHQuY29tLz9tb2RlPWRlZmF1bHQmcHJvbXB0PT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXByb2dyYW1tYXRpYyZ1dG1fY2FtcGFpZ249R09PR19DX1BTRF9ER05fQ29yZV9DSFRfU0VBX0FDUV9QRVJfSU5UX1dFQl9BUEFDX0tSX0tPXzEwMTQyNSZ1dG1fY29udGVudD1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JmNfaWQ9MjMwOTc5NjMwMzUmY19hZ2lkPTE5MjM1NTIyNzczMSZjX2NyaWQ9ODA4ODUwMjc2MzQ0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzA5Nzk2MzAzNSZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlSRTNqWEp2bXFXRVkxZmMzZ09Gc1pwNkhXVmJSZkRZT2dhd3hqSTNQVnh1bnlVWk1teVNaWG9oend2bUxSRFNSb0NJZTC4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRmAiHz3GmEm6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiq_jS29pXxm0abOeU23_3AeHl2V5IxnlvIa3qbPo2pHsCJogiL9RoaAp3VEALw_wcB&num=1&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_38NHxkgJIfmDDyjjRVwbmCwjxGgg&ctype=110&video_id=1cUIALcGHn0&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e209]:
+                    - button "ChatGPT" [ref=e213]
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: 스폰서
+                      - text: ·
+                    - generic [ref=e220]: OpenAI
+                - button "내 광고 센터" [ref=e223]
+              - generic [ref=e231]:
+                - link "시청" [ref=e234]:
+                  - /url: /watch?v=1cUIALcGHn0
+                  - generic [ref=e235]: 시청
+                - link "가입" [ref=e241]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CFz0-fgMqaurPIay5rfcP8ImkiQmFqOLThwHa3P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEuAJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypQnFndyK8MUBC921F6rZBE-tjotXvYHZ-KT5QxFh3llhRcOzJyhyM7Ighbatb2Msh0m6IV6wK6OHCx_kYbH-ijoGau8h3HCIBZvk-4VWkgUICBN4o4C_rRygBqEBgAfcg4KSHIgHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAfVzhuoB77ZsQKoB6vFG6gHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLMWNVSUFMY0dIbjCoCAGwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRRodHRwczovL2NoYXRncHQuY29tL7EJSMmGqM9soPLICRfICY8ByAnCAZgLAboLXwgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJgobIAPauAQVMhM6EQoPKDBIsrTZ2sMFmBkBuCAB0AEBqAIFwAICqAEB2AEBgAIBiAIFugMJdml0cGV6YWFh0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCYKCxCwgIDl3dyyvIIBEgIBAxoNGJvk-4VWINOwj8rMBUABSgIQH5oNARKqDQJLUsgNAdINsANodHRwczovL2NoYXRncHQuY29tLz9tb2RlPWRlZmF1bHQmcHJvbXB0PT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXByb2dyYW1tYXRpYyZ1dG1fY2FtcGFpZ249R09PR19DX1BTRF9ER05fQ29yZV9DSFRfU0VBX0FDUV9QRVJfSU5UX1dFQl9BUEFDX0tSX0tPXzEwMTQyNSZ1dG1fY29udGVudD1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JmNfaWQ9MjMwOTc5NjMwMzUmY19hZ2lkPTE5MjM1NTIyNzczMSZjX2NyaWQ9ODA4ODUwMjc2MzQ0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzA5Nzk2MzAzNSZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlSRTNqWEp2bXFXRVkxZmMzZ09Gc1pwNkhXVmJSZkRZT2dhd3hqSTNQVnh1bnlVWk1teVNaWG9oend2bUxSRFNSb0NJZTC4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRmAiHz3GmEm6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiq_jS29pXxm0abOeU23_3AeHl2V5IxnlvIa3qbPo2pHsCJogiL9RoaAp3VEALw_wcB&num=1&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_38NHxkgJIfmDDyjjRVwbmCwjxGgg&ctype=110&video_id=1cUIALcGHn0&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e242]: 가입
+          - generic [ref=e247]:
+            - link [ref=e249] [cursor=pointer]:
+              - /url: /watch?v=IISgN6DiU1k&list=RDIISgN6DiU1k&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+              - img [ref=e251]
+              - img [ref=e254]:
+                - generic [ref=e256]: 4:20
+              - generic:
+                - generic: 지금 재생 중
+                - generic:
+                  - img
+            - generic [ref=e257] [cursor=pointer]:
+              - generic [ref=e258]:
+                - generic [ref=e259]:
+                  - heading "[TJ노래방 / 멜로디제거] 밤편지 - IU / TJ Karaoke 4분 20초" [level=3] [ref=e260]:
+                    - link "[TJ노래방 / 멜로디제거] 밤편지 - IU / TJ Karaoke 4분 20초" [ref=e261]:
+                      - /url: /watch?v=IISgN6DiU1k&list=RDIISgN6DiU1k&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: "[TJ노래방 / 멜로디제거] 밤편지 - IU / TJ Karaoke"
+                  - button "작업 메뉴" [ref=e265]
+                - generic [ref=e269]:
+                  - generic [ref=e270]: 조회수 3.7천회
+                  - generic [ref=e271]: •4개월 전
+              - generic [ref=e272]:
+                - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e273]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - generic [ref=e275]:
+                  - link "TJ노래방 공식 유튜브채널" [ref=e279]:
+                    - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                  - img "인증됨" [ref=e284]
+              - generic [ref=e286]:
+                - generic [ref=e287]: 밤편지 -- IU TJ 노래방 곡번호.48879 멜로디제거 버전입니다. TJ KARAOKE 유튜브 노래방으로 노래 연습하고 TJ 노래방에 가서 불러 ...
+                - tooltip "tooltip"
+          - generic [ref=e289]:
+            - link [ref=e291] [cursor=pointer]:
+              - /url: /watch?v=D67jNiKLWC8&list=RDD67jNiKLWC8&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+              - img [ref=e293]
+              - img [ref=e296]:
+                - generic [ref=e298]: 4:20
+              - generic:
+                - generic: 지금 재생 중
+                - generic:
+                  - img
+            - generic [ref=e299] [cursor=pointer]:
+              - generic [ref=e300]:
+                - generic [ref=e301]:
+                  - heading "[TJ노래방] 밤편지 - IU / TJ Karaoke 4분 20초" [level=3] [ref=e302]:
+                    - link "[TJ노래방] 밤편지 - IU / TJ Karaoke 4분 20초" [ref=e303]:
+                      - /url: /watch?v=D67jNiKLWC8&list=RDD67jNiKLWC8&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: "[TJ노래방] 밤편지 - IU / TJ Karaoke"
+                  - button "작업 메뉴" [ref=e307]
+                - generic [ref=e311]:
+                  - generic [ref=e312]: 조회수 8.6만회
+                  - generic [ref=e313]: •4개월 전
+              - generic [ref=e314]:
+                - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e315]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - generic [ref=e317]:
+                  - link "TJ노래방 공식 유튜브채널" [ref=e321]:
+                    - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                  - img "인증됨" [ref=e326]
+              - generic [ref=e328]:
+                - generic [ref=e329]: 밤편지 -- IU TJ 노래방 곡번호.48879 TJ KARAOKE 유튜브 노래방으로 노래 연습하고 TJ 노래방에 가서 불러보세요! 그리고 언제 ...
+                - tooltip "tooltip"
+          - generic [ref=e334]:
+            - img [ref=e340]
+            - generic [ref=e342] [cursor=pointer]:
+              - generic [ref=e343]:
+                - link "NEXON YOUNG PROGRAMMERS CUP" [ref=e346]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=ChS0jfgMqaurPIay5rfcP8ImkiQn4ub3OhwH4m8bXjBa0kB8QAiAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGo0IndKKkCRg7B67eWBj6oAwTIAwqqBLUCT9DaYRSD1xbIVUGsBWn_i2JofQ6MzozTaa_SdUuGOPRuHTSWgJht1px33FKACWQAfTWe7b1XD0sHPSMCa6uyeki_lY1VZp86p68Fw634FqNiR71yIGSx34rtbRPz1QlD-GLscKKYAHpKb0POgKwkQRJAb42iWG4KN4jJzi_zn0gDWcsb48PoNoEB978K30wWrw70lfqFFo9j9YFgp0TzU6IpPn-PUIrpYmBEcEKvAQ2Nz8MCUsH0jYFJH4jEFo2MB1udHEZXTZC4fYyArc3ri5OsIvjdBCsWPf7C-ys0bdM8db3CJd0JY--oOgx73WiKMqU4WhQegDYPgTyPhJxVP6EL_4JYmXhrkqKCHpMb402lg0yCKOXAoaavXVclQd5EjJVhsw9GfYhTyKLpTVGd5lmt9m5FiAXcyvuCWZIFCAgTeMTtoc8DoAZugAeoiNq8A4gHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAe-2bECqAerxRuoB7ehsQKoB9WpsQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRpodHRwczovL25ldy5ueXBjLmNvLmtyL2tvL7EJTrDEsCD4OrDICQDICYoCmAsBugtfCAMQBRgEIAgoATAcQAFIAFhOYABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awl2aXRwZXphYWHQCxLSDAQIARAB2gwlCgoQkO-87fGG2Ix_EgIBAxoNGNzK-4JZIKexsLXZBUABSgIQH5oNARKqDQJLUsgNAdINsgJodHRwczovL25ldy5ueXBjLmNvLmtyL2tvLz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249bWFzdGVyMjAyNiZ1dG1fdGVybT1tYXN0ZXIyMDI2X2RnZW5fdW5pX2NvbnZlcnNpb25faW50ZXJlc3RfcGNfYmVuZWZpdCZ1dG1fY29udGVudD1iZW5lZml0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzg5Njk3NDY4NCZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRM0x3eTg4a1dzd1FvaTF4UnM0Ym9kV29aUGRmbXc0VXdVRGpIdWZwcW5UX0JqeVM2Y1ZYR0pnVndMNEhrTzJob0NSZUG4E____________wGIFAGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX9TeXuYspXA-6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxjShn9nYOVOGjgv2JVlpQx4SpJzKs15Ehvb8iel9XdwverjUs9yCbUaAqMmEALw_wcB&num=2&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&sig=AOD64_0AcMz2oXYW6Mtyq9boZJGuQwolgQ&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - link "넥슨이 만든 AI 게임" [ref=e349]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=ChS0jfgMqaurPIay5rfcP8ImkiQn4ub3OhwH4m8bXjBa0kB8QAiAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGo0IndKKkCRg7B67eWBj6oAwTIAwqqBLUCT9DaYRSD1xbIVUGsBWn_i2JofQ6MzozTaa_SdUuGOPRuHTSWgJht1px33FKACWQAfTWe7b1XD0sHPSMCa6uyeki_lY1VZp86p68Fw634FqNiR71yIGSx34rtbRPz1QlD-GLscKKYAHpKb0POgKwkQRJAb42iWG4KN4jJzi_zn0gDWcsb48PoNoEB978K30wWrw70lfqFFo9j9YFgp0TzU6IpPn-PUIrpYmBEcEKvAQ2Nz8MCUsH0jYFJH4jEFo2MB1udHEZXTZC4fYyArc3ri5OsIvjdBCsWPf7C-ys0bdM8db3CJd0JY--oOgx73WiKMqU4WhQegDYPgTyPhJxVP6EL_4JYmXhrkqKCHpMb402lg0yCKOXAoaavXVclQd5EjJVhsw9GfYhTyKLpTVGd5lmt9m5FiAXcyvuCWZIFCAgTeMTtoc8DoAZugAeoiNq8A4gHAZAHAqgH8sCxAqgHuMSxAqgH4baxAqgHpc-xAqgH552xAqgH6J2xAqgH77WxAqgH8LWxAqgH-dOxAqgHydqxAqgHqeCxAqgHhAioB6bUsQKoB6jSG6gHtgeoB7HcG6gHgcOxAqgH-L-xAqgHsJuxAqgHrrGxAqgH_bKxAqgHyM-xAqgHyc-xAqgHzcexAqgH8dGxAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHndexAqgH9JmxAqgH-L-xAqgHndSxAqgHgcYbqAf8r7ECqAe-2bECqAerxRuoB7ehsQKoB9WpsQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKwCAzSCDYIgICAgAQQAhhaMgKABDoUj9CAgICABIDAgICAwICAAqqAgBBI2aDSNVAUWIj4xp75_ZQDYAGaCRpodHRwczovL25ldy5ueXBjLmNvLmtyL2tvL7EJTrDEsCD4OrDICQDICYoCmAsBugtfCAMQBRgEIAgoATAcQAFIAFhOYABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awl2aXRwZXphYWHQCxLSDAQIARAB2gwlCgoQkO-87fGG2Ix_EgIBAxoNGNzK-4JZIKexsLXZBUABSgIQH5oNARKqDQJLUsgNAdINsgJodHRwczovL25ldy5ueXBjLmNvLmtyL2tvLz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249bWFzdGVyMjAyNiZ1dG1fdGVybT1tYXN0ZXIyMDI2X2RnZW5fdW5pX2NvbnZlcnNpb25faW50ZXJlc3RfcGNfYmVuZWZpdCZ1dG1fY29udGVudD1iZW5lZml0JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzg5Njk3NDY4NCZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRM0x3eTg4a1dzd1FvaTF4UnM0Ym9kV29aUGRmbXc0VXdVRGpIdWZwcW5UX0JqeVM2Y1ZYR0pnVndMNEhrTzJob0NSZUG4E____________wGIFAGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX9TeXuYspXA-6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxjShn9nYOVOGjgv2JVlpQx4SpJzKs15Ehvb8iel9XdwverjUs9yCbUaAqMmEALw_wcB&num=2&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&sig=AOD64_0AcMz2oXYW6Mtyq9boZJGuQwolgQ&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - generic [ref=e350]:
+                  - generic [ref=e352]:
+                    - generic [ref=e353]: 스폰서
+                    - text: ·
+                  - generic [ref=e355]: 넥슨
+              - button "내 광고 센터" [ref=e358]
+          - generic [ref=e365]:
+            - link [ref=e367] [cursor=pointer]:
+              - /url: /watch?v=p8zZdl5mKug&list=RDp8zZdl5mKug&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e369] [cursor=pointer]:
+              - generic [ref=e370]:
+                - generic [ref=e371]:
+                  - heading "아이유 (IU) - 밤편지 (MR / 노래방 / Instrumental / Karaoke) 4분 17초" [level=3] [ref=e372]:
+                    - link "아이유 (IU) - 밤편지 (MR / 노래방 / Instrumental / Karaoke) 4분 17초" [ref=e373]:
+                      - /url: /watch?v=p8zZdl5mKug&list=RDp8zZdl5mKug&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 아이유 (IU) - 밤편지 (MR / 노래방 / Instrumental / Karaoke)
+                  - button "작업 메뉴" [ref=e377]
+                - generic [ref=e381]:
+                  - generic [ref=e382]: 조회수 13만회
+                  - generic [ref=e383]: •7년 전
+              - generic [ref=e384]:
+                - link "Andrew Music 채널로 이동" [ref=e385]:
+                  - /url: /@andrewmusic4422
+                - link "Andrew Music" [ref=e391]:
+                  - /url: /@andrewmusic4422
+              - generic [ref=e392]:
+                - generic [ref=e393]: MR/반주 신청은 댓글로 해주세요 (댓글에 메일주소를 적어주시면 음원을 보내드립니다) - MR / 노래방 / Instrumental / Karaoke.
+                - tooltip "tooltip"
+          - generic [ref=e395]:
+            - link [ref=e397] [cursor=pointer]:
+              - /url: /watch?v=CM68BK9TtXk&list=RDCM68BK9TtXk&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e399] [cursor=pointer]:
+              - generic [ref=e400]:
+                - generic [ref=e401]:
+                  - heading "[TJ노래방 / MR Live] 밤편지 - IU / TJ Karaoke 4분 14초" [level=3] [ref=e402]:
+                    - link "[TJ노래방 / MR Live] 밤편지 - IU / TJ Karaoke 4분 14초" [ref=e403]:
+                      - /url: /watch?v=CM68BK9TtXk&list=RDCM68BK9TtXk&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: "[TJ노래방 / MR Live] 밤편지 - IU / TJ Karaoke"
+                  - button "작업 메뉴" [ref=e407]
+                - generic [ref=e411]:
+                  - generic [ref=e412]: 조회수 3.2천회
+                  - generic [ref=e413]: •4개월 전
+              - generic [ref=e414]:
+                - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e415]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - generic [ref=e416]:
+                  - link "TJ노래방 공식 유튜브채널" [ref=e420]:
+                    - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                  - img "인증됨" [ref=e425]
+              - generic [ref=e427]:
+                - generic [ref=e428]: 밤편지 -- IU TJ 노래방 곡번호.62433 * MR Live란, 원음과 유사한 수준의 고퀄리티 반주입니다. TJ KARAOKE 유튜브 노래방으로 ...
+                - tooltip "tooltip"
+          - generic [ref=e437] [cursor=pointer]:
+            - link [ref=e438]:
+              - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CLHvFfgMqaurPIay5rfcP8ImkiQnVj8HMhwHr2_Tn1hVkEAMgAGCbg-mEnCmCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB46Kc-UGoAwTIAwqqBLkCT9DaYRSD1xbIVUGsBWn_i2JofQ6MzozTaa_SdUuGOPRuHTSWgJht1px33FKACWQAfTWe7b1XD0sHPSMCa6uyeki_lY1VZp86p68Fw634FqNiR71yIGSx34rtbRPz1QlD-GLscKKYAHpKb0POgKwkQRJAb42iWG4KN4jJzi_zn0gDWcsb48PoNoEB978K30wWrw70lfqFFo9j9YFgp0TzU6IpPn-PUIrpYmBEcEKvAQ2Nz8MCUsH0jYFJH4jEFo2MB1udHEZXTZC4fYyArc3ri5OsIvjdBCsWPf7C-ys0bdM8db3CJd0JY--oOgx73WiKMqVDhJ3cjvDFLXzNwxWq2S8239WLV72dIz-m-UMRYd5fM0rDsyYoYXKybY-2uFIDKIdJRwp8sCe3Q20fnc6j3Io0EJ6zVbrnP4gF6ZeatliSBQgIE3iI-c32HKAGoQGAB-Pa7NgciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtzVHllb1E2emJCUagIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRYiPjGnvn9lANgAZoJLGh0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVysQl1J7IrRGehPcgJF8gJjwHICcIBmAsBugtfCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awl2aXRwZXphYWHQCxKiDB8gAUgBahQKEnRlY2guYnV0dGVyZmx5LmFwcHgBiAEB0gwECAEQAdoMJgoLEJDS-7ve3fmihAESAgEDGg0Y6Zeatlgg7In5yfYFQAFKAhAfmg0BEqoNAktSyA0B0g3gA2h0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVyP3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09JnV0bV9jYW1wYWlnbj0yMzczNTk5NTM2OSZ1dG1fY29udGVudD0yMDM2MjkxNTE0NjgmdXRtX3Rlcm09JmNpZD03Mjk2NzM1Mzk5JmFkZ3JvdXBpZD0yMDM2MjkxNTE0NjgmbWF0Y2h0eXBlPSZwbGFjZW1lbnQ9JmRldmljZT1jJmRldmljZW1vZGVsPSZuZXR3b3JrPSZnY2xpZD17Z2NsaWR9JmdicmFpZD17Z2JyYWlkfSZ3YnJhaWQ9e3dicmFpZH0mY3JlYXRpdmU9ODA0NDAyMzEzMTQ4JmFkaWQ9JmZlZWRpdGVtaWQ9JmV4dGVuc2lvbmlkPSZoaWRlQmFubmVyPTEmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzNzM1OTk1MzY5JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVRzaTBscHlHaU96UGtwU05MZ05acGd3b01kWl9zbnRKcFV0QjNOeDRhU1ZCV0VQdG1oc0IzRGNLcF9WelNKRHhvQ3VoY7gT____________AYgUA7AUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRcHr8C2hVZfgboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxjaf3bhIiQg6nWevYwBtIHJlK3Qo2fBIOlL2tA_ktYPc5wW3cPodwIaAqMFEALw_wcB&num=3&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_1n8Bxrj006hIhS2oYSb6td7GJ_sg&ctype=110&video_id=sTyeoQ6zbBQ&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - button [ref=e443]
+            - generic [ref=e449]:
+              - generic [ref=e450]:
+                - generic [ref=e451]:
+                  - link "앱 개발, 이제 개발자만의 영역이 아닙니다! 자연어 한 줄로 앱 만드는 Manus 1.6 MAX" [ref=e454]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CLHvFfgMqaurPIay5rfcP8ImkiQnVj8HMhwHr2_Tn1hVkEAMgAGCbg-mEnCmCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB46Kc-UGoAwTIAwqqBLkCT9DaYRSD1xbIVUGsBWn_i2JofQ6MzozTaa_SdUuGOPRuHTSWgJht1px33FKACWQAfTWe7b1XD0sHPSMCa6uyeki_lY1VZp86p68Fw634FqNiR71yIGSx34rtbRPz1QlD-GLscKKYAHpKb0POgKwkQRJAb42iWG4KN4jJzi_zn0gDWcsb48PoNoEB978K30wWrw70lfqFFo9j9YFgp0TzU6IpPn-PUIrpYmBEcEKvAQ2Nz8MCUsH0jYFJH4jEFo2MB1udHEZXTZC4fYyArc3ri5OsIvjdBCsWPf7C-ys0bdM8db3CJd0JY--oOgx73WiKMqVDhJ3cjvDFLXzNwxWq2S8239WLV72dIz-m-UMRYd5fM0rDsyYoYXKybY-2uFIDKIdJRwp8sCe3Q20fnc6j3Io0EJ6zVbrnP4gF6ZeatliSBQgIE3iI-c32HKAGoQGAB-Pa7NgciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtzVHllb1E2emJCUagIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRYiPjGnvn9lANgAZoJLGh0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVysQl1J7IrRGehPcgJF8gJjwHICcIBmAsBugtfCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awl2aXRwZXphYWHQCxKiDB8gAUgBahQKEnRlY2guYnV0dGVyZmx5LmFwcHgBiAEB0gwECAEQAdoMJgoLEJDS-7ve3fmihAESAgEDGg0Y6Zeatlgg7In5yfYFQAFKAhAfmg0BEqoNAktSyA0B0g3gA2h0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVyP3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09JnV0bV9jYW1wYWlnbj0yMzczNTk5NTM2OSZ1dG1fY29udGVudD0yMDM2MjkxNTE0NjgmdXRtX3Rlcm09JmNpZD03Mjk2NzM1Mzk5JmFkZ3JvdXBpZD0yMDM2MjkxNTE0NjgmbWF0Y2h0eXBlPSZwbGFjZW1lbnQ9JmRldmljZT1jJmRldmljZW1vZGVsPSZuZXR3b3JrPSZnY2xpZD17Z2NsaWR9JmdicmFpZD17Z2JyYWlkfSZ3YnJhaWQ9e3dicmFpZH0mY3JlYXRpdmU9ODA0NDAyMzEzMTQ4JmFkaWQ9JmZlZWRpdGVtaWQ9JmV4dGVuc2lvbmlkPSZoaWRlQmFubmVyPTEmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzNzM1OTk1MzY5JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVRzaTBscHlHaU96UGtwU05MZ05acGd3b01kWl9zbnRKcFV0QjNOeDRhU1ZCV0VQdG1oc0IzRGNLcF9WelNKRHhvQ3VoY7gT____________AYgUA7AUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRcHr8C2hVZfgboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxjaf3bhIiQg6nWevYwBtIHJlK3Qo2fBIOlL2tA_ktYPc5wW3cPodwIaAqMFEALw_wcB&num=3&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_1n8Bxrj006hIhS2oYSb6td7GJ_sg&ctype=110&video_id=sTyeoQ6zbBQ&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e455]:
+                    - button "윤자동" [ref=e459]
+                    - generic [ref=e463]:
+                      - generic [ref=e464]: 스폰서
+                      - text: ·
+                    - generic [ref=e466]: Manus
+                - button "내 광고 센터" [ref=e469]
+              - generic [ref=e477]:
+                - link "시청" [ref=e480]:
+                  - /url: /watch?v=sTyeoQ6zbBQ
+                  - generic [ref=e481]: 시청
+                - link "사이트 방문" [ref=e487]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CLHvFfgMqaurPIay5rfcP8ImkiQnVj8HMhwHr2_Tn1hVkEAMgAGCbg-mEnCmCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB46Kc-UGoAwTIAwqqBLkCT9DaYRSD1xbIVUGsBWn_i2JofQ6MzozTaa_SdUuGOPRuHTSWgJht1px33FKACWQAfTWe7b1XD0sHPSMCa6uyeki_lY1VZp86p68Fw634FqNiR71yIGSx34rtbRPz1QlD-GLscKKYAHpKb0POgKwkQRJAb42iWG4KN4jJzi_zn0gDWcsb48PoNoEB978K30wWrw70lfqFFo9j9YFgp0TzU6IpPn-PUIrpYmBEcEKvAQ2Nz8MCUsH0jYFJH4jEFo2MB1udHEZXTZC4fYyArc3ri5OsIvjdBCsWPf7C-ys0bdM8db3CJd0JY--oOgx73WiKMqVDhJ3cjvDFLXzNwxWq2S8239WLV72dIz-m-UMRYd5fM0rDsyYoYXKybY-2uFIDKIdJRwp8sCe3Q20fnc6j3Io0EJ6zVbrnP4gF6ZeatliSBQgIE3iI-c32HKAGoQGAB-Pa7NgciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtzVHllb1E2emJCUagIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRYiPjGnvn9lANgAZoJLGh0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVysQl1J7IrRGehPcgJF8gJjwHICcIBmAsBugtfCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awl2aXRwZXphYWHQCxKiDB8gAUgBahQKEnRlY2guYnV0dGVyZmx5LmFwcHgBiAEB0gwECAEQAdoMJgoLEJDS-7ve3fmihAESAgEDGg0Y6Zeatlgg7In5yfYFQAFKAhAfmg0BEqoNAktSyA0B0g3gA2h0dHBzOi8vbWFudXMuaW0va28vdG9vbHMvbW9iaWxlLWFwcC1idWlsZGVyP3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09JnV0bV9jYW1wYWlnbj0yMzczNTk5NTM2OSZ1dG1fY29udGVudD0yMDM2MjkxNTE0NjgmdXRtX3Rlcm09JmNpZD03Mjk2NzM1Mzk5JmFkZ3JvdXBpZD0yMDM2MjkxNTE0NjgmbWF0Y2h0eXBlPSZwbGFjZW1lbnQ9JmRldmljZT1jJmRldmljZW1vZGVsPSZuZXR3b3JrPSZnY2xpZD17Z2NsaWR9JmdicmFpZD17Z2JyYWlkfSZ3YnJhaWQ9e3dicmFpZH0mY3JlYXRpdmU9ODA0NDAyMzEzMTQ4JmFkaWQ9JmZlZWRpdGVtaWQ9JmV4dGVuc2lvbmlkPSZoaWRlQmFubmVyPTEmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzNzM1OTk1MzY5JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVRzaTBscHlHaU96UGtwU05MZ05acGd3b01kWl9zbnRKcFV0QjNOeDRhU1ZCV0VQdG1oc0IzRGNLcF9WelNKRHhvQ3VoY7gT____________AYgUA7AUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRcHr8C2hVZfgboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxjaf3bhIiQg6nWevYwBtIHJlK3Qo2fBIOlL2tA_ktYPc5wW3cPodwIaAqMFEALw_wcB&num=3&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_1n8Bxrj006hIhS2oYSb6td7GJ_sg&ctype=110&video_id=sTyeoQ6zbBQ&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e488]: 사이트 방문
+          - generic [ref=e493]:
+            - link [ref=e495] [cursor=pointer]:
+              - /url: /watch?v=GpLpwOcdb3o&list=RDGpLpwOcdb3o&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e497] [cursor=pointer]:
+              - generic [ref=e498]:
+                - generic [ref=e499]:
+                  - heading "아이유 - 밤편지 (Acoustic MR)(Acoustic Inst)(Piano MR) 4분 13초" [level=3] [ref=e500]:
+                    - link "아이유 - 밤편지 (Acoustic MR)(Acoustic Inst)(Piano MR) 4분 13초" [ref=e501]:
+                      - /url: /watch?v=GpLpwOcdb3o&list=RDGpLpwOcdb3o&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 아이유 - 밤편지 (Acoustic MR)(Acoustic Inst)(Piano MR)
+                  - button "작업 메뉴" [ref=e505]
+                - generic [ref=e509]:
+                  - generic [ref=e510]: 조회수 69만회
+                  - generic [ref=e511]: •8년 전
+              - generic [ref=e512]:
+                - link "MR. Acoustic 채널로 이동" [ref=e513]:
+                  - /url: /@MRAcoustic
+                - link "MR. Acoustic" [ref=e518]:
+                  - /url: /@MRAcoustic
+              - generic [ref=e519]:
+                - generic [ref=e520]: 아이유 밤편지 Acousic Piano Ver. MR ------------------------------------ 유튜브 커버 영상으로 사용하시거나 녹음 파일을 제작 및 업로드에 ...
+                - tooltip "tooltip"
+              - generic [ref=e523]:
+                - generic [ref=e524]:
+                  - generic [ref=e528]: 장면 8개
+                  - button "창 가까이 보낼게요 | 나 우리의 첫 입맞춤을 | 그럼 언제든 눈을 감고 | 난 파도가 머물던 모래위에 적힌 글씨처럼 | 사랑한다는 말이에요 | 어떻게 나에게 그대란 행운이 온 걸까 | 그대가 멀리 사라져 버릴 것 같아 | 창 가까이 띄울게요" [ref=e529]
+                - button "더보기" [ref=e534]
+          - generic [ref=e541]:
+            - link [ref=e543] [cursor=pointer]:
+              - /url: /watch?v=dV6Js1yylSA&list=RDdV6Js1yylSA&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e545] [cursor=pointer]:
+              - generic [ref=e546]:
+                - generic [ref=e547]:
+                  - heading "[코러스] 밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke 4분 19초" [level=3] [ref=e548]:
+                    - link "[코러스] 밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke 4분 19초" [ref=e549]:
+                      - /url: /watch?v=dV6Js1yylSA&list=RDdV6Js1yylSA&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: "[코러스] 밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke"
+                  - button "작업 메뉴" [ref=e553]
+                - generic [ref=e557]:
+                  - generic [ref=e558]: 조회수 1만회
+                  - generic [ref=e559]: •2년 전
+              - generic [ref=e560]:
+                - link "금영 노래방 공식 유튜브 채널 채널로 이동" [ref=e561]:
+                  - /url: /@KARAOKEKY
+                - generic [ref=e562]:
+                  - link "금영 노래방 공식 유튜브 채널" [ref=e566]:
+                    - /url: /@KARAOKEKY
+                  - img "인증됨" [ref=e571]
+              - generic [ref=e573]:
+                - generic [ref=e574]: "곡 정보 ☆ 번호 : 49492 제목 : 밤 편지 가수 : 아이유 작사 : 아이유 작곡 : 김제휘,김희원 Copyrightckeumyoung 매일매일 새로운 ..."
+                - tooltip "tooltip"
+          - generic [ref=e576]:
+            - link [ref=e578] [cursor=pointer]:
+              - /url: /watch?v=kckXvjLaG-0&list=RDkckXvjLaG-0&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e580] [cursor=pointer]:
+              - generic [ref=e581]:
+                - generic [ref=e582]:
+                  - heading "[TJ노래방 / 남자키] 밤편지 - IU / TJ Karaoke 4분 20초" [level=3] [ref=e583]:
+                    - link "[TJ노래방 / 남자키] 밤편지 - IU / TJ Karaoke 4분 20초" [ref=e584]:
+                      - /url: /watch?v=kckXvjLaG-0&list=RDkckXvjLaG-0&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: "[TJ노래방 / 남자키] 밤편지 - IU / TJ Karaoke"
+                  - button "작업 메뉴" [ref=e588]
+                - generic [ref=e592]:
+                  - generic [ref=e593]: 조회수 5.4천회
+                  - generic [ref=e594]: •4개월 전
+              - generic [ref=e595]:
+                - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e596]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - generic [ref=e597]:
+                  - link "TJ노래방 공식 유튜브채널" [ref=e601]:
+                    - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                  - img "인증됨" [ref=e606]
+              - generic [ref=e608]:
+                - generic [ref=e609]: 밤편지 -- IU TJ 노래방 곡번호.48879 남자키 변경 버전입니다. TJ KARAOKE 유튜브 노래방으로 노래 연습하고 TJ 노래방에 가서 ...
+                - tooltip "tooltip"
+          - generic [ref=e611] [cursor=pointer]:
+            - link [ref=e612]:
+              - /url: /watch?v=D67jNiKLWC8&list=RDD67jNiKLWC8&start_radio=1
+              - generic [ref=e624]: 믹스 재생목록
+            - generic [ref=e626]:
+              - generic [ref=e627]:
+                - heading "믹스 - [TJ노래방] 밤편지 - IU / TJ Karaoke" [level=3] [ref=e628]:
+                  - link "믹스 - [TJ노래방] 밤편지 - IU / TJ Karaoke" [ref=e629]:
+                    - /url: /watch?v=D67jNiKLWC8&list=RDD67jNiKLWC8&start_radio=1
+                - generic [ref=e631]:
+                  - group [ref=e632]:
+                    - generic [ref=e633]: 아이유(IU), 한로로, TJ 노래방 등
+                  - group [ref=e634]
+                  - group [ref=e635]:
+                    - link "[TJ노래방] 밤편지 - IU / TJ Karaoke · 4:20" [ref=e637]:
+                      - /url: /watch?v=D67jNiKLWC8&list=RDD67jNiKLWC8&start_radio=1
+                  - group [ref=e638]:
+                    - link "[TJ노래방] 0+0 - 한로로 / TJ Karaoke · 3:15" [ref=e640]:
+                      - /url: /watch?v=tq5ot3EvzMU&list=RDD67jNiKLWC8&start_radio=1
+                  - group [ref=e641]
+              - button "추가 작업" [ref=e644]
+          - generic [ref=e651]:
+            - link [ref=e653] [cursor=pointer]:
+              - /url: /watch?v=smf2jn9xMAw&list=RDsmf2jn9xMAw&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e655] [cursor=pointer]:
+              - generic [ref=e656]:
+                - generic [ref=e657]:
+                  - heading "아이유(IU) - 밤편지(Through the Night) (-1키) 노래방 Karaoke LaLa Kpop 4분 32초" [level=3] [ref=e658]:
+                    - link "아이유(IU) - 밤편지(Through the Night) (-1키) 노래방 Karaoke LaLa Kpop 4분 32초" [ref=e659]:
+                      - /url: /watch?v=smf2jn9xMAw&list=RDsmf2jn9xMAw&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 아이유(IU) - 밤편지(Through the Night) (-1키) 노래방 Karaoke LaLa Kpop
+                  - button "작업 메뉴" [ref=e663]
+                - generic [ref=e667]:
+                  - generic [ref=e668]: 조회수 2.1만회
+                  - generic [ref=e669]: •5년 전
+              - generic [ref=e670]:
+                - link "라라노래방LaLa Karaoke 채널로 이동" [ref=e671]:
+                  - /url: /@LaLaKaraoke
+                - link "라라노래방LaLa Karaoke" [ref=e676]:
+                  - /url: /@LaLaKaraoke
+              - generic [ref=e677]:
+                - text: "구독, 좋아요, 댓글 부탁드립니다 ♡♡♡ (정말 감사합니다~) Please Thumbs up and subscribe Download : http://lalakaraoke.net/ ..."
+                - tooltip "tooltip"
+          - generic [ref=e686] [cursor=pointer]:
+            - link [ref=e687]:
+              - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CJMeifgMqaurPIay5rfcP8ImkiQnd69DvhgGao-KawhW0kB8QBCAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGbgYm9A6gDBMgDCqoEsgJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypSWCndye8MVJTbypC6rZaA2MUU-St-Ni000i0RnC3wNhi-mrDboyMtDNlyh61LeFu3khr8oCGJlbksVV9Vo5Mi6IBd7Xw5dXkgUHCBN4z8KecqAGoQGAB4jKgHKIBwGQBwKoB_LAsQKoB7jEsQKoB-G2sQKoB6XPsQKoB-edsQKoB-idsQKoB--1sQKoB_C1sQKoB_nTsQKoB8nasQKoB6ngsQKoB4QIqAem1LECqAeo0huoB7YHqAex3BuoB4HDsQKoB_i_sQKoB7CbsQKoB66xsQKoB_2ysQKoB8jPsQKoB8nPsQKoB83HsQKoB_HRsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB53XsQKoB_SZsQKoB_i_sQKoB53UsQKoB4HGG6gH_K-xAqgH1c4bqAe-2bECqAerxRuoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAqgHwsixApIIC1VEdWQ2VTY2b1ZrqAgBsAgM0gg2CICAgIAEEAIYWjICgAQ6FI_QgICAgASAwICAgMCAgAKqgIAQSNmg0jVQFFiI-Mae-f2UA2ABmgkaaHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva2-xCbb9mCZ-VGqRyAkXyAmPAcgJwgG6C18IAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiASYKGyAD2rgEFTITOhEKDygwSLK02drDBZgZAbggAdABAagCBcACAqgBAdgBAYACAYgCBroDCXZpdHBlemFhYdALEuALAaIMMyABSAFiEwoRY29tLm1vbmRheS5tb25kYXlqEwoRY29tLm1vbmRheS5tb25kYXl4AYgBAdIMBAgBEAHaDCUKChDQnJ2wp_uc81ISAgEDGg0Y3tfDl1cgncuYhcgFQAFKAhAfmg0BEqoNAktSyA0B0g22BWh0dHBzOi8vYWQuZG91YmxlY2xpY2submV0L2RkbS90cmFja2Nsay9ONzI4OTA5LjEyNzczM0dPT0dMRS1ZT1VUVUJFL0IzNDgwMDkyOC40MzcyMTA3NzA7ZGNfdHJrX2FpZD02MzAyNzMzNTY7ZGNfdHJrX2NpZD0yNDc0NDUzMTg7ZGNfbGF0PTtkY19yZGlkPTt0YWdfZm9yX2NoaWxkX2RpcmVjdGVkX3RyZWF0bWVudD07dGZ1YT07Z2Rwcj0ke0dEUFJ9O2dkcHJfY29uc2VudD0ke0dEUFJfQ09OU0VOVF83NTV9O2x0ZD07ZGNfdGR2PTE7ZGNfdHJhbnNwYXJlbnQ9MTs7ZGNfcnVpPTE7ZGNfZXBzPUFIYXM4Y0JxcXJISzJRUk1VTEhvNHNubEYxYjluMF9TRklYTzgyUWJuVWoxU1MtTWJUZW9tdmpfa3djS3pwU19wWVJCV013enlTVmMwSTkzVTZvaXpBO2RjX3B1YmlkPTY_aHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva28_dXRtX21lZGl1bT1jcGMmdXRtX3NvdXJjZT1hZHdvcmRzeW91dHViZSZ1dG1fY2FtcGFpZ249a3Ita28tcHJtLXdvcmtfbWdtdC1kZXNrdG9wLW1haW4tZGcmdXRtX2FkZ3JvdXA9Q29tcGV0aXRvcnNfV01fTSZ1dG1fYmFubmVyPVVUX1llb2dpX1YxX0tPJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzQwMzIyODEyNiZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRRVVoVUt3c3loMjFDWnpHSGZoMTRaZU83ZzViSWlocTR2b0JyRXJvWmNiR3FSOGhnQk1EZFY0MmRIOUZVRXZSb0MtMFG4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRu7180mbbeW6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiwsaTxo7nVuHqXsyNDkhUa2neCbiOb8jiLkA8stTyyQCxZWimlJrwaAujXEALw_wcB&num=4&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_2C2ChAYX2eM7IHYkhkqgTuC2R19w&ctype=110&video_id=UDud6U66oVk&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - button [ref=e692]
+            - generic [ref=e698]:
+              - generic [ref=e699]:
+                - generic [ref=e700]:
+                  - link "여기어때, 해외여행 서비스 확장과 프로젝트 관리를 먼데이닷컴으로 혁신하다" [ref=e703]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CJMeifgMqaurPIay5rfcP8ImkiQnd69DvhgGao-KawhW0kB8QBCAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGbgYm9A6gDBMgDCqoEsgJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypSWCndye8MVJTbypC6rZaA2MUU-St-Ni000i0RnC3wNhi-mrDboyMtDNlyh61LeFu3khr8oCGJlbksVV9Vo5Mi6IBd7Xw5dXkgUHCBN4z8KecqAGoQGAB4jKgHKIBwGQBwKoB_LAsQKoB7jEsQKoB-G2sQKoB6XPsQKoB-edsQKoB-idsQKoB--1sQKoB_C1sQKoB_nTsQKoB8nasQKoB6ngsQKoB4QIqAem1LECqAeo0huoB7YHqAex3BuoB4HDsQKoB_i_sQKoB7CbsQKoB66xsQKoB_2ysQKoB8jPsQKoB8nPsQKoB83HsQKoB_HRsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB53XsQKoB_SZsQKoB_i_sQKoB53UsQKoB4HGG6gH_K-xAqgH1c4bqAe-2bECqAerxRuoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAqgHwsixApIIC1VEdWQ2VTY2b1ZrqAgBsAgM0gg2CICAgIAEEAIYWjICgAQ6FI_QgICAgASAwICAgMCAgAKqgIAQSNmg0jVQFFiI-Mae-f2UA2ABmgkaaHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva2-xCbb9mCZ-VGqRyAkXyAmPAcgJwgG6C18IAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiASYKGyAD2rgEFTITOhEKDygwSLK02drDBZgZAbggAdABAagCBcACAqgBAdgBAYACAYgCBroDCXZpdHBlemFhYdALEuALAaIMMyABSAFiEwoRY29tLm1vbmRheS5tb25kYXlqEwoRY29tLm1vbmRheS5tb25kYXl4AYgBAdIMBAgBEAHaDCUKChDQnJ2wp_uc81ISAgEDGg0Y3tfDl1cgncuYhcgFQAFKAhAfmg0BEqoNAktSyA0B0g22BWh0dHBzOi8vYWQuZG91YmxlY2xpY2submV0L2RkbS90cmFja2Nsay9ONzI4OTA5LjEyNzczM0dPT0dMRS1ZT1VUVUJFL0IzNDgwMDkyOC40MzcyMTA3NzA7ZGNfdHJrX2FpZD02MzAyNzMzNTY7ZGNfdHJrX2NpZD0yNDc0NDUzMTg7ZGNfbGF0PTtkY19yZGlkPTt0YWdfZm9yX2NoaWxkX2RpcmVjdGVkX3RyZWF0bWVudD07dGZ1YT07Z2Rwcj0ke0dEUFJ9O2dkcHJfY29uc2VudD0ke0dEUFJfQ09OU0VOVF83NTV9O2x0ZD07ZGNfdGR2PTE7ZGNfdHJhbnNwYXJlbnQ9MTs7ZGNfcnVpPTE7ZGNfZXBzPUFIYXM4Y0JxcXJISzJRUk1VTEhvNHNubEYxYjluMF9TRklYTzgyUWJuVWoxU1MtTWJUZW9tdmpfa3djS3pwU19wWVJCV013enlTVmMwSTkzVTZvaXpBO2RjX3B1YmlkPTY_aHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva28_dXRtX21lZGl1bT1jcGMmdXRtX3NvdXJjZT1hZHdvcmRzeW91dHViZSZ1dG1fY2FtcGFpZ249a3Ita28tcHJtLXdvcmtfbWdtdC1kZXNrdG9wLW1haW4tZGcmdXRtX2FkZ3JvdXA9Q29tcGV0aXRvcnNfV01fTSZ1dG1fYmFubmVyPVVUX1llb2dpX1YxX0tPJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzQwMzIyODEyNiZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRRVVoVUt3c3loMjFDWnpHSGZoMTRaZU83ZzViSWlocTR2b0JyRXJvWmNiR3FSOGhnQk1EZFY0MmRIOUZVRXZSb0MtMFG4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRu7180mbbeW6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiwsaTxo7nVuHqXsyNDkhUa2neCbiOb8jiLkA8stTyyQCxZWimlJrwaAujXEALw_wcB&num=4&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_2C2ChAYX2eM7IHYkhkqgTuC2R19w&ctype=110&video_id=UDud6U66oVk&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - link "복잡한 해외 숙소 사업도 먼데이닷컴으로 쉽게 관리, 업무 효율 50% 향상" [ref=e706]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CJMeifgMqaurPIay5rfcP8ImkiQnd69DvhgGao-KawhW0kB8QBCAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGbgYm9A6gDBMgDCqoEsgJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypSWCndye8MVJTbypC6rZaA2MUU-St-Ni000i0RnC3wNhi-mrDboyMtDNlyh61LeFu3khr8oCGJlbksVV9Vo5Mi6IBd7Xw5dXkgUHCBN4z8KecqAGoQGAB4jKgHKIBwGQBwKoB_LAsQKoB7jEsQKoB-G2sQKoB6XPsQKoB-edsQKoB-idsQKoB--1sQKoB_C1sQKoB_nTsQKoB8nasQKoB6ngsQKoB4QIqAem1LECqAeo0huoB7YHqAex3BuoB4HDsQKoB_i_sQKoB7CbsQKoB66xsQKoB_2ysQKoB8jPsQKoB8nPsQKoB83HsQKoB_HRsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB53XsQKoB_SZsQKoB_i_sQKoB53UsQKoB4HGG6gH_K-xAqgH1c4bqAe-2bECqAerxRuoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAqgHwsixApIIC1VEdWQ2VTY2b1ZrqAgBsAgM0gg2CICAgIAEEAIYWjICgAQ6FI_QgICAgASAwICAgMCAgAKqgIAQSNmg0jVQFFiI-Mae-f2UA2ABmgkaaHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva2-xCbb9mCZ-VGqRyAkXyAmPAcgJwgG6C18IAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiASYKGyAD2rgEFTITOhEKDygwSLK02drDBZgZAbggAdABAagCBcACAqgBAdgBAYACAYgCBroDCXZpdHBlemFhYdALEuALAaIMMyABSAFiEwoRY29tLm1vbmRheS5tb25kYXlqEwoRY29tLm1vbmRheS5tb25kYXl4AYgBAdIMBAgBEAHaDCUKChDQnJ2wp_uc81ISAgEDGg0Y3tfDl1cgncuYhcgFQAFKAhAfmg0BEqoNAktSyA0B0g22BWh0dHBzOi8vYWQuZG91YmxlY2xpY2submV0L2RkbS90cmFja2Nsay9ONzI4OTA5LjEyNzczM0dPT0dMRS1ZT1VUVUJFL0IzNDgwMDkyOC40MzcyMTA3NzA7ZGNfdHJrX2FpZD02MzAyNzMzNTY7ZGNfdHJrX2NpZD0yNDc0NDUzMTg7ZGNfbGF0PTtkY19yZGlkPTt0YWdfZm9yX2NoaWxkX2RpcmVjdGVkX3RyZWF0bWVudD07dGZ1YT07Z2Rwcj0ke0dEUFJ9O2dkcHJfY29uc2VudD0ke0dEUFJfQ09OU0VOVF83NTV9O2x0ZD07ZGNfdGR2PTE7ZGNfdHJhbnNwYXJlbnQ9MTs7ZGNfcnVpPTE7ZGNfZXBzPUFIYXM4Y0JxcXJISzJRUk1VTEhvNHNubEYxYjluMF9TRklYTzgyUWJuVWoxU1MtTWJUZW9tdmpfa3djS3pwU19wWVJCV013enlTVmMwSTkzVTZvaXpBO2RjX3B1YmlkPTY_aHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva28_dXRtX21lZGl1bT1jcGMmdXRtX3NvdXJjZT1hZHdvcmRzeW91dHViZSZ1dG1fY2FtcGFpZ249a3Ita28tcHJtLXdvcmtfbWdtdC1kZXNrdG9wLW1haW4tZGcmdXRtX2FkZ3JvdXA9Q29tcGV0aXRvcnNfV01fTSZ1dG1fYmFubmVyPVVUX1llb2dpX1YxX0tPJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzQwMzIyODEyNiZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRRVVoVUt3c3loMjFDWnpHSGZoMTRaZU83ZzViSWlocTR2b0JyRXJvWmNiR3FSOGhnQk1EZFY0MmRIOUZVRXZSb0MtMFG4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRu7180mbbeW6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiwsaTxo7nVuHqXsyNDkhUa2neCbiOb8jiLkA8stTyyQCxZWimlJrwaAujXEALw_wcB&num=4&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_2C2ChAYX2eM7IHYkhkqgTuC2R19w&ctype=110&video_id=UDud6U66oVk&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e707]:
+                    - button "monday.com" [ref=e711]
+                    - generic [ref=e715]:
+                      - generic [ref=e716]: 스폰서
+                      - text: ·
+                    - generic [ref=e718]: monday.com
+                - button "내 광고 센터" [ref=e721]
+              - generic [ref=e729]:
+                - link "시청" [ref=e732]:
+                  - /url: /watch?v=UDud6U66oVk
+                  - generic [ref=e733]: 시청
+                - link "시작하기" [ref=e739]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CJMeifgMqaurPIay5rfcP8ImkiQnd69DvhgGao-KawhW0kB8QBCAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGbgYm9A6gDBMgDCqoEsgJP0NphFIPXFshVQawFaf-LYmh9DozOjNNpr9J1S4Y49G4dNJaAmG3WnHfcUoAJZAB9NZ7tvVcPSwc9IwJrq7J6SL-VjVVmnzqnrwXDrfgWo2JHvXIgZLHfiu1tE_PVCUP4YuxwopgAekpvQ86ArCRBEkBvjaJYbgo3iMnOL_OfSANZyxvjw-g2gQH3vwrfTBavDvSV-oUWj2P1gWCnRPNToik-f49QiuliYERwQq8BDY3PwwJSwfSNgUkfiMQWjYwHW50cRldNkLh9jICtzeuLk6wi-N0EKxY9_sL7KzRt0zx1vcIl3Qlj76g6DHvdaIoypSWCndye8MVJTbypC6rZaA2MUU-St-Ni000i0RnC3wNhi-mrDboyMtDNlyh61LeFu3khr8oCGJlbksVV9Vo5Mi6IBd7Xw5dXkgUHCBN4z8KecqAGoQGAB4jKgHKIBwGQBwKoB_LAsQKoB7jEsQKoB-G2sQKoB6XPsQKoB-edsQKoB-idsQKoB--1sQKoB_C1sQKoB_nTsQKoB8nasQKoB6ngsQKoB4QIqAem1LECqAeo0huoB7YHqAex3BuoB4HDsQKoB_i_sQKoB7CbsQKoB66xsQKoB_2ysQKoB8jPsQKoB8nPsQKoB83HsQKoB_HRsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB53XsQKoB_SZsQKoB_i_sQKoB53UsQKoB4HGG6gH_K-xAqgH1c4bqAe-2bECqAerxRuoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAqgHwsixApIIC1VEdWQ2VTY2b1ZrqAgBsAgM0gg2CICAgIAEEAIYWjICgAQ6FI_QgICAgASAwICAgMCAgAKqgIAQSNmg0jVQFFiI-Mae-f2UA2ABmgkaaHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva2-xCbb9mCZ-VGqRyAkXyAmPAcgJwgG6C18IAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiASYKGyAD2rgEFTITOhEKDygwSLK02drDBZgZAbggAdABAagCBcACAqgBAdgBAYACAYgCBroDCXZpdHBlemFhYdALEuALAaIMMyABSAFiEwoRY29tLm1vbmRheS5tb25kYXlqEwoRY29tLm1vbmRheS5tb25kYXl4AYgBAdIMBAgBEAHaDCUKChDQnJ2wp_uc81ISAgEDGg0Y3tfDl1cgncuYhcgFQAFKAhAfmg0BEqoNAktSyA0B0g22BWh0dHBzOi8vYWQuZG91YmxlY2xpY2submV0L2RkbS90cmFja2Nsay9ONzI4OTA5LjEyNzczM0dPT0dMRS1ZT1VUVUJFL0IzNDgwMDkyOC40MzcyMTA3NzA7ZGNfdHJrX2FpZD02MzAyNzMzNTY7ZGNfdHJrX2NpZD0yNDc0NDUzMTg7ZGNfbGF0PTtkY19yZGlkPTt0YWdfZm9yX2NoaWxkX2RpcmVjdGVkX3RyZWF0bWVudD07dGZ1YT07Z2Rwcj0ke0dEUFJ9O2dkcHJfY29uc2VudD0ke0dEUFJfQ09OU0VOVF83NTV9O2x0ZD07ZGNfdGR2PTE7ZGNfdHJhbnNwYXJlbnQ9MTs7ZGNfcnVpPTE7ZGNfZXBzPUFIYXM4Y0JxcXJISzJRUk1VTEhvNHNubEYxYjluMF9TRklYTzgyUWJuVWoxU1MtTWJUZW9tdmpfa3djS3pwU19wWVJCV013enlTVmMwSTkzVTZvaXpBO2RjX3B1YmlkPTY_aHR0cHM6Ly9tb25kYXkuY29tL2xhbmcva28_dXRtX21lZGl1bT1jcGMmdXRtX3NvdXJjZT1hZHdvcmRzeW91dHViZSZ1dG1fY2FtcGFpZ249a3Ita28tcHJtLXdvcmtfbWdtdC1kZXNrdG9wLW1haW4tZGcmdXRtX2FkZ3JvdXA9Q29tcGV0aXRvcnNfV01fTSZ1dG1fYmFubmVyPVVUX1llb2dpX1YxX0tPJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMzQwMzIyODEyNiZ3YnJhaWQ9Q2tVS0NRandscVRSQmhDUkFSSTBBTWw4dWlRRVVoVUt3c3loMjFDWnpHSGZoMTRaZU83ZzViSWlocTR2b0JyRXJvWmNiR3FSOGhnQk1EZFY0MmRIOUZVRXZSb0MtMFG4E____________wGIFAKwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXRu7180mbbeW6FwoQASgAMAE4AUgB0BgB8BgBgBkDwhkCCAE&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxiwsaTxo7nVuHqXsyNDkhUa2neCbiOb8jiLkA8stTyyQCxZWimlJrwaAujXEALw_wcB&num=4&cid=CAESpAHg9lgq4vT8gjEa6hwCQnoExKnvMIzOHvhgLK0YwkMHCesLphHsIViZwcwUKnjWSQ6JzLWpMN7DGw2q9fsU-Hb7z2CiSmPIuM3NRfe3DZSgYW7nFiDglKAnRmeac6sUPJr_Xf1JpOu_3NriqBbiWr8mHyEkBoH4imCoc8dgu-3zeauqNakBPL0h49m2BoVinRguDVrnQgeOFr8lKediXi5CwQYgEg&ad_cpn=%5BCPN%5D&sig=AOD64_2C2ChAYX2eM7IHYkhkqgTuC2R19w&ctype=110&video_id=UDud6U66oVk&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - generic [ref=e740]: 시작하기
+          - generic [ref=e745]:
+            - link [ref=e747] [cursor=pointer]:
+              - /url: /watch?v=Ohq839nzOCk&list=RDOhq839nzOCk&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e749] [cursor=pointer]:
+              - generic [ref=e750]:
+                - generic [ref=e751]:
+                  - heading "밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke 4분 19초" [level=3] [ref=e752]:
+                    - link "밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke 4분 19초" [ref=e753]:
+                      - /url: /watch?v=Ohq839nzOCk&list=RDOhq839nzOCk&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 밤 편지 - 아이유(Through the Night - IU) (KY.49492) / KY Karaoke
+                  - button "작업 메뉴" [ref=e757]
+                - generic [ref=e761]:
+                  - generic [ref=e762]: 조회수 2.5천회
+                  - generic [ref=e763]: •6개월 전
+              - generic [ref=e764]:
+                - link "금영 노래방 공식 유튜브 채널 채널로 이동" [ref=e765]:
+                  - /url: /@KARAOKEKY
+                - generic [ref=e766]:
+                  - link "금영 노래방 공식 유튜브 채널" [ref=e770]:
+                    - /url: /@KARAOKEKY
+                  - img "인증됨" [ref=e775]
+              - generic [ref=e777]:
+                - generic [ref=e778]: "곡 정보 ☆ 번호 : 49492 제목 : 밤 편지 가수 : 아이유 작사 : 아이유 작곡 : 김제휘,김희원 Copyrightckeumyoung 매일매일 새로운 ..."
+                - tooltip "tooltip"
+          - generic [ref=e780]:
+            - link [ref=e782] [cursor=pointer]:
+              - /url: /watch?v=ds6VXIU2QLE&list=RDds6VXIU2QLE&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e784] [cursor=pointer]:
+              - generic [ref=e785]:
+                - generic [ref=e786]:
+                  - heading "아이유 (IU) - 밤편지 피아노 반주 (Acoustic Piano MR) 4분 30초" [level=3] [ref=e787]:
+                    - link "아이유 (IU) - 밤편지 피아노 반주 (Acoustic Piano MR) 4분 30초" [ref=e788]:
+                      - /url: /watch?v=ds6VXIU2QLE&list=RDds6VXIU2QLE&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 아이유 (IU) - 밤편지 피아노 반주 (Acoustic Piano MR)
+                  - button "작업 메뉴" [ref=e792]
+                - generic [ref=e796]:
+                  - generic [ref=e797]: 조회수 1.1만회
+                  - generic [ref=e798]: •5년 전
+              - generic [ref=e799]:
+                - link "신반주 채널로 이동" [ref=e800]:
+                  - /url: /@sinpiano98
+                - link "신반주" [ref=e805]:
+                  - /url: /@sinpiano98
+              - generic [ref=e806]:
+                - generic [ref=e807]: 안녕하세요. 신반주 입니다! 아이유_밤편지 반주 입니다! 아이유 노래들 중에서 가장 많이 듣고 좋아하는 노래입니다! 반주를 만들면서 ...
+                - tooltip "tooltip"
+          - generic [ref=e809]:
+            - link [ref=e811] [cursor=pointer]:
+              - /url: /watch?v=7QFY5U7dxW4&list=RD7QFY5U7dxW4&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e813] [cursor=pointer]:
+              - generic [ref=e814]:
+                - generic [ref=e815]:
+                  - heading "여-2key | 아이유 - 밤편지 MR (여-2key) 4분 13초" [level=3] [ref=e816]:
+                    - link "여-2key | 아이유 - 밤편지 MR (여-2key) 4분 13초" [ref=e817]:
+                      - /url: /watch?v=7QFY5U7dxW4&list=RD7QFY5U7dxW4&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 여-2key | 아이유 - 밤편지 MR (여-2key)
+                  - button "작업 메뉴" [ref=e821]
+                - generic [ref=e825]:
+                  - generic [ref=e826]: 조회수 1.4천회
+                  - generic [ref=e827]: •6년 전
+              - generic [ref=e828]:
+                - link "하다지 MR 채널로 이동" [ref=e829]:
+                  - /url: /@hadajimr
+                - link "하다지 MR" [ref=e834]:
+                  - /url: /@hadajimr
+              - generic [ref=e835]:
+                - text: 저의 음원파일 자체를 공유하거나 다른 사이트에 재업로드 하지 마세요 (영상bgm, 보컬, 리코더, 플룻, 바이올린 등 커버된 음원은 ...
+                - tooltip "tooltip"
+          - generic [ref=e837]:
+            - link [ref=e839] [cursor=pointer]:
+              - /url: /watch?v=05Yu-Ld27IM&list=RD05Yu-Ld27IM&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+            - generic [ref=e841] [cursor=pointer]:
+              - generic [ref=e842]:
+                - generic [ref=e843]:
+                  - heading "밤편지 - 아이유 [MR/INST/노래방] 4분 14초" [level=3] [ref=e844]:
+                    - link "밤편지 - 아이유 [MR/INST/노래방] 4분 14초" [ref=e845]:
+                      - /url: /watch?v=05Yu-Ld27IM&list=RD05Yu-Ld27IM&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+                      - text: 밤편지 - 아이유 [MR/INST/노래방]
+                  - button "작업 메뉴" [ref=e849]
+                - generic [ref=e853]:
+                  - generic [ref=e854]: 조회수 421회
+                  - generic [ref=e855]: •4년 전
+              - generic [ref=e856]:
+                - link "popix 팝픽스 K-POP 채널로 이동" [ref=e857]:
+                  - /url: /@popixk-pop5719
+                - link "popix 팝픽스 K-POP" [ref=e862]:
+                  - /url: /@popixk-pop5719
+              - generic [ref=e863]:
+                - generic [ref=e864]: popix는 MR(반주) 제작 앱입니다. 세상의 모든 노래를 MR로 만들고 빠르기, 음높이도 조절할 수 있어요. 노래방 반주보다 좋은 고품질 ...
+                - tooltip "tooltip"
+  - generic [ref=e890]:
+    - link "[TJ노래방 / 멜로디제거] 밤편지 - IU / TJ Karaoke 4분 20초":
+      - /url: /watch?v=IISgN6DiU1k&list=RDIISgN6DiU1k&start_radio=1&pp=ygUi67Ck7Y647KeAIFRK64W4656Y67CpIGluc3RydW1lbnRhbKAHAQ%3D%3D
+      - generic [ref=e891] [cursor=pointer]:
+        - generic:
+          - generic:
+            - generic:
+              - img

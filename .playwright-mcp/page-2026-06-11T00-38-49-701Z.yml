@@ -1,0 +1,237 @@
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - button "가이드" [active] [ref=e9] [cursor=pointer]
+        - generic [ref=e11]:
+          - link "YouTube 홈" [ref=e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e16]: KR
+        - button "탐색 건너뛰기" [ref=e20] [cursor=pointer]:
+          - generic [ref=e21]: 탐색 건너뛰기
+      - generic [ref=e25]:
+        - search [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - combobox "검색" [expanded] [ref=e30]: 좋은날 IU TJ노래방 MR
+              - button [ref=e33] [cursor=pointer]
+              - button "검색어 삭제" [ref=e35] [cursor=pointer]
+            - button "Search" [ref=e40] [cursor=pointer]
+        - generic [ref=e43]:
+          - button "음성으로 검색" [ref=e45] [cursor=pointer]
+          - tooltip "tooltip"
+  - main [ref=e57]:
+    - generic [ref=e58]:
+      - generic [ref=e60]:
+        - generic [ref=e63]:
+          - tablist [ref=e65]:
+            - tab "전체" [selected] [ref=e69] [cursor=pointer]:
+              - generic [ref=e71]: 전체
+            - tab "Shorts" [ref=e78] [cursor=pointer]:
+              - generic [ref=e80]: Shorts
+            - tab "시청하지 않음" [ref=e87] [cursor=pointer]:
+              - generic [ref=e89]: 시청하지 않음
+            - tab "감상한 동영상" [ref=e96] [cursor=pointer]:
+              - generic [ref=e98]: 감상한 동영상
+            - tab "동영상" [ref=e105] [cursor=pointer]:
+              - generic [ref=e107]: 동영상
+            - tab "최근에 업로드된 동영상" [ref=e114] [cursor=pointer]:
+              - generic [ref=e116]: 최근에 업로드된 동영상
+            - tab "라이브" [ref=e123] [cursor=pointer]:
+              - generic [ref=e125]: 라이브
+          - button "다음" [ref=e133] [cursor=pointer]
+        - generic [ref=e140]:
+          - button "검색 필터" [ref=e142] [cursor=pointer]:
+            - generic [ref=e143]: 필터
+          - tooltip "tooltip"
+      - generic [ref=e154]:
+        - generic [ref=e156]:
+          - link [ref=e158] [cursor=pointer]:
+            - /url: /watch?v=NbmtT4n2hyk&list=RDNbmtT4n2hyk&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+            - img [ref=e160]
+          - generic [ref=e161] [cursor=pointer]:
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - heading "[TJ노래방] 좋은날 - IU / TJ Karaoke 3분 58초" [level=3] [ref=e164]:
+                  - link "[TJ노래방] 좋은날 - IU / TJ Karaoke 3분 58초" [ref=e165]:
+                    - /url: /watch?v=NbmtT4n2hyk&list=RDNbmtT4n2hyk&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+                    - text: "[TJ노래방] 좋은날 - IU / TJ Karaoke"
+                - button "작업 메뉴" [ref=e169]
+              - generic [ref=e173]:
+                - generic [ref=e174]: 조회수 650만회
+                - generic [ref=e175]: •11년 전
+            - generic [ref=e176]:
+              - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e177]:
+                - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+              - generic [ref=e179]:
+                - link "TJ노래방 공식 유튜브채널" [ref=e183]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - img "인증됨" [ref=e188]
+            - generic [ref=e190]:
+              - generic [ref=e191]: Good Day -- IU -- Karaoke Song NO. 33393 좋은날 -- 아이유 -- TJ노래방 곡번호 33393 If you want more K-Pop Karaoke?
+              - tooltip "tooltip"
+        - generic [ref=e193]:
+          - link [ref=e195] [cursor=pointer]:
+            - /url: /watch?v=qO9xHpFjhzU&list=RDqO9xHpFjhzU&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+            - img [ref=e197]
+          - generic [ref=e198] [cursor=pointer]:
+            - generic [ref=e199]:
+              - generic [ref=e200]:
+                - heading "[TJ노래방 / 멜로디제거] 좋은날 - IU / TJ Karaoke 3분 54초" [level=3] [ref=e201]:
+                  - link "[TJ노래방 / 멜로디제거] 좋은날 - IU / TJ Karaoke 3분 54초" [ref=e202]:
+                    - /url: /watch?v=qO9xHpFjhzU&list=RDqO9xHpFjhzU&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+                    - text: "[TJ노래방 / 멜로디제거] 좋은날 - IU / TJ Karaoke"
+                - button "작업 메뉴" [ref=e206]
+              - generic [ref=e210]:
+                - generic [ref=e211]: 조회수 10만회
+                - generic [ref=e212]: •5년 전
+            - generic [ref=e213]:
+              - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e214]:
+                - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+              - generic [ref=e216]:
+                - link "TJ노래방 공식 유튜브채널" [ref=e220]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - img "인증됨" [ref=e225]
+            - generic [ref=e227]:
+              - generic [ref=e228]: 좋은날 -- IU TJ 노래방 곡번호.33393 멜로디제거 버전입니다. TJ KARAOKE 유튜브 노래방으로 노래 연습하고 TJ 노래방에 가서 불러 ...
+              - tooltip "tooltip"
+        - generic [ref=e230] [cursor=pointer]:
+          - link [ref=e231]:
+            - /url: /watch?v=NbmtT4n2hyk&list=RDNbmtT4n2hyk&start_radio=1
+            - generic [ref=e243]: 믹스 재생목록
+          - generic [ref=e245]:
+            - generic [ref=e246]:
+              - heading "믹스 - [TJ노래방] 좋은날 - IU / TJ Karaoke" [level=3] [ref=e247]:
+                - link "믹스 - [TJ노래방] 좋은날 - IU / TJ Karaoke" [ref=e248]:
+                  - /url: /watch?v=NbmtT4n2hyk&list=RDNbmtT4n2hyk&start_radio=1
+              - generic [ref=e250]:
+                - group [ref=e251]:
+                  - generic [ref=e252]: TJ 노래방, 아이유(IU), Hamlet Trương 등
+                - group [ref=e253]
+                - group [ref=e254]:
+                  - link "[TJ노래방] 좋은날 - IU / TJ Karaoke · 3:58" [ref=e256]:
+                    - /url: /watch?v=NbmtT4n2hyk&list=RDNbmtT4n2hyk&start_radio=1
+                - group [ref=e257]:
+                  - link "Thương Mấy Cũng Là Người Dưng | Cover-Tj | · 5:43" [ref=e259]:
+                    - /url: /watch?v=Gz_7DcUGT_M&list=RDNbmtT4n2hyk&start_radio=1
+                - group [ref=e260]
+            - button "추가 작업" [ref=e263]
+        - generic [ref=e277] [cursor=pointer]:
+          - link [ref=e278]:
+            - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CACf4kwMqaobaG6GDqsYPuKzAuAuFqOLThwGS4P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEsQJP0IhJxfWaxaROLvIucO9hwebxFRZiqEajjBoVn5C1EuIepVViheViobZkVSD2IPu0xO1CoXSSDLdNCcOSQTm0855xBy0jNd8LRCFa8-ejx4ldAtL_hFzLrx_zskDvAQ4XsTpauKb7R6iCWa3GAihSMN5RTv0i17OTUgMFbIYupUMgRm35PzZNVTsiYlRaU5_pzVLZVn4OGP9itakgeVdD9qOvv0EuUinzM8fRPKoUcZ-nQ199rnrmg9jbbqYVXxk33TKyjk-qWJ92yD2as6Q23EBMByMIgBOv1IPTPebkniTgaGbWk-KsrSonMiMvZ5W2wj8px2uUm73KoNhiAu7N8EIPaqimYL7vsfflKwTnRpt2DHhz6eGxxbqjpRh1sk3wTNdzLWup4fHdbPv6E8IRWogFm-T7hVaSBQgIE3ijgL-tHKAGoQGAB9yDgpIciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtrQjRvT0FNZmpHb6gIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRY4ODCqPn9lANgAZoJFGh0dHBzOi8vY2hhdGdwdC5jb20vsQlIyYaoz2yg8sgJF8gJjwHICcIBmAsBugtdCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awd2aXRwZXJi0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCUKChCArYqYt9ibqT4SAgEDGg0Ym-T7hVYg07CPyswFQAFKAhAfmg0BEqoNAktSyA0B0g2wA2h0dHBzOi8vY2hhdGdwdC5jb20vP21vZGU9ZGVmYXVsdCZwcm9tcHQ9P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09cHJvZ3JhbW1hdGljJnV0bV9jYW1wYWlnbj1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JnV0bV9jb250ZW50PUdPT0dfQ19QU0RfREdOX0NvcmVfQ0hUX1NFQV9BQ1FfUEVSX0lOVF9XRUJfQVBBQ19LUl9LT18xMDE0MjUmY19pZD0yMzA5Nzk2MzAzNSZjX2FnaWQ9MTkyMzU1MjI3NzMxJmNfY3JpZD04MDg5MzAyNDY0OTMmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzMDk3OTYzMDM1JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVJFM2pYSnZtcVdFWTFmYzNnT0ZzWnA2SFdWYlJmRFlPZ2F3eGpJM1BWeHVueVVaTW15U1pYb2h6d3ZtTFJEU1JvQ0llMLgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRdGYCIfPcaYSboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxhNZiIA7-6CmmVLqxSD7kYGtz8x5O9t7PJF91Xuf0kQhIsMszGtGrwaAhY_EALw_wcB&num=1&cid=CAESpAHg9juk0sBfpBowEgIeNo5AV8eGYZMlRW1zP_ZNvLfl7oI9ITFRYmbLWJO18_IlJC-B7jBYA9oOYmpxUaYeEaMvzwK4_HKkxMLToc_mOq-ygzwR1vVOClLGLBk2jnHTR9i_2rRi4uoKXGjJ-qdC8y7EUcWKYuGo1Yapa2JV5HD74J7NWy6hORhHhVtDQ067Kj9BiT108-AKo_9TnCfduaq57E64IA&ad_cpn=%5BCPN%5D&sig=AOD64_3JHPX-gDB07EhFep8Soa8QnYFSfQ&ctype=110&video_id=kB4oOAMfjGo&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - button [ref=e283]
+          - generic [ref=e289]:
+            - generic [ref=e290]:
+              - generic [ref=e291]:
+                - link "더 새롭게 업그레이드된 ChatGPT 이미지와 함께, 야심찬 설계 계획을 구현해 보세요." [ref=e294]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CACf4kwMqaobaG6GDqsYPuKzAuAuFqOLThwGS4P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEsQJP0IhJxfWaxaROLvIucO9hwebxFRZiqEajjBoVn5C1EuIepVViheViobZkVSD2IPu0xO1CoXSSDLdNCcOSQTm0855xBy0jNd8LRCFa8-ejx4ldAtL_hFzLrx_zskDvAQ4XsTpauKb7R6iCWa3GAihSMN5RTv0i17OTUgMFbIYupUMgRm35PzZNVTsiYlRaU5_pzVLZVn4OGP9itakgeVdD9qOvv0EuUinzM8fRPKoUcZ-nQ199rnrmg9jbbqYVXxk33TKyjk-qWJ92yD2as6Q23EBMByMIgBOv1IPTPebkniTgaGbWk-KsrSonMiMvZ5W2wj8px2uUm73KoNhiAu7N8EIPaqimYL7vsfflKwTnRpt2DHhz6eGxxbqjpRh1sk3wTNdzLWup4fHdbPv6E8IRWogFm-T7hVaSBQgIE3ijgL-tHKAGoQGAB9yDgpIciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtrQjRvT0FNZmpHb6gIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRY4ODCqPn9lANgAZoJFGh0dHBzOi8vY2hhdGdwdC5jb20vsQlIyYaoz2yg8sgJF8gJjwHICcIBmAsBugtdCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awd2aXRwZXJi0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCUKChCArYqYt9ibqT4SAgEDGg0Ym-T7hVYg07CPyswFQAFKAhAfmg0BEqoNAktSyA0B0g2wA2h0dHBzOi8vY2hhdGdwdC5jb20vP21vZGU9ZGVmYXVsdCZwcm9tcHQ9P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09cHJvZ3JhbW1hdGljJnV0bV9jYW1wYWlnbj1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JnV0bV9jb250ZW50PUdPT0dfQ19QU0RfREdOX0NvcmVfQ0hUX1NFQV9BQ1FfUEVSX0lOVF9XRUJfQVBBQ19LUl9LT18xMDE0MjUmY19pZD0yMzA5Nzk2MzAzNSZjX2FnaWQ9MTkyMzU1MjI3NzMxJmNfY3JpZD04MDg5MzAyNDY0OTMmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzMDk3OTYzMDM1JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVJFM2pYSnZtcVdFWTFmYzNnT0ZzWnA2SFdWYlJmRFlPZ2F3eGpJM1BWeHVueVVaTW15U1pYb2h6d3ZtTFJEU1JvQ0llMLgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRdGYCIfPcaYSboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxhNZiIA7-6CmmVLqxSD7kYGtz8x5O9t7PJF91Xuf0kQhIsMszGtGrwaAhY_EALw_wcB&num=1&cid=CAESpAHg9juk0sBfpBowEgIeNo5AV8eGYZMlRW1zP_ZNvLfl7oI9ITFRYmbLWJO18_IlJC-B7jBYA9oOYmpxUaYeEaMvzwK4_HKkxMLToc_mOq-ygzwR1vVOClLGLBk2jnHTR9i_2rRi4uoKXGjJ-qdC8y7EUcWKYuGo1Yapa2JV5HD74J7NWy6hORhHhVtDQ067Kj9BiT108-AKo_9TnCfduaq57E64IA&ad_cpn=%5BCPN%5D&sig=AOD64_3JHPX-gDB07EhFep8Soa8QnYFSfQ&ctype=110&video_id=kB4oOAMfjGo&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - link "당신의 공간을 위한, 더 스마트한 아이디어." [ref=e297]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CACf4kwMqaobaG6GDqsYPuKzAuAuFqOLThwGS4P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEsQJP0IhJxfWaxaROLvIucO9hwebxFRZiqEajjBoVn5C1EuIepVViheViobZkVSD2IPu0xO1CoXSSDLdNCcOSQTm0855xBy0jNd8LRCFa8-ejx4ldAtL_hFzLrx_zskDvAQ4XsTpauKb7R6iCWa3GAihSMN5RTv0i17OTUgMFbIYupUMgRm35PzZNVTsiYlRaU5_pzVLZVn4OGP9itakgeVdD9qOvv0EuUinzM8fRPKoUcZ-nQ199rnrmg9jbbqYVXxk33TKyjk-qWJ92yD2as6Q23EBMByMIgBOv1IPTPebkniTgaGbWk-KsrSonMiMvZ5W2wj8px2uUm73KoNhiAu7N8EIPaqimYL7vsfflKwTnRpt2DHhz6eGxxbqjpRh1sk3wTNdzLWup4fHdbPv6E8IRWogFm-T7hVaSBQgIE3ijgL-tHKAGoQGAB9yDgpIciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtrQjRvT0FNZmpHb6gIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRY4ODCqPn9lANgAZoJFGh0dHBzOi8vY2hhdGdwdC5jb20vsQlIyYaoz2yg8sgJF8gJjwHICcIBmAsBugtdCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awd2aXRwZXJi0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCUKChCArYqYt9ibqT4SAgEDGg0Ym-T7hVYg07CPyswFQAFKAhAfmg0BEqoNAktSyA0B0g2wA2h0dHBzOi8vY2hhdGdwdC5jb20vP21vZGU9ZGVmYXVsdCZwcm9tcHQ9P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09cHJvZ3JhbW1hdGljJnV0bV9jYW1wYWlnbj1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JnV0bV9jb250ZW50PUdPT0dfQ19QU0RfREdOX0NvcmVfQ0hUX1NFQV9BQ1FfUEVSX0lOVF9XRUJfQVBBQ19LUl9LT18xMDE0MjUmY19pZD0yMzA5Nzk2MzAzNSZjX2FnaWQ9MTkyMzU1MjI3NzMxJmNfY3JpZD04MDg5MzAyNDY0OTMmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzMDk3OTYzMDM1JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVJFM2pYSnZtcVdFWTFmYzNnT0ZzWnA2SFdWYlJmRFlPZ2F3eGpJM1BWeHVueVVaTW15U1pYb2h6d3ZtTFJEU1JvQ0llMLgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRdGYCIfPcaYSboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxhNZiIA7-6CmmVLqxSD7kYGtz8x5O9t7PJF91Xuf0kQhIsMszGtGrwaAhY_EALw_wcB&num=1&cid=CAESpAHg9juk0sBfpBowEgIeNo5AV8eGYZMlRW1zP_ZNvLfl7oI9ITFRYmbLWJO18_IlJC-B7jBYA9oOYmpxUaYeEaMvzwK4_HKkxMLToc_mOq-ygzwR1vVOClLGLBk2jnHTR9i_2rRi4uoKXGjJ-qdC8y7EUcWKYuGo1Yapa2JV5HD74J7NWy6hORhHhVtDQ067Kj9BiT108-AKo_9TnCfduaq57E64IA&ad_cpn=%5BCPN%5D&sig=AOD64_3JHPX-gDB07EhFep8Soa8QnYFSfQ&ctype=110&video_id=kB4oOAMfjGo&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - generic [ref=e298]:
+                  - button "ChatGPT" [ref=e302]
+                  - generic [ref=e306]:
+                    - generic [ref=e307]: 스폰서
+                    - text: ·
+                  - generic [ref=e309]: OpenAI
+              - button "내 광고 센터" [ref=e312]
+            - generic [ref=e320]:
+              - link "시청" [ref=e323]:
+                - /url: /watch?v=kB4oOAMfjGo
+                - generic [ref=e324]: 시청
+              - link "가입" [ref=e330]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CACf4kwMqaobaG6GDqsYPuKzAuAuFqOLThwGS4P3HkxW0kB8QASAAYJuD6YScKYIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGXp9CRPqgDBMgDCqoEsQJP0IhJxfWaxaROLvIucO9hwebxFRZiqEajjBoVn5C1EuIepVViheViobZkVSD2IPu0xO1CoXSSDLdNCcOSQTm0855xBy0jNd8LRCFa8-ejx4ldAtL_hFzLrx_zskDvAQ4XsTpauKb7R6iCWa3GAihSMN5RTv0i17OTUgMFbIYupUMgRm35PzZNVTsiYlRaU5_pzVLZVn4OGP9itakgeVdD9qOvv0EuUinzM8fRPKoUcZ-nQ199rnrmg9jbbqYVXxk33TKyjk-qWJ92yD2as6Q23EBMByMIgBOv1IPTPebkniTgaGbWk-KsrSonMiMvZ5W2wj8px2uUm73KoNhiAu7N8EIPaqimYL7vsfflKwTnRpt2DHhz6eGxxbqjpRh1sk3wTNdzLWup4fHdbPv6E8IRWogFm-T7hVaSBQgIE3ijgL-tHKAGoQGAB9yDgpIciAcBkAcCqAfywLECqAe4xLECqAfhtrECqAelz7ECqAfnnbECqAfonbECqAfvtbECqAfwtbECqAf507ECqAfJ2rECqAep4LECqAeECKgHptSxAqgHqNIbqAe2B6gHsdwbqAeBw7ECqAf4v7ECqAewm7ECqAeusbECqAf9srECqAfIz7ECqAfJz7ECqAfNx7ECqAfx0bECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAed17ECqAf0mbECqAf4v7ECqAed1LECqAeBxhuoB_yvsQKoB9XOG6gHvtmxAqgHq8UbqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtrQjRvT0FNZmpHb6gIAbAIDNIINgiAgICABBACGFoyAoAEOhSP0ICAgIAEgMCAgIDAgIACqoCAEEjZoNI1UBRY4ODCqPn9lANgAZoJFGh0dHBzOi8vY2hhdGdwdC5jb20vsQlIyYaoz2yg8sgJF8gJjwHICcIBmAsBugtdCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEmChsgA9q4BBUyEzoRCg8oMEiytNnawwWYGQG4IAHQAQGoAgXAAgKoAQHYAQGAAgGIAgW6Awd2aXRwZXJi0AsSogwfIAFIAWoUChJjb20ub3BlbmFpLmNoYXRncHR4AYgBAdIMBAgBEAHaDCUKChCArYqYt9ibqT4SAgEDGg0Ym-T7hVYg07CPyswFQAFKAhAfmg0BEqoNAktSyA0B0g2wA2h0dHBzOi8vY2hhdGdwdC5jb20vP21vZGU9ZGVmYXVsdCZwcm9tcHQ9P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09cHJvZ3JhbW1hdGljJnV0bV9jYW1wYWlnbj1HT09HX0NfUFNEX0RHTl9Db3JlX0NIVF9TRUFfQUNRX1BFUl9JTlRfV0VCX0FQQUNfS1JfS09fMTAxNDI1JnV0bV9jb250ZW50PUdPT0dfQ19QU0RfREdOX0NvcmVfQ0hUX1NFQV9BQ1FfUEVSX0lOVF9XRUJfQVBBQ19LUl9LT18xMDE0MjUmY19pZD0yMzA5Nzk2MzAzNSZjX2FnaWQ9MTkyMzU1MjI3NzMxJmNfY3JpZD04MDg5MzAyNDY0OTMmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzMDk3OTYzMDM1JndicmFpZD1Da1VLQ1Fqd2xxVFJCaENSQVJJMEFNbDh1aVJFM2pYSnZtcVdFWTFmYzNnT0ZzWnA2SFdWYlJmRFlPZ2F3eGpJM1BWeHVueVVaTW15U1pYb2h6d3ZtTFJEU1JvQ0llMLgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRdGYCIfPcaYSboXChABKAAwATgBSAHQGAHwGAGAGQPCGQIIAQ&ase=2&gclid=Cj0KCQjwlqTRBhCBARIsANrkrxhNZiIA7-6CmmVLqxSD7kYGtz8x5O9t7PJF91Xuf0kQhIsMszGtGrwaAhY_EALw_wcB&num=1&cid=CAESpAHg9juk0sBfpBowEgIeNo5AV8eGYZMlRW1zP_ZNvLfl7oI9ITFRYmbLWJO18_IlJC-B7jBYA9oOYmpxUaYeEaMvzwK4_HKkxMLToc_mOq-ygzwR1vVOClLGLBk2jnHTR9i_2rRi4uoKXGjJ-qdC8y7EUcWKYuGo1Yapa2JV5HD74J7NWy6hORhHhVtDQ067Kj9BiT108-AKo_9TnCfduaq57E64IA&ad_cpn=%5BCPN%5D&sig=AOD64_3JHPX-gDB07EhFep8Soa8QnYFSfQ&ctype=110&video_id=kB4oOAMfjGo&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - generic [ref=e331]: 가입
+        - generic [ref=e336]:
+          - link [ref=e338] [cursor=pointer]:
+            - /url: /watch?v=K81xT11OU4Y&list=RDK81xT11OU4Y&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+          - generic [ref=e340] [cursor=pointer]:
+            - generic [ref=e341]:
+              - generic [ref=e342]:
+                - heading "[TJ노래방 / 남자키] 좋은날 - IU / TJ Karaoke 3분 58초" [level=3] [ref=e343]:
+                  - link "[TJ노래방 / 남자키] 좋은날 - IU / TJ Karaoke 3분 58초" [ref=e344]:
+                    - /url: /watch?v=K81xT11OU4Y&list=RDK81xT11OU4Y&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+                    - text: "[TJ노래방 / 남자키] 좋은날 - IU / TJ Karaoke"
+                - button "작업 메뉴" [ref=e348]
+              - generic [ref=e352]:
+                - generic [ref=e353]: 조회수 13만회
+                - generic [ref=e354]: •10년 전
+            - generic [ref=e355]:
+              - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e356]:
+                - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+              - generic [ref=e357]:
+                - link "TJ노래방 공식 유튜브채널" [ref=e361]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - img "인증됨" [ref=e366]
+            - generic [ref=e368]:
+              - generic [ref=e369]: "좋은날 - 아이유 TJ 노래방 곡번호.33393 남,여자키버전을 업로드 하였습니다 ▷원곡 : http://youtu.be/ 그리고 언제 어디서나 노래방 ..."
+              - tooltip "tooltip"
+        - generic [ref=e371]:
+          - link [ref=e373] [cursor=pointer]:
+            - /url: /watch?v=KDRfutVZLDw&list=RDKDRfutVZLDw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+          - generic [ref=e375] [cursor=pointer]:
+            - generic [ref=e376]:
+              - generic [ref=e377]:
+                - heading "좋은날 - 아이유 (고퀄리티 MRㅣ멜로디 미포함 | 가사 Kor+Rom) 싱잇 노래방, Singit Karaoke 4분 3초" [level=3] [ref=e378]:
+                  - link "좋은날 - 아이유 (고퀄리티 MRㅣ멜로디 미포함 | 가사 Kor+Rom) 싱잇 노래방, Singit Karaoke 4분 3초" [ref=e379]:
+                    - /url: /watch?v=KDRfutVZLDw&list=RDKDRfutVZLDw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+                    - text: 좋은날 - 아이유 (고퀄리티 MRㅣ멜로디 미포함 | 가사 Kor+Rom) 싱잇 노래방, Singit Karaoke
+                - button "작업 메뉴" [ref=e383]
+              - generic [ref=e387]:
+                - generic [ref=e388]: 조회수 332회
+                - generic [ref=e389]: •3년 전
+            - generic [ref=e390]:
+              - link "싱잇 Singit 채널로 이동" [ref=e391]:
+                - /url: /@singit1
+              - link "싱잇 Singit" [ref=e396]:
+                - /url: /@singit1
+            - generic [ref=e397]:
+              - generic [ref=e398]: "좋은날 - Artist 최신곡, 고퀄리티 MR은 Singit 싱잇 앱에서 더 많은 곡을 고퀄리티 MR로 즐겨보세요 ◼앱 다운로드 : 플레이스토어, ..."
+              - tooltip "tooltip"
+        - generic [ref=e400]:
+          - link [ref=e402] [cursor=pointer]:
+            - /url: /watch?v=N7_wy0chCKw&list=RDN7_wy0chCKw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB0gcJCTkLAYcqIYzv
+          - generic [ref=e404] [cursor=pointer]:
+            - generic [ref=e405]:
+              - generic [ref=e406]:
+                - heading "[TJ노래방] 분홍신 - IU (The Red Shoes - IU) / TJ Karaoke 4분 19초" [level=3] [ref=e407]:
+                  - link "[TJ노래방] 분홍신 - IU (The Red Shoes - IU) / TJ Karaoke 4분 19초" [ref=e408]:
+                    - /url: /watch?v=N7_wy0chCKw&list=RDN7_wy0chCKw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB0gcJCTkLAYcqIYzv
+                    - text: "[TJ노래방] 분홍신 - IU (The Red Shoes - IU) / TJ Karaoke"
+                - button "작업 메뉴" [ref=e412]
+              - generic [ref=e416]:
+                - generic [ref=e417]: 조회수 99만회
+                - generic [ref=e418]: •11년 전
+            - generic [ref=e419]:
+              - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e420]:
+                - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+              - generic [ref=e421]:
+                - link "TJ노래방 공식 유튜브채널" [ref=e425]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - img "인증됨" [ref=e430]
+            - generic [ref=e432]:
+              - generic [ref=e433]: The Red Shoes -- IU -- Karaoke Song NO. 37491 분홍신 -- 아이유 -- TJ노래방 곡번호 37491 If you want more K-Pop Karaoke?
+              - tooltip "tooltip"
+        - generic [ref=e435]:
+          - link [ref=e437] [cursor=pointer]:
+            - /url: /watch?v=fD_pPJ1l3zw&list=RDfD_pPJ1l3zw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+          - generic [ref=e439] [cursor=pointer]:
+            - generic [ref=e440]:
+              - generic [ref=e441]:
+                - heading "[TJ노래방] 싫은날 - IU / TJ Karaoke 4분 5초" [level=3] [ref=e442]:
+                  - link "[TJ노래방] 싫은날 - IU / TJ Karaoke 4분 5초" [ref=e443]:
+                    - /url: /watch?v=fD_pPJ1l3zw&list=RDfD_pPJ1l3zw&start_radio=1&pp=ygUb7KKL7J2A64KgIElVIFRK64W4656Y67CpIE1SoAcB
+                    - text: "[TJ노래방] 싫은날 - IU / TJ Karaoke"
+                - button "작업 메뉴" [ref=e447]
+              - generic [ref=e451]:
+                - generic [ref=e452]: 조회수 5.6만회
+                - generic [ref=e453]: •11년 전
+            - generic [ref=e454]:
+              - link "TJ노래방 공식 유튜브채널 채널로 이동" [ref=e455]:
+                - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+              - generic [ref=e456]:
+                - link "TJ노래방 공식 유튜브채널" [ref=e460]:
+                  - /url: /@TJ%EB%85%B8%EB%9E%98%EB%B0%A9TJKaraoke
+                - img "인증됨" [ref=e465]
+            - generic [ref=e467]:
+              - generic [ref=e468]: Bad Day -- IU -- TJ Karaoke Song NO. 37629 싫은날-- 아이유 -- TJ노래방 곡번호 37629 If you want more K-Pop Karaoke?
+              - tooltip "tooltip"

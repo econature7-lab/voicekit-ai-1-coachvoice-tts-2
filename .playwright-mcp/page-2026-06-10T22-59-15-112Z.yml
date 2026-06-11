@@ -1,0 +1,581 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Suno Logo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "Suno Logo" [ref=e5]
+    - button "Search" [ref=e15] [cursor=pointer]:
+      - img [ref=e17]
+    - button "Notifications" [ref=e21] [cursor=pointer]:
+      - img [ref=e23]
+    - button "More from Suno" [ref=e26] [cursor=pointer]:
+      - img [ref=e28]
+  - generic [ref=e31]:
+    - generic [ref=e36]:
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - heading "Library" [level=1] [ref=e40]
+          - generic [ref=e41]:
+            - button "Audio" [ref=e43] [cursor=pointer]:
+              - generic [ref=e44]:
+                - img [ref=e45]
+                - text: Audio
+            - button [ref=e48] [cursor=pointer]:
+              - img [ref=e50]
+        - generic [ref=e54]:
+          - link "Songs" [ref=e55] [cursor=pointer]:
+            - /url: /me
+            - text: Songs
+          - link "Playlists" [ref=e57] [cursor=pointer]:
+            - /url: /me/playlists
+          - link "Workspaces" [ref=e58] [cursor=pointer]:
+            - /url: /me/workspaces
+          - link "Voices" [ref=e59] [cursor=pointer]:
+            - /url: /me/personas
+          - link "Lyrics" [ref=e60] [cursor=pointer]:
+            - /url: /me/lyrics
+          - link "Styles" [ref=e61] [cursor=pointer]:
+            - /url: /me/styles
+          - link "Cover Art" [ref=e62] [cursor=pointer]:
+            - /url: /me/cover-art
+          - link "Hooks" [ref=e63] [cursor=pointer]:
+            - /url: /me/hooks
+          - link "Liked Hooks" [ref=e64] [cursor=pointer]:
+            - /url: /me/liked-hooks
+          - link "History" [ref=e65] [cursor=pointer]:
+            - /url: /me/history
+          - link "Studio Projects" [ref=e66] [cursor=pointer]:
+            - /url: /me/studio-projects
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - img [ref=e71]
+              - textbox "Search" [ref=e74]
+            - button "Filters (2)" [ref=e76] [cursor=pointer]:
+              - generic [ref=e77]:
+                - img [ref=e78]
+                - text: Filters (2)
+                - img [ref=e81]
+            - button "Newest" [ref=e85] [cursor=pointer]:
+              - generic [ref=e86]:
+                - img [ref=e87]
+                - text: Newest
+                - img [ref=e90]
+          - rowgroup [ref=e131]:
+            - group "밤편지 MR" [ref=e134]:
+              - generic [ref=e135]:
+                - button "Play 밤편지 MR" [ref=e138] [cursor=pointer]:
+                  - img "밤편지 MR artwork" [ref=e139]
+                  - img [ref=e141]
+                  - generic:
+                    - img
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]:
+                      - link "밤편지 MR" [ref=e148] [cursor=pointer]:
+                        - /url: /song/13cc7366-bc3b-40b2-bea9-7c9754b2f01e
+                      - button "Edit title" [ref=e149] [cursor=pointer]:
+                        - img [ref=e150]
+                    - generic [ref=e153]: v5.5
+                  - generic [ref=e154]: korean ballad, slow piano, strings, emotional, cinematic, instrumental, no vocals
+                  - generic [ref=e156]:
+                    - button "Play \"밤편지 MR\"" [ref=e157] [cursor=pointer]:
+                      - img [ref=e159]
+                    - button "Like \"밤편지 MR\"" [ref=e162] [cursor=pointer]:
+                      - img [ref=e164]
+                    - button "Dislike \"밤편지 MR\"" [ref=e168] [cursor=pointer]:
+                      - img [ref=e170]
+                    - button "Share \"밤편지 MR\"" [ref=e173] [cursor=pointer]:
+                      - img [ref=e175]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [expanded] [ref=e180] [cursor=pointer]:
+                - img [ref=e182]
+            - group "밤편지 MR" [ref=e187]:
+              - generic [ref=e188]:
+                - button "Play 밤편지 MR" [ref=e191] [cursor=pointer]:
+                  - img "밤편지 MR artwork" [ref=e192]
+                  - img [ref=e194]
+                  - generic:
+                    - img
+                - generic [ref=e197]:
+                  - generic [ref=e198]:
+                    - generic [ref=e199]:
+                      - link "밤편지 MR" [ref=e201] [cursor=pointer]:
+                        - /url: /song/9f71de2f-4381-4696-8ac3-ab633a140d9f
+                      - button "Edit title" [ref=e202] [cursor=pointer]:
+                        - img [ref=e203]
+                    - generic [ref=e206]: v5.5
+                  - generic [ref=e207]: korean ballad, slow piano, strings, emotional, cinematic, instrumental, no vocals
+                  - generic [ref=e209]:
+                    - button "Play \"밤편지 MR\"" [ref=e210] [cursor=pointer]:
+                      - img [ref=e212]
+                    - button "Like \"밤편지 MR\"" [ref=e215] [cursor=pointer]:
+                      - img [ref=e217]
+                    - button "Dislike \"밤편지 MR\"" [ref=e221] [cursor=pointer]:
+                      - img [ref=e223]
+                    - button "Share \"밤편지 MR\"" [ref=e226] [cursor=pointer]:
+                      - img [ref=e228]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e233] [cursor=pointer]:
+                - img [ref=e235]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e240]:
+              - generic [ref=e241]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e244] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e245]
+                  - img [ref=e247]
+                  - generic: 2:00
+                - generic [ref=e250]:
+                  - generic [ref=e251]:
+                    - generic [ref=e252]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e254] [cursor=pointer]:
+                        - /url: /song/3275770c-df8e-4432-9c21-cc40e24ea548
+                      - button "Edit title" [ref=e255] [cursor=pointer]:
+                        - img [ref=e256]
+                    - generic [ref=e259]: v5.5
+                  - generic [ref=e260]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e262]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e263] [cursor=pointer]:
+                      - generic [ref=e264]:
+                        - img [ref=e265]
+                        - generic [ref=e268]: "1"
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e269] [cursor=pointer]:
+                      - img [ref=e271]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e275] [cursor=pointer]:
+                      - img [ref=e277]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e280] [cursor=pointer]:
+                      - img [ref=e282]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e287] [cursor=pointer]:
+                - img [ref=e289]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e294]:
+              - generic [ref=e295]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e298] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e299]
+                  - img [ref=e301]
+                  - generic: 2:43
+                - generic [ref=e304]:
+                  - generic [ref=e305]:
+                    - generic [ref=e306]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e308] [cursor=pointer]:
+                        - /url: /song/53565be0-086f-4385-bd1f-2d4d616142fa
+                      - button "Edit title" [ref=e309] [cursor=pointer]:
+                        - img [ref=e310]
+                    - generic [ref=e313]: v5.5
+                  - generic [ref=e314]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e316]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e317] [cursor=pointer]:
+                      - img [ref=e319]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e322] [cursor=pointer]:
+                      - img [ref=e324]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e328] [cursor=pointer]:
+                      - img [ref=e330]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e333] [cursor=pointer]:
+                      - img [ref=e335]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e340] [cursor=pointer]:
+                - img [ref=e342]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e347]:
+              - generic [ref=e348]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e351] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e352]
+                  - img [ref=e354]
+                  - generic: 1:52
+                - generic [ref=e357]:
+                  - generic [ref=e358]:
+                    - generic [ref=e359]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e361] [cursor=pointer]:
+                        - /url: /song/a70c2790-0eef-4950-802c-4204326d1690
+                      - button "Edit title" [ref=e362] [cursor=pointer]:
+                        - img [ref=e363]
+                    - generic [ref=e366]: v5.5
+                  - generic [ref=e367]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e369]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e370] [cursor=pointer]:
+                      - img [ref=e372]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e375] [cursor=pointer]:
+                      - img [ref=e377]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e381] [cursor=pointer]:
+                      - img [ref=e383]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e386] [cursor=pointer]:
+                      - img [ref=e388]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e393] [cursor=pointer]:
+                - img [ref=e395]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e400]:
+              - generic [ref=e401]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e404] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e405]
+                  - img [ref=e407]
+                  - generic: 2:32
+                - generic [ref=e410]:
+                  - generic [ref=e411]:
+                    - generic [ref=e412]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e414] [cursor=pointer]:
+                        - /url: /song/e1982e74-04b9-4f89-89c6-46f17551ac82
+                      - button "Edit title" [ref=e415] [cursor=pointer]:
+                        - img [ref=e416]
+                    - generic [ref=e419]: v5.5
+                  - generic [ref=e420]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e422]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e423] [cursor=pointer]:
+                      - img [ref=e425]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e428] [cursor=pointer]:
+                      - img [ref=e430]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e434] [cursor=pointer]:
+                      - img [ref=e436]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e439] [cursor=pointer]:
+                      - img [ref=e441]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e446] [cursor=pointer]:
+                - img [ref=e448]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e453]:
+              - generic [ref=e454]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e457] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e458]
+                  - img [ref=e460]
+                  - generic: 2:22
+                - generic [ref=e463]:
+                  - generic [ref=e464]:
+                    - generic [ref=e465]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e467] [cursor=pointer]:
+                        - /url: /song/5343e902-ceae-422f-8318-b245247f5d62
+                      - button "Edit title" [ref=e468] [cursor=pointer]:
+                        - img [ref=e469]
+                    - generic [ref=e472]: v5.5
+                  - generic [ref=e473]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e475]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e476] [cursor=pointer]:
+                      - img [ref=e478]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e481] [cursor=pointer]:
+                      - img [ref=e483]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e487] [cursor=pointer]:
+                      - img [ref=e489]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e492] [cursor=pointer]:
+                      - img [ref=e494]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e499] [cursor=pointer]:
+                - img [ref=e501]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e506]:
+              - generic [ref=e507]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e510] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e511]
+                  - img [ref=e513]
+                  - generic: 2:08
+                - generic [ref=e516]:
+                  - generic [ref=e517]:
+                    - generic [ref=e518]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e520] [cursor=pointer]:
+                        - /url: /song/67ba057d-e21a-47a2-a217-f36d87f0c75b
+                      - button "Edit title" [ref=e521] [cursor=pointer]:
+                        - img [ref=e522]
+                    - generic [ref=e525]: v5.5
+                  - generic [ref=e526]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e528]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e529] [cursor=pointer]:
+                      - img [ref=e531]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e534] [cursor=pointer]:
+                      - img [ref=e536]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e540] [cursor=pointer]:
+                      - img [ref=e542]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e545] [cursor=pointer]:
+                      - img [ref=e547]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e552] [cursor=pointer]:
+                - img [ref=e554]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e559]:
+              - generic [ref=e560]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e563] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e564]
+                  - img [ref=e566]
+                  - generic: 1:59
+                - generic [ref=e569]:
+                  - generic [ref=e570]:
+                    - generic [ref=e571]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e573] [cursor=pointer]:
+                        - /url: /song/e589e808-962b-4ff2-aa0b-b80089700635
+                      - button "Edit title" [ref=e574] [cursor=pointer]:
+                        - img [ref=e575]
+                    - generic [ref=e578]: v5.5
+                  - generic [ref=e579]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e581]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e582] [cursor=pointer]:
+                      - img [ref=e584]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e587] [cursor=pointer]:
+                      - img [ref=e589]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e593] [cursor=pointer]:
+                      - img [ref=e595]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e598] [cursor=pointer]:
+                      - img [ref=e600]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e605] [cursor=pointer]:
+                - img [ref=e607]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e612]:
+              - generic [ref=e613]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e616] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e617]
+                  - img [ref=e619]
+                  - generic: 2:28
+                - generic [ref=e622]:
+                  - generic [ref=e623]:
+                    - generic [ref=e624]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e626] [cursor=pointer]:
+                        - /url: /song/5e075419-7496-4bf6-8085-00d1d54652af
+                      - button "Edit title" [ref=e627] [cursor=pointer]:
+                        - img [ref=e628]
+                    - generic [ref=e631]: v5.5
+                  - generic [ref=e632]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e634]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e635] [cursor=pointer]:
+                      - img [ref=e637]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e640] [cursor=pointer]:
+                      - img [ref=e642]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e646] [cursor=pointer]:
+                      - img [ref=e648]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e651] [cursor=pointer]:
+                      - img [ref=e653]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e658] [cursor=pointer]:
+                - img [ref=e660]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e665]:
+              - generic [ref=e666]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e669] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e670]
+                  - img [ref=e672]
+                  - generic: 2:02
+                - generic [ref=e675]:
+                  - generic [ref=e676]:
+                    - generic [ref=e677]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e679] [cursor=pointer]:
+                        - /url: /song/8df8616e-4bf6-4842-a19c-292598d03a07
+                      - button "Edit title" [ref=e680] [cursor=pointer]:
+                        - img [ref=e681]
+                    - generic [ref=e684]: v5.5
+                  - generic [ref=e685]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e687]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e688] [cursor=pointer]:
+                      - img [ref=e690]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e693] [cursor=pointer]:
+                      - img [ref=e695]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e699] [cursor=pointer]:
+                      - img [ref=e701]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e704] [cursor=pointer]:
+                      - img [ref=e706]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e711] [cursor=pointer]:
+                - img [ref=e713]
+            - group "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e718]:
+              - generic [ref=e719]:
+                - button "Play 꾸러기꿀잠 빗소리 오르골 자장가" [ref=e722] [cursor=pointer]:
+                  - img "꾸러기꿀잠 빗소리 오르골 자장가 artwork" [ref=e723]
+                  - img [ref=e725]
+                  - generic: 1:51
+                - generic [ref=e728]:
+                  - generic [ref=e729]:
+                    - generic [ref=e730]:
+                      - link "꾸러기꿀잠 빗소리 오르골 자장가" [ref=e732] [cursor=pointer]:
+                        - /url: /song/fd940740-b9b7-4112-93e7-da3f6e88b83e
+                      - button "Edit title" [ref=e733] [cursor=pointer]:
+                        - img [ref=e734]
+                    - generic [ref=e737]: v5.5
+                  - generic [ref=e738]: music box lullaby, gentle rain ambience, soft piano, harp, 60 BPM, sleep inducing, dreamy, peaceful, soothing, baby sleep music
+                  - generic [ref=e740]:
+                    - button "Play \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e741] [cursor=pointer]:
+                      - img [ref=e743]
+                    - button "Like \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e746] [cursor=pointer]:
+                      - img [ref=e748]
+                    - button "Dislike \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e752] [cursor=pointer]:
+                      - img [ref=e754]
+                    - button "Share \"꾸러기꿀잠 빗소리 오르골 자장가\"" [ref=e757] [cursor=pointer]:
+                      - img [ref=e759]
+                    - generic:
+                      - button "Publish clip":
+                        - generic: Publish
+              - button "More options" [ref=e764] [cursor=pointer]:
+                - img [ref=e766]
+            - group "Untitled" [ref=e771]
+            - group "Untitled" [ref=e774]
+            - group "Untitled" [ref=e777]
+            - group "Untitled" [ref=e780]
+            - group "Untitled" [ref=e783]
+            - group "Untitled" [ref=e786]
+            - group "Untitled" [ref=e789]
+            - group "Untitled" [ref=e792]
+      - generic [ref=e794]:
+        - button "See onboarding challenges" [ref=e795] [cursor=pointer]:
+          - generic [ref=e796]:
+            - generic [ref=e797]:
+              - img [ref=e798]
+              - img [ref=e800]
+              - generic [ref=e802]: 1/6
+            - generic [ref=e803]:
+              - generic [ref=e805]: Unlock Your Sound
+              - generic [ref=e806]: 1 of 6 completed
+          - generic [ref=e807]:
+            - generic [ref=e808]:
+              - generic [ref=e809]: 5 days
+              - generic [ref=e810]: Time left
+            - img [ref=e811]
+        - list [ref=e815]:
+          - listitem [ref=e816]:
+            - img [ref=e818]
+            - generic [ref=e821]:
+              - generic [ref=e822]: Pull it apart
+              - generic [ref=e823]: Use Stems to split a song into vocals, drums, bass, or melody
+            - generic [ref=e825]:
+              - generic [ref=e826]: 0/1
+              - generic [ref=e827]:
+                - img [ref=e828]
+                - img [ref=e830]
+          - listitem [ref=e832]:
+            - img [ref=e834]
+            - generic [ref=e839]:
+              - generic [ref=e840]: Remaster
+              - generic [ref=e841]: Use the Remaster tool to make the song sound even better
+            - generic [ref=e843]:
+              - generic [ref=e844]: 0/1
+              - generic [ref=e845]:
+                - img [ref=e846]
+                - img [ref=e848]
+          - listitem [ref=e850]:
+            - img [ref=e852]
+            - generic [ref=e856]:
+              - generic [ref=e857]: Find your voice
+              - generic [ref=e858]: Create a song using your voice
+            - generic [ref=e860]:
+              - generic [ref=e861]: 0/1
+              - generic [ref=e862]:
+                - img [ref=e863]
+                - img [ref=e865]
+          - listitem [ref=e867]:
+            - img [ref=e869]
+            - generic [ref=e872]:
+              - generic [ref=e873]: Download in higher quality
+              - generic [ref=e874]: WAV audio is available exclusively to Pro users
+            - generic [ref=e876]:
+              - generic [ref=e877]: 0/1
+              - generic [ref=e878]:
+                - img [ref=e879]
+                - img [ref=e881]
+          - listitem [ref=e883]:
+            - img [ref=e885]
+            - generic [ref=e888]:
+              - generic [ref=e889]: Share 5 of your songs
+              - generic [ref=e890]: Take some time to show the world what you’ve created
+            - generic [ref=e892]:
+              - generic [ref=e893]: 0/5
+              - generic [ref=e894]:
+                - img [ref=e895]
+                - img [ref=e897]
+          - listitem [ref=e899]:
+            - img [ref=e901]
+            - generic [ref=e904]:
+              - generic [ref=e905]: Use the best model
+              - generic [ref=e906]: Create a song using a Pro model
+            - img [ref=e909]
+    - generic [ref=e101]:
+      - link "Hooks" [ref=e102] [cursor=pointer]:
+        - /url: /hooks
+        - img [ref=e104]
+      - link "Home" [ref=e109] [cursor=pointer]:
+        - /url: /
+        - img [ref=e111]
+      - link "Create" [ref=e116] [cursor=pointer]:
+        - /url: /create
+        - img [ref=e118]
+      - link "Library" [ref=e122] [cursor=pointer]:
+        - /url: /me
+        - img [ref=e124]
+      - link "Profile" [ref=e128] [cursor=pointer]:
+        - /url: /@econature7
+        - img "econature7" [ref=e129]
+  - alert [ref=e130]
+  - generic:
+    - region "Bottom notifications"
+  - generic:
+    - region "Top notifications"
+  - generic [ref=e915]:
+    - generic [ref=e916]:
+      - button "Remix" [ref=e919] [cursor=pointer]:
+        - generic [ref=e920]:
+          - img [ref=e921]
+          - generic [ref=e924]: Remix
+          - img [ref=e926]
+      - button "Edit" [ref=e931] [cursor=pointer]:
+        - generic [ref=e932]:
+          - img [ref=e933]
+          - generic [ref=e936]: Edit
+          - img [ref=e938]
+    - generic [ref=e941]:
+      - generic [ref=e942]:
+        - generic:
+          - button "Publish" [disabled]:
+            - generic:
+              - img
+              - text: Publish
+      - button "Share" [active] [ref=e945] [cursor=pointer]:
+        - generic [ref=e946]:
+          - img [ref=e947]
+          - generic [ref=e950]: Share
+          - img [ref=e952]
+      - generic [ref=e956]:
+        - generic:
+          - button "Download" [disabled]:
+            - generic:
+              - img
+              - generic: Download
+              - generic:
+                - img
+      - button "Manage" [ref=e959] [cursor=pointer]:
+        - generic [ref=e960]:
+          - img [ref=e961]
+          - generic [ref=e964]: Manage
+          - img [ref=e966]
+    - generic [ref=e969]:
+      - button "Add to Queue" [ref=e971] [cursor=pointer]:
+        - generic [ref=e972]:
+          - img [ref=e973]
+          - text: Add to Queue
+      - button "Add to Playlist" [ref=e977] [cursor=pointer]:
+        - generic [ref=e978]:
+          - img [ref=e979]
+          - text: Add to Playlist
+      - generic [ref=e982]:
+        - generic:
+          - button "Song Radio" [disabled]:
+            - generic:
+              - img
+              - text: Song Radio
+    - button "Move to Trash" [ref=e985] [cursor=pointer]:
+      - generic [ref=e986]:
+        - img [ref=e987]
+        - text: Move to Trash
+  - generic [ref=e993]:
+    - button "Copy Link" [ref=e995] [cursor=pointer]:
+      - generic [ref=e996]:
+        - img [ref=e997]
+        - text: Copy Link
+    - button "Share to..." [ref=e1001] [cursor=pointer]:
+      - generic [ref=e1002]:
+        - img [ref=e1003]
+        - text: Share to...

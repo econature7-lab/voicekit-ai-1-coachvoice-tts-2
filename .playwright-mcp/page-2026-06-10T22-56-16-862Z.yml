@@ -1,0 +1,41 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Suno Logo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "Suno Logo" [ref=e5]
+    - link "Upgrade" [ref=e12] [cursor=pointer]:
+      - /url: /account?source=mobileTopBar
+      - generic [ref=e13]: Upgrade
+    - button "Search" [ref=e15] [cursor=pointer]:
+      - img [ref=e17]
+    - button "Notifications" [ref=e21] [cursor=pointer]:
+      - img [ref=e23]
+    - button "More from Suno" [ref=e26] [cursor=pointer]:
+      - img [ref=e28]
+  - generic [ref=e31]:
+    - generic [ref=e37]:
+      - generic [ref=e39]:
+        - img [ref=e40]
+        - textbox "Search for songs, playlists, creators, or genres" [active] [ref=e43]
+      - status "Loading explore feed content" [ref=e46]
+    - generic [ref=e54]:
+      - link "Hooks" [ref=e55] [cursor=pointer]:
+        - /url: /hooks
+        - img [ref=e57]
+      - link "Home" [ref=e62] [cursor=pointer]:
+        - /url: /
+        - img [ref=e64]
+      - link "Create" [ref=e69] [cursor=pointer]:
+        - /url: /create
+        - img [ref=e71]
+      - link "Library" [ref=e75] [cursor=pointer]:
+        - /url: /me
+        - img [ref=e77]
+      - link "Profile" [ref=e81] [cursor=pointer]:
+        - /url: /@econature7
+        - img "econature7" [ref=e82]
+  - alert [ref=e83]
+  - generic:
+    - region "Bottom notifications"
+  - generic:
+    - region "Top notifications"

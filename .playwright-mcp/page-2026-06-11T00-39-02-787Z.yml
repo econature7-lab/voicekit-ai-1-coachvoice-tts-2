@@ -1,0 +1,17 @@
+- banner [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - button "가이드" [ref=e8] [cursor=pointer]
+      - generic:
+        - link:
+          - /url: /
+          - generic:
+            - generic:
+              - img
+    - search [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - combobox [expanded] [ref=e15]: 그대라는시 태연 TJ노래방 MR
+          - button [ref=e18] [cursor=pointer]
+          - button [ref=e20] [cursor=pointer]
+        - button "Search" [ref=e25] [cursor=pointer]
