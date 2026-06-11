@@ -79,15 +79,15 @@ export default function Home({ onNavigate }: HomeProps) {
             </div>
           </div>
           <p style={{ color: '#A8A8C0', fontSize: '14px' }}>
-            좋아하는 가수의 스타일로 발성 연습.<br />
-            AI가 녹음을 분석해 맞춤 피드백 제공.
+            코치·강사를 위한 성대결절 예방 프로그램.<br />
+            워밍업 → 배발성 훈련 → 마무리 3단계.
           </p>
           <div className="mt-4 flex items-center gap-2">
             <span className="text-xs px-3 py-1 rounded-full" style={{ background: 'rgba(67,217,173,0.2)', color: '#43D9AD' }}>
-              🎵 가수 선택
+              🩺 성대 보호
             </span>
             <span className="text-xs px-3 py-1 rounded-full" style={{ background: 'rgba(67,217,173,0.2)', color: '#43D9AD' }}>
-              🤖 AI 피드백
+              3단계 훈련
             </span>
           </div>
         </button>

@@ -61,7 +61,7 @@ async function getAIFeedback(phrase: string, category: string, duration: number)
 }
 
 export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
-  const { speak, stop, isSpeaking, loadVoices } = useTTS();
+  const { speakShout, stop, isSpeaking, loadVoices } = useTTS();
   const { isRecording, audioUrl, duration, error, startRecording, stopRecording, clearRecording } = useRecorder();
 
   const [category, setCategory] = useState('전체');
@@ -101,10 +101,15 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
   };
 
   const handleDemo = () => {
+    stop();
     setStep('demo');
+    // 화면 2번 번쩍 — 시합장 긴장감
     setIsFlashing(true);
-    setTimeout(() => setIsFlashing(false), 600);
-    speak(phrase.label, { rate: 1.1, pitch: 0.85, volume: 1.0 });
+    setTimeout(() => setIsFlashing(false), 250);
+    setTimeout(() => setIsFlashing(true), 400);
+    setTimeout(() => setIsFlashing(false), 700);
+    // 시합장 코치 스타일: 단어를 끊어 외침 + 매우 낮은 피치
+    speakShout(phrase.label);
   };
 
   const handleRecord = async () => {
