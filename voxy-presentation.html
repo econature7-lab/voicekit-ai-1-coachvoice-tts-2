@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxy — 전략 브리핑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --purple:#6C63FF; --green:#43D9AD; --pink:#FF6584; --gold:#FFD700;
+  --violet:#C084FC; --orange:#FFB347; --bg:#0C0C18; --card:#161625;
+  --border:rgba(255,255,255,0.08); --muted:rgba(255,255,255,0.45);
+}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);color:#fff;overflow:hidden;height:100vh;}
+
+/* ── 슬라이드 ── */
+.deck{width:100%;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;display:none;opacity:0;transition:opacity .35s ease;padding:52px 72px 80px;}
+.slide.active{display:flex;flex-direction:column;opacity:1;}
+
+/* ── 네비 ── */
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:999;}
+.nbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);transition:all .2s;}
+.nbtn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.4);}
+.dots{display:flex;gap:5px;}
+.dot{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,0.2);cursor:pointer;transition:all .3s;}
+.dot.on{width:18px;background:var(--purple);}
+.snum{font-size:11px;color:rgba(255,255,255,0.3);min-width:36px;text-align:center;}
+
+/* ── 공통 컴포넌트 ── */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--purple);margin-bottom:8px;}
+.h1{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1.15;}
+.h2{font-size:32px;font-weight:900;letter-spacing:-1px;line-height:1.2;}
+.h3{font-size:18px;font-weight:800;}
+.accent{color:var(--purple);}
+.accent-g{color:var(--green);}
+.sub{font-size:15px;color:var(--muted);line-height:1.75;margin-top:10px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px;}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.divider{height:1px;background:var(--border);margin:16px 0;}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.04);}
+
+/* 진행 바 */
+.bar-wrap{background:rgba(255,255,255,0.07);border-radius:4px;height:6px;overflow:hidden;}
+.bar{height:100%;border-radius:4px;}
+
+/* ── 슬라이드별 배경 ── */
+#s1{background:radial-gradient(ellipse at 25% 60%,rgba(108,99,255,.22) 0%,transparent 55%),radial-gradient(ellipse at 75% 40%,rgba(67,217,173,.12) 0%,transparent 55%),var(--bg);justify-content:center;align-items:center;text-align:center;}
+#s2{background:var(--bg);}
+#s3{background:var(--bg);}
+#s4{background:var(--bg);}
+#s5{background:radial-gradient(ellipse at 85% 15%,rgba(108,99,255,.15) 0%,transparent 50%),var(--bg);}
+#s6{background:radial-gradient(ellipse at 15% 85%,rgba(67,217,173,.12) 0%,transparent 50%),var(--bg);}
+#s7{background:var(--bg);}
+#s8{background:var(--bg);}
+#s9{background:var(--bg);}
+#s10{background:radial-gradient(ellipse at 50% 50%,rgba(108,99,255,.18) 0%,transparent 60%),var(--bg);justify-content:center;align-items:center;text-align:center;}
+
+/* ── 그리드 레이아웃 ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.row{display:flex;gap:14px;}
+.col{display:flex;flex-direction:column;gap:10px;}
+
+/* 숫자 강조 */
+.big-num{font-size:42px;font-weight:900;letter-spacing:-2px;}
+
+/* 타임라인 */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:16px;position:relative;}
+.tl-item::before{content:'';position:absolute;left:15px;top:32px;bottom:-10px;width:2px;background:var(--border);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.tl-body{padding-bottom:20px;flex:1;}
+
+@media print{
+  body{overflow:visible;height:auto;}
+  .deck{height:auto;}
+  .slide{position:relative;display:flex!important;opacity:1!important;page-break-after:always;min-height:100vh;}
+  .nav{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══════════════════════════════════════════
+     SLIDE 1 · 커버
+════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div style="font-size:72px;margin-bottom:4px;">🎙️</div>
+  <h1 class="h1" style="font-size:72px;background:linear-gradient(135deg,#fff 30%,#a8a8ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;">Voxy</h1>
+  <p style="font-size:22px;color:var(--muted);font-weight:300;margin-bottom:6px;">목소리 트레이닝 플랫폼</p>
+  <p style="font-size:14px;color:rgba(255,255,255,0.25);margin-bottom:40px;">전략 브리핑 · 2026</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+    <span class="tag" style="background:rgba(108,99,255,0.2);color:#a8a8ff;">기획 배경</span>
+    <span class="tag" style="background:rgba(67,217,173,0.15);color:var(--green);">현재 기능</span>
+    <span class="tag" style="background:rgba(255,101,132,0.15);color:var(--pink);">시장 분석</span>
+    <span class="tag" style="background:rgba(255,215,0,0.15);color:var(--gold);">확장 로드맵</span>
+  </div>
+  <p style="margin-top:48px;font-size:12px;color:rgba(255,255,255,0.15);">키보드 ← → · 하단 버튼 · 스와이프로 이동</p>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 2 · Executive Summary
+════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <p class="eyebrow">Executive Summary</p>
+  <h2 class="h2"><span class="accent">한 줄 요약</span>과 핵심 수치</h2>
+  <p class="sub" style="margin-bottom:24px;">목소리를 직업으로 사용하는 사람들을 위한 <strong>무료 웹 기반 발성 훈련 앱</strong>.<br>설치 없이, 회원가입 없이, 비용 없이 — 브라우저에서 바로 사용.</p>
+
+  <div class="g4" style="margin-bottom:18px;">
+    <div class="card" style="text-align:center;border-color:rgba(108,99,255,0.3);">
+      <p class="big-num" style="color:var(--purple);">2</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">핵심 모듈</p>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(67,217,173,0.3);">
+      <p class="big-num" style="color:var(--green);">11</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">코치 구호 드릴</p>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(255,215,0,0.3);">
+      <p class="big-num" style="color:var(--gold);">6</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">발성 훈련 단계</p>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(255,101,132,0.3);">
+      <p class="big-num" style="color:var(--pink);">₩0</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">운영 비용</p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card" style="border-color:rgba(108,99,255,0.25);">
+      <p style="font-size:12px;color:var(--purple);font-weight:700;margin-bottom:10px;">🎯 핵심 타겟</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">🏋️ <span>펜싱·스포츠 코치 / 심판</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">📣 <span>강사·교사 등 목소리 직업군</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">🎤 <span>가수·뮤지컬 배우·성악가</span></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(67,217,173,0.25);">
+      <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:10px;">✅ 핵심 가치 제안</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">⚡ <span>즉시 사용 — 설치·가입 없음</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">🔊 <span>실제 코치처럼 소리치는 TTS</span></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;">🆓 <span>완전 무료 · 서버 비용 Zero</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 3 · 만든 의도 / 기획 배경
+════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <p class="eyebrow">Motivation</p>
+  <h2 class="h2">왜 만들었나 — <span class="accent">기획 배경</span></h2>
+
+  <div class="row" style="margin-top:22px;flex:1;">
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="border-left:3px solid var(--pink);border-radius:0 14px 14px 0;padding-left:18px;">
+        <p style="font-size:12px;color:var(--pink);font-weight:700;margin-bottom:4px;">문제 ①</p>
+        <p style="font-size:14px;font-weight:700;margin-bottom:4px;">배발성 훈련 수단이 없다</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;">펜싱 코치는 시합장에서 크게 외쳐야 하지만 어떻게 소리를 내야 하는지 배울 곳이 없다. 구호 연습을 혼자 할 방법도, 피드백을 받을 방법도 없었다.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--orange);border-radius:0 14px 14px 0;padding-left:18px;">
+        <p style="font-size:12px;color:var(--orange);font-weight:700;margin-bottom:4px;">문제 ②</p>
+        <p style="font-size:14px;font-weight:700;margin-bottom:4px;">성대결절은 예방할 수 있다</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;">코치·강사·선생님 등 목소리를 많이 쓰는 직업군에서 성대결절은 직업병 수준이다. 예방 루틴이 있으면 막을 수 있지만 실천 방법을 모른다.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--violet);border-radius:0 14px 14px 0;padding-left:18px;">
+        <p style="font-size:12px;color:var(--violet);font-weight:700;margin-bottom:4px;">문제 ③</p>
+        <p style="font-size:14px;font-weight:700;margin-bottom:4px;">발성 트레이너는 비싸다</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;">가수·뮤지컬 배우의 발성 훈련은 1:1 레슨 중심이라 비용이 크다. 혼자 연습할 수 있는 구조화된 프로그램이 없다.</p>
+      </div>
+    </div>
+
+    <div style="width:1px;background:var(--border);flex-shrink:0;"></div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="background:rgba(108,99,255,0.07);border-color:rgba(108,99,255,0.25);">
+        <p style="font-size:12px;color:var(--purple);font-weight:700;margin-bottom:8px;">💡 기획 의도</p>
+        <p style="font-size:13px;line-height:1.8;color:rgba(255,255,255,0.75);">"목소리가 곧 도구인 사람들이 <strong>스스로 훈련할 수 있는 환경</strong>을 만들자. 비싼 장비도, 트레이너도 없이. 스마트폰 하나만 있으면 언제 어디서든."</p>
+      </div>
+      <div class="card" style="background:rgba(67,217,173,0.05);border-color:rgba(67,217,173,0.2);">
+        <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:8px;">🎯 핵심 철학</p>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:13px;display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--green);flex-shrink:0;">▸</span><span><strong>진입 장벽 Zero</strong> — 설치·가입·결제 없음</span></div>
+          <div style="font-size:13px;display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--green);flex-shrink:0;">▸</span><span><strong>즉각적인 피드백</strong> — 외치고 바로 분석</span></div>
+          <div style="font-size:13px;display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--green);flex-shrink:0;">▸</span><span><strong>지속 가능한 운영</strong> — 서버 비용 없는 구조</span></div>
+          <div style="font-size:13px;display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--green);flex-shrink:0;">▸</span><span><strong>전문성</strong> — 분야별 맞춤 콘텐츠</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 4 · 타겟 시장 분석
+════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <p class="eyebrow">Market Analysis</p>
+  <h2 class="h2">타겟 <span class="accent">시장 분석</span></h2>
+  <p class="sub" style="margin-bottom:20px;">목소리를 직업으로 사용하는 인구는 생각보다 훨씬 넓다</p>
+
+  <div class="g3" style="margin-bottom:14px;">
+    <div class="card" style="border-color:rgba(108,99,255,0.3);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-size:28px;">🏋️</span>
+        <div>
+          <p class="h3" style="font-size:15px;">스포츠 코치 · 심판</p>
+          <p style="font-size:11px;color:var(--muted);">즉각 타겟</p>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>펜싱 등록 코치</span><span style="color:var(--purple);">~3,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:35%;background:var(--purple);"></div></div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>태권도·유도 등 확장</span><span style="color:var(--purple);">~80,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:80%;background:var(--purple);"></div></div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">구호·외침이 핵심인 격투 스포츠 전체로 확장 가능</p>
+    </div>
+
+    <div class="card" style="border-color:rgba(67,217,173,0.3);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-size:28px;">📣</span>
+        <div>
+          <p class="h3" style="font-size:15px;">교육·강의 직군</p>
+          <p style="font-size:11px;color:var(--muted);">핵심 타겟</p>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>교사 (초중고)</span><span style="color:var(--green);">~430,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:90%;background:var(--green);"></div></div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>학원 강사·트레이너</span><span style="color:var(--green);">~300,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:75%;background:var(--green);"></div></div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">성대결절 직업병 1위 직군. 예방 수요 매우 높음</p>
+    </div>
+
+    <div class="card" style="border-color:rgba(192,132,252,0.3);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-size:28px;">🎤</span>
+        <div>
+          <p class="h3" style="font-size:15px;">공연·음악 직군</p>
+          <p style="font-size:11px;color:var(--muted);">성장 타겟</p>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>뮤지컬 배우·지망생</span><span style="color:var(--violet);">~15,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:45%;background:var(--violet);"></div></div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>인디 가수·아마추어</span><span style="color:var(--violet);">~100,000명</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:65%;background:var(--violet);"></div></div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">레슨 대체 수요. 유튜브 발성 영상 월 수백만 뷰</p>
+    </div>
+  </div>
+
+  <div class="card" style="background:rgba(255,215,0,0.05);border-color:rgba(255,215,0,0.2);">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span style="font-size:28px;">📊</span>
+      <div style="flex:1;">
+        <p style="font-size:13px;font-weight:700;margin-bottom:3px;">경쟁 앱 분석 — <span style="color:var(--gold);">특화된 경쟁자 없음</span></p>
+        <p style="font-size:12px;color:var(--muted);">노래 연습 앱(스마트폰 노래방 등)은 많지만 <strong>발성 훈련 특화 앱</strong>은 시장에 거의 없음. 영어권 앱도 한국 스포츠/교육 환경에 맞지 않음.</p>
+      </div>
+      <span class="tag" style="background:rgba(255,215,0,0.15);color:var(--gold);white-space:nowrap;">블루오션</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 5 · Voxy Coach 기능
+════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <p class="eyebrow">Module 1</p>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+    <h2 class="h2">🏋️ Voxy <span class="accent">Coach</span></h2>
+    <span class="tag" style="background:rgba(108,99,255,0.2);color:#a8a8ff;font-size:12px;">펜싱 코치 드릴</span>
+  </div>
+  <p class="sub" style="margin-bottom:18px;">코치가 시합장에서 외치듯 TTS가 먼저 시범을 보이고, 사용자가 따라 녹음하면 AI가 즉시 피드백을 제공합니다.</p>
+
+  <div class="row" style="flex:1;gap:16px;">
+    <div style="flex:1.2;" class="col">
+      <div class="card" style="border-color:rgba(108,99,255,0.3);flex:1;">
+        <p style="font-size:12px;color:var(--purple);font-weight:700;margin-bottom:12px;">🔊 TTS 코치 시범 — speakShout()</p>
+        <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:12px;font-size:12px;font-family:monospace;color:#a8d8ff;margin-bottom:10px;">
+          pitch = 0 &nbsp;&nbsp;// 가장 낮고 묵직한 음<br>
+          rate &nbsp;= 0.72 // 태권도 사범 속도<br>
+          gap &nbsp;&nbsp;= 350ms // 단어 사이 침묵<br>
+          <span style="color:#98ffb3;">// 단어를 끊어 외침</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">목소리 설정(⚙️) — 기기별 한국어 TTS 목소리 직접 선택, localStorage 저장, Vocal과 공유</p>
+      </div>
+      <div class="card" style="border-color:rgba(255,101,132,0.25);">
+        <p style="font-size:12px;color:var(--pink);font-weight:700;margin-bottom:8px;">🎤 녹음 & AI 피드백</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;">사용자가 구호를 외치고 중지하면 카테고리·시간 기반 피드백 즉시 생성. 호흡 / 발음 / 에너지 3항목 + 점수(68~95점). <strong>API 없이 항상 작동.</strong></p>
+      </div>
+    </div>
+    <div style="flex:1;" class="col">
+      <div class="card">
+        <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:10px;">📋 구호 카테고리 (11개)</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag" style="background:rgba(108,99,255,0.2);color:#a8a8ff;">기본 · 3개</span>
+          <span class="tag" style="background:rgba(255,101,132,0.2);color:var(--pink);">⚔️ 공격 · 2개</span>
+          <span class="tag" style="background:rgba(67,217,173,0.2);color:var(--green);">🛡 방어 · 2개</span>
+          <span class="tag" style="background:rgba(255,215,0,0.2);color:var(--gold);">💪 격려 · 2개</span>
+          <span class="tag" style="background:rgba(192,132,252,0.2);color:var(--violet);">🧠 전술 · 2개</span>
+        </div>
+      </div>
+      <div class="card" style="flex:1;">
+        <p style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;">📊 피드백 예시</p>
+        <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px;font-size:12px;line-height:1.8;color:rgba(255,255,255,0.7);">
+          <span style="color:var(--purple);font-weight:700;">1.</span> 배 아래쪽에서 소리를 끌어올리세요.<br>
+          <span style="color:var(--purple);font-weight:700;">2.</span> 마지막 음절을 또렷하게 끊어주세요.<br>
+          <span style="color:var(--purple);font-weight:700;">3.</span> 목소리에 확신을 담으세요.<br>
+          <span style="color:var(--gold);font-weight:700;">"준비 자세!" — 점수: 81</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 6 · Voxy Vocal 기능
+════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <p class="eyebrow">Module 2</p>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+    <h2 class="h2">🎤 Voxy <span class="accent-g">Vocal</span></h2>
+    <span class="tag" style="background:rgba(67,217,173,0.15);color:var(--green);font-size:12px;">성대보호 + 발성훈련</span>
+  </div>
+  <p class="sub" style="margin-bottom:18px;">타이머 기반 3단계 프로그램. 앱이 단계마다 TTS로 안내하며 자동 진행됩니다.</p>
+
+  <div class="g2" style="flex:1;">
+    <div class="col">
+      <div class="card" style="border-color:rgba(67,217,173,0.25);">
+        <p style="font-size:13px;color:var(--green);font-weight:700;margin-bottom:12px;">🛡️ 성대 보호 프로그램 (코치·강사)</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(67,217,173,0.06);border-radius:10px;">
+            <span style="font-size:20px;">🌡️</span><div><p style="font-size:13px;font-weight:700;">1단계 워밍업 <span style="font-size:11px;color:var(--muted);">(6가지)</span></p><p style="font-size:11px;color:var(--muted);">립트릴·허밍·복식호흡</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(67,217,173,0.06);border-radius:10px;">
+            <span style="font-size:20px;">🎙️</span><div><p style="font-size:13px;font-weight:700;">2단계 배발성 훈련 <span style="font-size:11px;color:var(--muted);">(5가지)</span></p><p style="font-size:11px;color:var(--muted);">가슴공명·롱톤·강도조절</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(67,217,173,0.06);border-radius:10px;">
+            <span style="font-size:20px;">🧘</span><div><p style="font-size:13px;font-weight:700;">3단계 쿨다운 <span style="font-size:11px;color:var(--muted);">(5가지)</span></p><p style="font-size:11px;color:var(--muted);">성대이완·허밍·묵음휴식</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="border-color:rgba(192,132,252,0.25);">
+        <p style="font-size:13px;color:var(--violet);font-weight:700;margin-bottom:12px;">🎵 발성 훈련 프로그램 (가수·배우)</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(192,132,252,0.06);border-radius:10px;">
+            <span style="font-size:20px;">🎼</span><div><p style="font-size:13px;font-weight:700;">1단계 발성 워밍업 <span style="font-size:11px;color:var(--muted);">(5가지)</span></p><p style="font-size:11px;color:var(--muted);">립트릴스케일·모음공명</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(192,132,252,0.06);border-radius:10px;">
+            <span style="font-size:20px;">🎭</span><div><p style="font-size:13px;font-weight:700;">2단계 음역대&발성기법 <span style="font-size:11px;color:var(--muted);">(5가지)</span></p><p style="font-size:11px;color:var(--muted);">흉성·두성·믹스보이스·팔세토</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(192,132,252,0.06);border-radius:10px;">
+            <span style="font-size:20px;">✨</span><div><p style="font-size:13px;font-weight:700;">3단계 표현력&완성도 <span style="font-size:11px;color:var(--muted);">(5가지)</span></p><p style="font-size:11px;color:var(--muted);">다이나믹·비브라토·딕션</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px;background:rgba(255,255,255,0.02);">
+    <p style="font-size:12px;color:var(--muted);">⏱ 타이머 자동 진행 &nbsp;·&nbsp; 🔊 TTS 단계별 음성 안내 (rate 0.88) &nbsp;·&nbsp; ⚙️ 목소리 설정 Coach와 공유 &nbsp;·&nbsp; ✅ 완료 단계 추적</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 7 · 기술 아키텍처
+════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <p class="eyebrow">Tech Architecture</p>
+  <h2 class="h2"><span class="accent">기술 구조</span>와 설계 원칙</h2>
+  <p class="sub" style="margin-bottom:18px;">서버리스 아키텍처 — 백엔드 없이 브라우저에서 모든 것이 실행</p>
+
+  <div class="row" style="flex:1;gap:16px;">
+    <div style="flex:1.1;" class="col">
+      <div class="card" style="border-color:rgba(108,99,255,0.2);flex:1;">
+        <p style="font-size:12px;color:var(--purple);font-weight:700;margin-bottom:12px;">🏗️ 스택</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">⚛️ React 19 + TypeScript</span>
+            <span class="tag" style="background:rgba(108,99,255,0.15);color:#a8a8ff;">UI 프레임워크</span>
+          </div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">⚡ Vite 8</span>
+            <span class="tag" style="background:rgba(255,179,71,0.15);color:var(--orange);">빌드 도구</span>
+          </div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">🎨 Tailwind CSS v4</span>
+            <span class="tag" style="background:rgba(67,217,173,0.12);color:var(--green);">스타일링</span>
+          </div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">🔊 Web Speech API</span>
+            <span class="tag" style="background:rgba(255,101,132,0.15);color:var(--pink);">브라우저 내장 TTS</span>
+          </div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">🎙️ MediaRecorder API</span>
+            <span class="tag" style="background:rgba(192,132,252,0.15);color:var(--violet);">브라우저 내장 녹음</span>
+          </div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;">🔥 Firebase Hosting</span>
+            <span class="tag" style="background:rgba(255,215,0,0.15);color:var(--gold);">무료 CDN 배포</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;" class="col">
+      <div class="card" style="border-color:rgba(67,217,173,0.2);">
+        <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:10px;">✅ 설계 원칙</p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div style="display:flex;gap:8px;"><span style="color:var(--green);">▸</span><span><strong>서버리스</strong> — 백엔드 0, 운영비 0</span></div>
+          <div style="display:flex;gap:8px;"><span style="color:var(--green);">▸</span><span><strong>파일 500줄 제한</strong> — 단일 책임 원칙</span></div>
+          <div style="display:flex;gap:8px;"><span style="color:var(--green);">▸</span><span><strong>타입 안전</strong> — types.ts 단일 소스</span></div>
+          <div style="display:flex;gap:8px;"><span style="color:var(--green);">▸</span><span><strong>오프라인 가능</strong> — API 의존 없음</span></div>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,101,132,0.05);border-color:rgba(255,101,132,0.2);">
+        <p style="font-size:12px;color:var(--pink);font-weight:700;margin-bottom:10px;">💰 운영 비용 구조</p>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+          <div style="display:flex;justify-content:space-between;"><span>Firebase Hosting (월 1GB)</span><span style="color:var(--green);">무료</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>Web Speech API (TTS)</span><span style="color:var(--green);">무료 (브라우저)</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>AI 피드백 (템플릿)</span><span style="color:var(--green);">무료 (내장)</span></div>
+          <div class="divider" style="margin:4px 0;"></div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>월 총 운영비</span><span style="color:var(--gold);font-size:14px;">₩ 0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 8 · 확장 로드맵
+════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <p class="eyebrow">Roadmap</p>
+  <h2 class="h2">확장 <span class="accent">로드맵</span></h2>
+  <p class="sub" style="margin-bottom:22px;">현재 MVP에서 플랫폼으로 — 단계별 확장 전략</p>
+
+  <div class="row" style="flex:1;gap:20px;">
+    <div style="flex:1;">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(67,217,173,0.2);border:2px solid var(--green);"><span style="font-size:12px;">✅</span></div>
+          <div class="tl-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <p style="font-size:14px;font-weight:700;">Phase 1 · MVP</p>
+              <span class="tag" style="background:rgba(67,217,173,0.15);color:var(--green);">완료</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6;">Coach 드릴 + Vocal 프로그램<br>TTS 시범 + 녹음 + 템플릿 피드백<br>Firebase 배포 (voxy-coach.web.app)</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(108,99,255,0.2);border:2px solid var(--purple);"><span style="font-size:12px;">🔜</span></div>
+          <div class="tl-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <p style="font-size:14px;font-weight:700;">Phase 2 · AI 강화</p>
+              <span class="tag" style="background:rgba(108,99,255,0.15);color:#a8a8ff;">단기</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6;">실제 음성 분석 AI 연동 (Web Audio API)<br>음량·음정·리듬 실시간 분석<br>발음 정확도 측정</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(255,215,0,0.15);border:2px solid var(--gold);"><span style="font-size:12px;">📅</span></div>
+          <div class="tl-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <p style="font-size:14px;font-weight:700;">Phase 3 · 커뮤니티</p>
+              <span class="tag" style="background:rgba(255,215,0,0.12);color:var(--gold);">중기</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6;">코치별 구호 커스텀 등록<br>훈련 기록 & 성장 그래프<br>팀 단위 훈련 공유</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(192,132,252,0.15);border:2px solid var(--violet);"><span style="font-size:12px;">🚀</span></div>
+          <div class="tl-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <p style="font-size:14px;font-weight:700;">Phase 4 · 플랫폼</p>
+              <span class="tag" style="background:rgba(192,132,252,0.12);color:var(--violet);">장기</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6;">앱 출시 (PWA → 네이티브)<br>콘텐츠 크리에이터 시스템<br>B2B — 스포츠 협회 · 학교 납품</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="width:1px;background:var(--border);flex-shrink:0;"></div>
+
+    <div style="flex:1;" class="col">
+      <div class="card" style="background:rgba(108,99,255,0.06);border-color:rgba(108,99,255,0.25);">
+        <p style="font-size:12px;color:var(--purple);font-weight:700;margin-bottom:10px;">🌐 스포츠 종목 확장</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge">🥋 태권도</span>
+          <span class="badge">🥊 복싱</span>
+          <span class="badge">🤼 유도</span>
+          <span class="badge">⚽ 축구</span>
+          <span class="badge">🏀 농구</span>
+          <span class="badge">🎾 테니스</span>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:8px;">구호·외침이 있는 모든 스포츠로 확장 가능</p>
+      </div>
+      <div class="card" style="background:rgba(67,217,173,0.05);border-color:rgba(67,217,173,0.2);">
+        <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:10px;">🎤 발성 콘텐츠 확장</p>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);">
+          <p>▸ 장르별 발성 (팝·재즈·클래식·뮤지컬)</p>
+          <p>▸ 외국어 발성 (영어·일본어 발음)</p>
+          <p>▸ 프레젠테이션 · 스피치 훈련</p>
+          <p>▸ 성우 · 아나운서 전문 과정</p>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,215,0,0.04);border-color:rgba(255,215,0,0.2);">
+        <p style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px;">💰 수익화 가능성</p>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+          프리미엄 구독 · 전문가 커스텀 콘텐츠<br>
+          B2B 스포츠협회 · 학교 라이선스<br>
+          개인 트레이너 플랫폼 연계
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 9 · 차별화 포인트
+════════════════════════════════════════════ -->
+<div class="slide" id="s9">
+  <p class="eyebrow">Differentiation</p>
+  <h2 class="h2">왜 <span class="accent">Voxy</span>인가</h2>
+  <p class="sub" style="margin-bottom:20px;">기존 솔루션과의 비교 및 핵심 차별화 요소</p>
+
+  <div style="overflow-x:auto;margin-bottom:16px;">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:10px 14px;background:rgba(255,255,255,0.05);border-radius:10px 0 0 0;color:var(--muted);font-weight:600;">비교 항목</th>
+          <th style="padding:10px 14px;background:rgba(108,99,255,0.15);color:#a8a8ff;font-weight:700;">🎙️ Voxy</th>
+          <th style="padding:10px 14px;background:rgba(255,255,255,0.04);color:var(--muted);">노래 연습 앱</th>
+          <th style="padding:10px 14px;background:rgba(255,255,255,0.04);color:var(--muted);">유튜브 발성 영상</th>
+          <th style="padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:0 10px 0 0;color:var(--muted);">전문 트레이너</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);">비용</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);font-weight:700;">무료</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--muted);">무료~유료</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">무료</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">월 수십만원</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);">즉각 피드백</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);">한국 스포츠 특화</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--orange);">△</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);">TTS 시범</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">❌</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);">설치 불필요</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">앱 설치</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--green);">✅</td>
+          <td style="padding:9px 14px;border-top:1px solid var(--border);text-align:center;color:var(--pink);">예약 필요</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g3">
+    <div class="card" style="border-color:rgba(108,99,255,0.25);text-align:center;">
+      <p style="font-size:28px;margin-bottom:6px;">🎯</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:4px;">초정밀 타겟팅</p>
+      <p style="font-size:11px;color:var(--muted);">펜싱 코치·강사 특화<br>경쟁자 없는 니치마켓</p>
+    </div>
+    <div class="card" style="border-color:rgba(67,217,173,0.25);text-align:center;">
+      <p style="font-size:28px;margin-bottom:6px;">⚡</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:4px;">Zero 마찰</p>
+      <p style="font-size:11px;color:var(--muted);">URL 하나로 즉시 시작<br>가장 낮은 진입 장벽</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,215,0,0.25);text-align:center;">
+      <p style="font-size:28px;margin-bottom:6px;">📈</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:4px;">확장성</p>
+      <p style="font-size:11px;color:var(--muted);">스포츠·교육·공연<br>수십만명 잠재 시장</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 10 · 마무리
+════════════════════════════════════════════ -->
+<div class="slide" id="s10">
+  <div style="max-width:640px;">
+    <p class="eyebrow" style="text-align:center;">Vision</p>
+    <h2 class="h2" style="text-align:center;font-size:38px;margin-bottom:16px;">목소리가 <span class="accent">도구</span>인 모든 사람을<br>위한 플랫폼</h2>
+    <p style="font-size:16px;color:var(--muted);text-align:center;line-height:1.8;margin-bottom:32px;">
+      코치, 강사, 선생님, 가수, 배우 —<br>
+      목소리로 일하는 사람이라면 누구나<br>
+      <strong style="color:white;">스스로 훈련하고 성장할 수 있는 환경</strong>을 만든다.
+    </p>
+
+    <div style="margin:0 auto 32px;padding:20px 28px;background:rgba(108,99,255,0.1);border:1.5px solid rgba(108,99,255,0.35);border-radius:20px;text-align:center;">
+      <p style="font-size:13px;color:#a8a8ff;margin-bottom:6px;font-weight:700;">🔗 지금 바로 사용</p>
+      <p style="font-size:28px;font-weight:900;letter-spacing:-0.5px;">voxy-coach.web.app</p>
+    </div>
+
+    <div class="g3" style="margin-bottom:24px;">
+      <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.04);border-radius:14px;border:1px solid var(--border);">
+        <p style="font-size:22px;margin-bottom:4px;">🆓</p>
+        <p style="font-size:12px;font-weight:700;">완전 무료</p>
+      </div>
+      <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.04);border-radius:14px;border:1px solid var(--border);">
+        <p style="font-size:22px;margin-bottom:4px;">📱</p>
+        <p style="font-size:12px;font-weight:700;">모바일 최적화</p>
+      </div>
+      <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.04);border-radius:14px;border:1px solid var(--border);">
+        <p style="font-size:22px;margin-bottom:4px;">⚡</p>
+        <p style="font-size:12px;font-weight:700;">즉시 시작</p>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <span class="tag" style="background:rgba(67,217,173,0.12);color:var(--green);padding:7px 14px;">✅ Voxy Coach</span>
+      <span class="tag" style="background:rgba(192,132,252,0.12);color:var(--violet);padding:7px 14px;">✅ Voxy Vocal</span>
+      <span class="tag" style="background:rgba(255,215,0,0.12);color:var(--gold);padding:7px 14px;">✅ AI 피드백</span>
+      <span class="tag" style="background:rgba(108,99,255,0.12);color:#a8a8ff;padding:7px 14px;">✅ 목소리 설정</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- ── 네비 ── -->
+<div class="nav">
+  <button class="nbtn" onclick="prev()">‹</button>
+  <div class="dots" id="dots"></div>
+  <span class="snum" id="snum">1 / 10</span>
+  <button class="nbtn" onclick="next()">›</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const N = slides.length;
+let cur = 0;
+
+const dotsEl = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => go(i);
+  dotsEl.appendChild(d);
+});
+
+function go(n) {
+  slides[cur].classList.remove('active');
+  document.querySelectorAll('.dot')[cur].classList.remove('on');
+  cur = ((n % N) + N) % N;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.dot')[cur].classList.add('on');
+  document.getElementById('snum').textContent = `${cur + 1} / ${N}`;
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); prev(); }
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+}, {passive:true});
+</script>
+</body>
+</html>

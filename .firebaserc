@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "howjae-tool-2026-1d0e2"
+  },
+  "targets": {
+    "howjae-tool-2026-1d0e2": {
+      "hosting": {
+        "voxy": ["voxy-coach"],
+        "vocal": ["voxy-vocal"]
+      }
+    }
   }
 }

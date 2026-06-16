@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Noto Sans KR', sans-serif; background: #0F0F1A; color: white; min-height: 100vh; }
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+  .header { padding: 40px 16px 16px; background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; }
+  .btn-back { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .card { background: #1A1A2E; border-radius: 20px; padding: 20px; cursor: pointer; transition: transform 0.1s; border: 1.5px solid rgba(255,255,255,0.08); }
+  .card:active { transform: scale(0.98); }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .cat-btn { padding: 6px 14px; border-radius: 20px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+  .drill-label { font-size: 52px; font-weight: 900; text-align: center; line-height: 1.2; letter-spacing: -1px; text-shadow: 0 0 40px currentColor; }
+  .btn-primary { width: 100%; padding: 16px; border-radius: 16px; border: none; cursor: pointer; font-size: 16px; font-weight: 700; color: white; transition: all 0.15s; }
+  .btn-primary:active { transform: scale(0.97); }
+  .feedback-box { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 16px; font-size: 14px; line-height: 1.8; color: #D0D0E8; white-space: pre-wrap; }
+  .score-ring { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(108,99,255,0.1); border-radius: 16px; border: 1px solid rgba(108,99,255,0.3); margin-bottom: 12px; }
+  .step-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 12px; margin-bottom: 8px; transition: all 0.3s; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  select { background: #1A1A2E; color: white; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer; }
+  @keyframes flash { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .flash { animation: flash 0.25s ease; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ── HOME ── -->
+<div id="home" class="screen active">
+  <div style="padding: 48px 16px 20px;">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
+      <span style="font-size:32px;">🎙️</span>
+      <div>
+        <h1 style="font-size:26px;font-weight:900;letter-spacing:-1px;">Voxy</h1>
+        <p style="font-size:12px;color:#A8A8C0;margin-top:2px;">목소리 트레이닝 앱</p>
+      </div>
+    </div>
+  </div>
+  <div style="flex:1;padding:0 16px 32px;display:flex;flex-direction:column;gap:16px;">
+
+    <div class="card" onclick="showCoach()" style="border-color:rgba(108,99,255,0.4);box-shadow:0 4px 24px rgba(108,99,255,0.15);">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div style="width:64px;height:64px;border-radius:20px;background:rgba(108,99,255,0.18);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🏋️</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+            <span style="font-weight:800;font-size:17px;">Voxy Coach</span>
+            <span class="tag" style="background:rgba(108,99,255,0.2);color:#6C63FF;">펜싱</span>
+          </div>
+          <p style="font-size:13px;color:#6C63FF;font-weight:600;margin-bottom:6px;">코치 · 심판 · 지도자</p>
+          <p style="font-size:12px;color:#A8A8C0;line-height:1.6;">시합장에서 울려 퍼지는 코치 구호 훈련<br>배발성 + AI 피드백</p>
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+            <span class="tag" style="background:rgba(255,101,132,0.15);color:#FF6584;">🎙️ TTS 코치</span>
+            <span class="tag" style="background:rgba(67,217,173,0.15);color:#43D9AD;">🎤 녹음</span>
+            <span class="tag" style="background:rgba(108,99,255,0.15);color:#6C63FF;">📊 AI 피드백</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="showVocal()" style="border-color:rgba(67,217,173,0.35);box-shadow:0 4px 24px rgba(67,217,173,0.1);">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div style="width:64px;height:64px;border-radius:20px;background:rgba(67,217,173,0.15);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🎤</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+            <span style="font-weight:800;font-size:17px;">Voxy Vocal</span>
+            <span class="tag" style="background:rgba(67,217,173,0.18);color:#43D9AD;">발성</span>
+          </div>
+          <p style="font-size:13px;color:#43D9AD;font-weight:600;margin-bottom:6px;">코치 · 강사 · 가수 · 뮤지컬 배우</p>
+          <p style="font-size:12px;color:#A8A8C0;line-height:1.6;">성대결절 예방 + 전문 발성 훈련<br>3단계 단계별 프로그램</p>
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+            <span class="tag" style="background:rgba(67,217,173,0.15);color:#43D9AD;">🩺 성대 보호</span>
+            <span class="tag" style="background:rgba(192,132,252,0.15);color:#C084FC;">🎵 발성 훈련</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── COACH VOICE ── -->
+<div id="coach" class="screen">
+  <div class="header">
+    <button class="btn-back" onclick="showHome()">←</button>
+    <div style="flex:1;">
+      <h1 style="font-size:16px;font-weight:800;">🏋️ Voxy Coach</h1>
+      <p style="font-size:11px;color:#A8A8C0;">펜싱 코치 드릴</p>
+    </div>
+    <select id="voiceSelect" onchange="onVoiceChange()">
+      <option value="">🎙️ 자동</option>
+    </select>
+  </div>
+
+  <div style="padding:12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;">
+    <button class="cat-btn" data-cat="전체" onclick="setCategory('전체',this)" style="background:rgba(108,99,255,0.25);color:#6C63FF;">전체</button>
+    <button class="cat-btn" data-cat="기본" onclick="setCategory('기본',this)" style="background:rgba(255,255,255,0.06);color:#A8A8C0;">기본</button>
+    <button class="cat-btn" data-cat="공격" onclick="setCategory('공격',this)" style="background:rgba(255,255,255,0.06);color:#A8A8C0;">⚔️ 공격</button>
+    <button class="cat-btn" data-cat="방어" onclick="setCategory('방어',this)" style="background:rgba(255,255,255,0.06);color:#A8A8C0;">🛡 방어</button>
+    <button class="cat-btn" data-cat="격려" onclick="setCategory('격려',this)" style="background:rgba(255,255,255,0.06);color:#A8A8C0;">💪 격려</button>
+    <button class="cat-btn" data-cat="전술" onclick="setCategory('전술',this)" style="background:rgba(255,255,255,0.06);color:#A8A8C0;">🧠 전술</button>
+  </div>
+
+  <div style="flex:1;padding:0 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;">
+    <div id="drillCard" style="background:#1A1A2E;border-radius:24px;padding:32px 20px;border:1.5px solid rgba(108,99,255,0.3);text-align:center;">
+      <span id="catTag" class="tag" style="background:rgba(108,99,255,0.2);color:#6C63FF;">기본</span>
+      <div id="drillLabel" class="drill-label" style="color:#6C63FF;margin:20px 0;">준비 자세!</div>
+      <p id="drillNote" style="font-size:12px;color:#A8A8C0;margin-bottom:24px;">배에서 힘을 끌어올려 크고 또렷하게 외치세요</p>
+
+      <div id="stepReady">
+        <button class="btn-primary" onclick="handleDemo()" style="background:linear-gradient(135deg,#6C63FF,#8B85FF);margin-bottom:10px;">🔊 코치 시범 듣기</button>
+        <button class="btn-primary" onclick="handleRecord()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">🎤 나도 외치기 (녹음)</button>
+      </div>
+
+      <div id="stepRecord" style="display:none;">
+        <div style="width:80px;height:80px;border-radius:50%;background:rgba(255,101,132,0.2);border:2px solid #FF6584;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;">🎙️</div>
+        <p style="color:#FF6584;font-weight:700;margin-bottom:16px;font-size:15px;">● 녹음 중...</p>
+        <button class="btn-primary" onclick="stopRecord()" style="background:rgba(255,101,132,0.2);color:#FF6584;border:1px solid rgba(255,101,132,0.4);">■ 중지 &amp; 분석</button>
+      </div>
+
+      <div id="stepFeedback" style="display:none;text-align:left;">
+        <div class="score-ring">
+          <span style="font-size:28px;">📊</span>
+          <div>
+            <p style="font-size:12px;color:#A8A8C0;">발성 점수</p>
+            <p id="scoreVal" style="font-size:32px;font-weight:900;color:#6C63FF;">--</p>
+          </div>
+          <div style="flex:1;">
+            <div style="background:rgba(108,99,255,0.15);border-radius:8px;height:8px;overflow:hidden;">
+              <div id="scoreBar" style="height:100%;background:linear-gradient(90deg,#6C63FF,#8B85FF);border-radius:8px;width:0%;transition:width 1s ease;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="feedbackText" class="feedback-box"></div>
+        <button class="btn-primary" onclick="resetDrill()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);margin-top:12px;">🔄 다시 하기</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;padding-bottom:32px;">
+      <button onclick="prevPhrase()" style="flex:1;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:white;font-size:22px;cursor:pointer;">‹</button>
+      <div style="flex:2;text-align:center;padding:16px;background:rgba(255,255,255,0.03);border-radius:16px;">
+        <p id="phraseIdx" style="font-size:13px;color:#A8A8C0;font-weight:600;">1 / 10</p>
+      </div>
+      <button onclick="nextPhrase()" style="flex:1;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:white;font-size:22px;cursor:pointer;">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── VOCAL HOME ── -->
+<div id="vocal" class="screen">
+  <div class="header">
+    <button class="btn-back" onclick="showHome()">←</button>
+    <div>
+      <h1 style="font-size:16px;font-weight:800;">🎤 Voxy Vocal</h1>
+      <p style="font-size:11px;color:#A8A8C0;">프로그램을 선택하세요</p>
+    </div>
+  </div>
+  <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;">
+
+    <div class="card" onclick="showExercise('protection')" style="border-color:rgba(67,217,173,0.3);box-shadow:0 4px 20px rgba(67,217,173,0.08);">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="width:60px;height:60px;border-radius:18px;background:rgba(67,217,173,0.15);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🛡️</div>
+        <div style="flex:1;">
+          <p style="font-weight:800;font-size:16px;margin-bottom:3px;">성대 보호 프로그램</p>
+          <p style="font-size:12px;color:#43D9AD;margin-bottom:4px;">코치 · 강사 · 선생님</p>
+          <p style="font-size:11px;color:#A8A8C0;">성대결절 예방 3단계 훈련</p>
+          <div style="display:flex;gap:4px;margin-top:8px;">
+            <div style="height:4px;width:28px;background:rgba(67,217,173,0.25);border-radius:2px;"></div>
+            <div style="height:4px;width:28px;background:rgba(67,217,173,0.25);border-radius:2px;"></div>
+            <div style="height:4px;width:28px;background:rgba(67,217,173,0.25);border-radius:2px;"></div>
+          </div>
+        </div>
+        <span style="color:#43D9AD;font-size:22px;">›</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="showExercise('singer')" style="border-color:rgba(192,132,252,0.3);box-shadow:0 4px 20px rgba(192,132,252,0.08);">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="width:60px;height:60px;border-radius:18px;background:rgba(192,132,252,0.15);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🎤</div>
+        <div style="flex:1;">
+          <p style="font-weight:800;font-size:16px;margin-bottom:3px;">발성 훈련 프로그램</p>
+          <p style="font-size:12px;color:#C084FC;margin-bottom:4px;">가수 · 뮤지컬 배우 · 성악가</p>
+          <p style="font-size:11px;color:#A8A8C0;">음역대 확장 + 흉성·두성·믹스보이스</p>
+          <div style="display:flex;gap:4px;margin-top:8px;">
+            <div style="height:4px;width:28px;background:rgba(192,132,252,0.25);border-radius:2px;"></div>
+            <div style="height:4px;width:28px;background:rgba(192,132,252,0.25);border-radius:2px;"></div>
+            <div style="height:4px;width:28px;background:rgba(192,132,252,0.25);border-radius:2px;"></div>
+          </div>
+        </div>
+        <span style="color:#C084FC;font-size:22px;">›</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── EXERCISE LIST ── -->
+<div id="exercise" class="screen">
+  <div class="header">
+    <button class="btn-back" onclick="showVocal()">←</button>
+    <div style="flex:1;">
+      <h1 id="exTitle" style="font-size:15px;font-weight:800;">운동 목록</h1>
+    </div>
+    <select id="vocalVoiceSelect" onchange="onVocalVoiceChange()" style="font-size:12px;padding:6px 8px;">
+      <option value="">🎙️ 자동</option>
+    </select>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px;">
+    <div id="exList" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+</div>
+
+<!-- ── EXERCISE ACTIVE ── -->
+<div id="exerciseActive" class="screen">
+  <div class="header">
+    <button class="btn-back" onclick="stopExActive()">←</button>
+    <div style="flex:1;">
+      <h1 id="activeExTitle" style="font-size:15px;font-weight:800;">운동명</h1>
+    </div>
+    <button onclick="toggleSpeak()" id="speakBtn" style="padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:white;font-size:12px;cursor:pointer;">🔁 다시듣기</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:center;margin-bottom:20px;">
+      <div style="position:relative;width:130px;height:130px;">
+        <svg width="130" height="130" style="transform:rotate(-90deg);">
+          <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
+          <circle id="timerCircle" cx="65" cy="65" r="55" fill="none" stroke="#43D9AD" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="345.4" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear;"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <span id="timerVal" style="font-size:40px;font-weight:900;">30</span>
+          <span style="font-size:11px;color:#A8A8C0;">초</span>
+        </div>
+      </div>
+    </div>
+    <div id="activeTip" style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.04);font-size:12px;color:#A8A8C0;margin-bottom:12px;"></div>
+    <div id="activeSteps" style="flex:1;display:flex;flex-direction:column;gap:8px;"></div>
+    <button onclick="stopExActive()" style="margin-top:16px;padding:14px;border-radius:14px;border:none;background:rgba(255,101,132,0.15);color:#FF6584;font-size:14px;cursor:pointer;font-weight:600;">✕ 중단하기</button>
+  </div>
+</div>
+
+<script>
+const PHRASES = [
+  {label:'준비 자세!', cat:'기본', note:'배에서 힘을 끌어올려 크고 또렷하게 외치세요'},
+  {label:'발 모아!', cat:'기본', note:'배에서 힘을 끌어올려 크고 또렷하게 외치세요'},
+  {label:'찌르기 준비!', cat:'기본', note:'배에서 힘을 끌어올려 크고 또렷하게 외치세요'},
+  {label:'공격해!', cat:'공격', note:'배에서 폭발하듯! 선수가 본능적으로 반응하도록'},
+  {label:'지금이야!', cat:'공격', note:'배를 빠르게 당기며 터뜨리세요. 폭발적으로!'},
+  {label:'막아! 막아!', cat:'방어', note:'낮고 단호하게. 끝음절까지 흔들림 없이'},
+  {label:'뒤로! 뒤로!', cat:'방어', note:'리듬감있게. 선수가 즉각 반응하도록'},
+  {label:'잘했어! 그거야!', cat:'격려', note:'따뜻하지만 힘있게! 에너지를 그대로 전달'},
+  {label:'포인트!', cat:'격려', note:'승점 직후 0.5초 내에 크게!'},
+  {label:'거리 벌려!', cat:'전술', note:'짧고 명확하게. 핵심만 강하게'},
+  {label:'스텝 줄여!', cat:'전술', note:'침착하고 빠르게. 핵심 단어만 강하게'},
+];
+
+const EXERCISES = {
+  protection: {
+    title: '🛡️ 성대 보호 프로그램',
+    color: '#43D9AD',
+    list: [
+      {id:'p1', name:'립 트릴', icon:'💋', subtitle:'입술 진동으로 성대 이완', duration:30, color:'#43D9AD', level:'준비',
+       steps:['입술을 가볍게 모으세요','코로 깊게 숨을 들이쉬세요','날숨에 입술을 파르르 떨면서 소리내세요','30초간 자연스럽게 지속합니다'],
+       tip:'입술이 너무 세게 닫히면 안됩니다. 가볍게 살짝 모으세요.'},
+      {id:'p2', name:'허밍', icon:'🎵', subtitle:'코로 공명 훈련', duration:40, color:'#43D9AD', level:'준비',
+       steps:['입술을 다물고 코로 소리냅니다','음~ 하고 낮은 음부터 시작하세요','점점 위로 음계를 올려보세요','코 주변 진동을 손으로 느껴보세요'],
+       tip:'억지로 크게 내지 않아도 됩니다. 자연스럽게 흥얼거리듯.'},
+      {id:'p3', name:'배발성 기초', icon:'🎙️', subtitle:'목이 아닌 배에서 소리내기', duration:45, color:'#FFB347', level:'기본',
+       steps:['배에 손을 얹으세요','아! 하고 배가 들어오면서 소리냅니다','배의 탄력으로 소리를 밀어내세요','10회 반복합니다'],
+       tip:'목에 힘이 들어가면 안됩니다. 배에서만 소리를 내세요.'},
+      {id:'p4', name:'롱톤 훈련', icon:'〰️', subtitle:'성대 지구력 강화', duration:50, color:'#FFB347', level:'기본',
+       steps:['코로 깊게 숨을 들이쉬세요','아~ 하고 최대한 길게 소리냅니다','배의 힘으로 일정한 음량 유지','5회 반복합니다'],
+       tip:'끊기지 않고 일정한 음량으로 유지하는 것이 핵심입니다.'},
+      {id:'p5', name:'허밍 쿨다운', icon:'🧘', subtitle:'발성 후 성대 이완', duration:60, color:'#C084FC', level:'심화',
+       steps:['천천히 허밍으로 높은 음에서 시작','부드럽게 음계를 내려오세요','목과 어깨를 천천히 돌리세요','완전히 힘을 빼고 쉬세요'],
+       tip:'마무리는 늘 이완입니다. 서두르지 마세요.'},
+    ]
+  },
+  singer: {
+    title: '🎤 발성 훈련 프로그램',
+    color: '#C084FC',
+    list: [
+      {id:'s1', name:'립 트릴 스케일', icon:'🎼', subtitle:'음계를 오르내리며 성대 풀기', duration:40, color:'#FF9FB2', level:'준비',
+       steps:['립 트릴 자세를 잡으세요','낮은 도에서 시작합니다','음계를 올리며 계속 트릴','내려오며 마무리합니다'],
+       tip:'억지로 높이 올리지 마세요. 자연스럽게 올라가는 데까지만.'},
+      {id:'s2', name:'모음 공명', icon:'🔔', subtitle:'아에이오우 공명 훈련', duration:40, color:'#FF9FB2', level:'준비',
+       steps:['입을 크게 열고 아~ 발음','에~ 이~ 오~ 우~ 순서로','각 모음 5초씩 롱톤 유지','입 모양을 정확하게 유지하세요'],
+       tip:'각 모음마다 공명 위치가 다릅니다. 차이를 느껴보세요.'},
+      {id:'s3', name:'흉성 훈련', icon:'🫁', subtitle:'가슴 공명으로 풍부한 저음', duration:50, color:'#C084FC', level:'기본',
+       steps:['가슴에 손을 얹으세요','아~ 하고 낮은 음을 내세요','가슴의 진동을 느껴보세요','롱톤으로 5초씩 유지'],
+       tip:'가슴에 진동이 느껴져야 합니다. 억지로 낮추지 말고 자연스럽게.'},
+      {id:'s4', name:'두성 훈련', icon:'💆', subtitle:'머리 위 공명으로 밝은 고음', duration:50, color:'#FFD700', level:'기본',
+       steps:['눈썹 위쪽에 집중합니다','이~ 하고 높은 음을 냅니다','두성은 힘을 빼야 합니다','가볍게 위로 띄우는 느낌'],
+       tip:'목에 힘 주면 절대 안 됩니다. 가볍게, 가볍게!'},
+      {id:'s5', name:'다이나믹 훈련', icon:'🎭', subtitle:'피아노에서 포르테까지', duration:60, color:'#FFD700', level:'심화',
+       steps:['아주 작은 소리(피아노)로 시작','점점 크게 크레셴도','정점에서 2초 유지','다시 점점 작게 디크레셴도'],
+       tip:'작을 때도 배의 지지가 있어야 합니다. 볼륨만 작은 것이지 힘이 빠지면 안 됩니다.'},
+    ]
+  }
+};
+
+const CAT_COLORS = {전체:'#6C63FF',기본:'#6C63FF',공격:'#FF6584',방어:'#43D9AD',교정:'#FFB347',격려:'#FFD700',전술:'#C084FC'};
+const FEEDBACK_POOLS = {
+  기본: [
+    ['배 아래쪽에서 소리를 끌어올리세요. 복압을 높인 뒤 밀어내는 느낌이어야 합니다.','마지막 음절을 또렷하게 끊어주세요. 선수들은 마지막 자음에서 구호를 구별합니다.','목소리에 확신을 담으세요. 지시는 의문이 없어야 합니다.'],
+    ['숨을 들이쉴 때 배가 앞으로 나오는지 확인하세요. 가슴이 올라가면 배발성이 아닙니다.','구호 전 짧은 침묵이 긴장감을 만듭니다. 외치기 직전 0.5초 멈추세요.','볼륨보다 에너지가 중요합니다. 시합장 끝 선수까지 전달된다는 이미지로 외치세요.'],
+  ],
+  공격: [
+    ['공격 구호는 배에서 폭발하듯 나와야 합니다. 배를 빠르게 당기며 소리를 터뜨리세요.','짧은 구호는 더 강하게 끊어야 합니다. 총성처럼 순간적인 폭발력이 필요합니다.','목소리 크기는 선수의 공격 속도에 영향을 줍니다. 더 크게, 더 빠르게!'],
+  ],
+  방어: [
+    ['방어 구호는 낮고 단호해야 합니다. 배에서 누르듯 소리를 내려보내세요.','구호가 흔들리면 선수도 흔들립니다. 끝음절까지 흔들림 없이 유지하세요.','확신 없는 방어 지시는 선수를 혼란스럽게 합니다. 100% 확신을 담으세요.'],
+  ],
+  격려: [
+    ['격려 구호는 따뜻하지만 힘있어야 합니다. 미소가 담긴 소리로 외치세요.','승점 직후 빠른 격려가 선수의 자신감을 이어줍니다. 0.5초 내에 외치세요.','에너지가 넘치는 격려는 지친 선수의 체력을 회복시킵니다. 더 크게, 더 신나게!'],
+  ],
+  전술: [
+    ['전술 구호는 침착하고 빠르게. 흥분하지 않고 배에서 정확하게 내보내세요.','선수가 즉각 이해할 수 있도록 핵심 단어만 강하게 발음하세요.','여러 전술을 연속으로 외칠 때 호흡 사이클을 유지하세요.'],
+  ],
+};
+
+let curCat = '전체', curIdx = 0;
+let recStart = 0, recDuration = 0;
+let exTimer = null, exTimeLeft = 0, exStepIdx = 0, curExData = null;
+let voices = [];
+
+// ── TTS ────────────────────────────────────────────────
+window.speechSynthesis.onvoiceschanged = loadVoices;
+setTimeout(loadVoices, 300);
+
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices();
+  ['voiceSelect','vocalVoiceSelect'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const saved = localStorage.getItem('voxy_voice') || '';
+    sel.innerHTML = '<option value="">🎙️ 자동</option>';
+    const ko = voices.filter(v => v.lang.startsWith('ko'));
+    const ot = voices.filter(v => !v.lang.startsWith('ko'));
+    if (ko.length) {
+      const g = document.createElement('optgroup'); g.label = '한국어';
+      ko.forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name; g.appendChild(o); });
+      sel.appendChild(g);
+    }
+    if (ot.length) {
+      const g = document.createElement('optgroup'); g.label = '기타';
+      ot.slice(0,8).forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name; g.appendChild(o); });
+      sel.appendChild(g);
+    }
+    sel.value = saved;
+  });
+}
+
+function getVoice() {
+  const uri = localStorage.getItem('voxy_voice') || '';
+  if (uri) return voices.find(v => v.voiceURI === uri) || null;
+  const male = voices.find(v => v.lang.startsWith('ko') && /male|남|man/i.test(v.name));
+  return male || voices.find(v => v.lang.startsWith('ko')) || null;
+}
+
+function onVoiceChange() {
+  const v = document.getElementById('voiceSelect').value;
+  localStorage.setItem('voxy_voice', v);
+  document.getElementById('vocalVoiceSelect').value = v;
+  speakShout('준비');
+}
+function onVocalVoiceChange() {
+  const v = document.getElementById('vocalVoiceSelect').value;
+  localStorage.setItem('voxy_voice', v);
+  document.getElementById('voiceSelect').value = v;
+  speakNormal('안녕하세요. 목소리 테스트입니다.');
+}
+
+function speakShout(text) {
+  window.speechSynthesis.cancel();
+  const voice = getVoice();
+  const words = text.replace(/[!？?。.！]/g,'').trim().split(/\s+/);
+  let i = 0;
+  const next = () => {
+    if (i >= words.length) return;
+    const w = words[i++];
+    const u = new SpeechSynthesisUtterance(w + '!');
+    if (voice) u.voice = voice;
+    u.lang = 'ko-KR'; u.pitch = 0; u.rate = 0.72; u.volume = 1.0;
+    u.onend = () => { if (i < words.length) setTimeout(next, 350); };
+    window.speechSynthesis.speak(u);
+  };
+  next();
+}
+
+function speakNormal(text) {
+  window.speechSynthesis.cancel();
+  const voice = getVoice();
+  const u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.lang = 'ko-KR'; u.rate = 0.88; u.pitch = 1.0; u.volume = 1.0;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleSpeak() {
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+  } else if (curExData) {
+    speakNormal(curExData.steps[exStepIdx]);
+  }
+}
+
+// ── 화면 전환 ────────────────────────────────────────────
+function showHome() { setScreen('home'); }
+function showCoach() { setScreen('coach'); updateDrill(); loadVoices(); }
+function showVocal() { setScreen('vocal'); }
+function setScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.speechSynthesis.cancel();
+}
+
+// ── Coach ────────────────────────────────────────────────
+function hexToRgb(hex) {
+  return `${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)}`;
+}
+function filtered() { return curCat === '전체' ? PHRASES : PHRASES.filter(p => p.cat === curCat); }
+
+function setCategory(cat, btn) {
+  curCat = cat; curIdx = 0;
+  document.querySelectorAll('.cat-btn').forEach(b => { b.style.background='rgba(255,255,255,0.06)'; b.style.color='#A8A8C0'; });
+  const c = CAT_COLORS[cat] || '#6C63FF';
+  btn.style.background = `rgba(${hexToRgb(c)},0.25)`; btn.style.color = c;
+  updateDrill(); resetDrill();
+}
+
+function updateDrill() {
+  const list = filtered();
+  const phrase = list[curIdx % list.length] || PHRASES[0];
+  const c = CAT_COLORS[phrase.cat] || '#6C63FF';
+  document.getElementById('drillLabel').textContent = phrase.label;
+  document.getElementById('drillLabel').style.color = c;
+  document.getElementById('catTag').textContent = phrase.cat;
+  document.getElementById('catTag').style.background = `rgba(${hexToRgb(c)},0.2)`;
+  document.getElementById('catTag').style.color = c;
+  document.getElementById('drillNote').textContent = phrase.note;
+  document.getElementById('drillCard').style.borderColor = `rgba(${hexToRgb(c)},0.35)`;
+  document.getElementById('phraseIdx').textContent = `${curIdx + 1} / ${list.length}`;
+}
+
+function nextPhrase() { curIdx = (curIdx + 1) % filtered().length; updateDrill(); resetDrill(); }
+function prevPhrase() { curIdx = (curIdx - 1 + filtered().length) % filtered().length; updateDrill(); resetDrill(); }
+
+function handleDemo() {
+  const lbl = document.getElementById('drillLabel');
+  lbl.style.animation = 'none'; lbl.offsetHeight;
+  lbl.style.animation = 'flash 0.25s ease';
+  speakShout(filtered()[curIdx % filtered().length].label);
+}
+
+function handleRecord() {
+  document.getElementById('stepReady').style.display = 'none';
+  document.getElementById('stepRecord').style.display = 'block';
+  document.getElementById('stepFeedback').style.display = 'none';
+  recStart = Date.now();
+}
+
+function stopRecord() {
+  recDuration = (Date.now() - recStart) / 1000;
+  document.getElementById('stepRecord').style.display = 'none';
+  document.getElementById('stepFeedback').style.display = 'block';
+
+  const phrase = filtered()[curIdx % filtered().length];
+  const pool = FEEDBACK_POOLS[phrase.cat] || FEEDBACK_POOLS['기본'];
+  const set = pool[Math.floor(Math.random() * pool.length)];
+  let base = 68;
+  if (recDuration >= 3) base += 5;
+  if (recDuration >= 5) base += 5;
+  if (phrase.cat === '공격' || phrase.cat === '방어') base += 3;
+  const score = Math.min(95, base + Math.floor(Math.random() * 8));
+
+  document.getElementById('scoreVal').textContent = score;
+  setTimeout(() => { document.getElementById('scoreBar').style.width = score + '%'; }, 100);
+  document.getElementById('feedbackText').textContent = `1. ${set[0]}\n2. ${set[1]}\n3. ${set[2]}\n\n"${phrase.label}" — 점수: ${score}`;
+}
+
+function resetDrill() {
+  document.getElementById('stepReady').style.display = 'block';
+  document.getElementById('stepRecord').style.display = 'none';
+  document.getElementById('stepFeedback').style.display = 'none';
+  document.getElementById('scoreVal').textContent = '--';
+  document.getElementById('scoreBar').style.width = '0%';
+  document.getElementById('feedbackText').textContent = '';
+}
+
+// ── Vocal ────────────────────────────────────────────────
+function showExercise(type) {
+  const data = EXERCISES[type];
+  document.getElementById('exTitle').textContent = data.title;
+  const list = document.getElementById('exList');
+  list.innerHTML = '';
+  data.list.forEach(ex => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.style.borderColor = ex.color + '40';
+    d.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:52px;height:52px;border-radius:16px;background:${ex.color}20;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">${ex.icon}</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+            <span style="font-weight:700;font-size:15px;">${ex.name}</span>
+            <span class="tag" style="background:${ex.color}20;color:${ex.color};">${ex.level}</span>
+          </div>
+          <p style="font-size:12px;color:#A8A8C0;">${ex.subtitle}</p>
+        </div>
+        <span style="color:${ex.color};font-size:14px;font-weight:700;flex-shrink:0;">${ex.duration}초</span>
+      </div>`;
+    d.onclick = () => startExercise(ex);
+    list.appendChild(d);
+  });
+  loadVoices();
+  setScreen('exercise');
+}
+
+function startExercise(ex) {
+  curExData = ex;
+  exTimeLeft = ex.duration;
+  exStepIdx = 0;
+  document.getElementById('activeExTitle').textContent = `${ex.icon} ${ex.name}`;
+  document.getElementById('timerCircle').style.stroke = ex.color;
+  document.getElementById('activeTip').textContent = '💡 ' + ex.tip;
+  renderActiveSteps(ex, 0);
+  speakNormal(ex.steps[0]);
+  setScreen('exerciseActive');
+  if (exTimer) clearInterval(exTimer);
+  exTimer = setInterval(() => {
+    exTimeLeft--;
+    if (exTimeLeft <= 0) { clearInterval(exTimer); exTimer = null; stopExActive(); return; }
+    const stepDur = ex.duration / ex.steps.length;
+    const elapsed = ex.duration - exTimeLeft;
+    const idx = Math.min(Math.floor(elapsed / stepDur), ex.steps.length - 1);
+    if (idx !== exStepIdx) {
+      exStepIdx = idx;
+      renderActiveSteps(ex, idx);
+      speakNormal(ex.steps[idx]);
+    } else {
+      document.getElementById('timerVal').textContent = exTimeLeft;
+      document.getElementById('timerCircle').style.strokeDashoffset = (345.4 * (1 - exTimeLeft / ex.duration)).toFixed(1);
+    }
+  }, 1000);
+}
+
+function renderActiveSteps(ex, current) {
+  document.getElementById('timerVal').textContent = exTimeLeft;
+  document.getElementById('timerCircle').style.strokeDashoffset = (345.4 * (1 - exTimeLeft / ex.duration)).toFixed(1);
+  const c = document.getElementById('activeSteps');
+  c.innerHTML = '';
+  ex.steps.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'step-item';
+    d.style.background = i === current ? `${ex.color}20` : 'rgba(255,255,255,0.03)';
+    d.style.border = `1px solid ${i === current ? ex.color + '50' : 'transparent'}`;
+    d.style.opacity = i < current ? '0.4' : '1';
+    d.innerHTML = `
+      <div class="step-num" style="background:${i<=current?ex.color:'rgba(255,255,255,0.1)'};color:${i<=current?'#0F0F1A':'#A8A8C0'};">${i<current?'✓':i+1}</div>
+      <p style="font-size:13px;line-height:1.6;color:${i===current?'#fff':'#A8A8C0'};">${s}</p>`;
+    c.appendChild(d);
+  });
+}
+
+function stopExActive() {
+  if (exTimer) { clearInterval(exTimer); exTimer = null; }
+  window.speechSynthesis.cancel();
+  setScreen('exercise');
+}
+
+// init
+updateDrill();
+</script>
+</body>
+</html>

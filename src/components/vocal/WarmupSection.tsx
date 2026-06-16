@@ -10,6 +10,7 @@ interface Props {
   completionMessage?: string;
   completionSub?: string;
   onComplete?: () => void;
+  voiceURI?: string;
 }
 
 const LEVEL_COLOR: Record<string, string> = {
@@ -25,6 +26,7 @@ export default function WarmupSection({
   completionMessage = '완료!',
   completionSub = '다음 단계로 이동하세요',
   onComplete,
+  voiceURI,
 }: Props) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState(0);
@@ -74,7 +76,7 @@ export default function WarmupSection({
     if (idx !== spokenStepRef.current) {
       spokenStepRef.current = idx;
       stop();
-      setTimeout(() => speak(activeEx.steps[idx]), 300);
+      setTimeout(() => speak(activeEx.steps[idx], { voiceURI, rate: 0.88, pitch: 1.0, volume: 1.0 }), 300);
     }
   }, [timeLeft, activeEx]);
 
@@ -152,7 +154,7 @@ export default function WarmupSection({
             ))}
           </div>
 
-          <button onClick={() => (isSpeaking ? stop() : speak(activeEx.steps[currentStepIdx]))}
+          <button onClick={() => (isSpeaking ? stop() : speak(activeEx.steps[currentStepIdx], { voiceURI, rate: 0.88, pitch: 1.0, volume: 1.0 }))}
             className="w-full py-2.5 rounded-xl text-sm font-medium mb-3 transition-all"
             style={{
               background: isSpeaking ? 'rgba(67,217,173,0.2)' : 'rgba(255,255,255,0.08)',

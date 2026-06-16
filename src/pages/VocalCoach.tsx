@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { Module } from '../types';
 import WarmupSection from '../components/vocal/WarmupSection';
+import { useTTS } from '../hooks/useTTS';
 import { warmupExercises } from '../data/warmupExercises';
 import { practiceExercises } from '../data/practiceExercises';
 import { cooldownExercises } from '../data/cooldownExercises';
@@ -86,11 +87,30 @@ const PROGRAMS = [
   },
 ];
 
+const VOICE_KEY = 'voxy_coach_voice_uri';
+
 export default function VocalCoach({ onNavigate }: VocalCoachProps) {
   const [selectedProgram, setSelectedProgram] = useState<ProgramId | null>(null);
   const [activeStage, setActiveStage] = useState<StageId | null>(null);
   const [protCompleted, setProtCompleted] = useState<Set<StageId>>(new Set());
   const [singerCompleted, setSingerCompleted] = useState<Set<StageId>>(new Set());
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState('');
+  const [showVoiceSettings, setShowVoiceSettings] = useState(false);
+  const { speakShout, voices, loadVoices } = useTTS();
+
+  useEffect(() => {
+    setSelectedVoiceURI(localStorage.getItem(VOICE_KEY) ?? '');
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, [loadVoices]);
+
+  const handleSelectVoice = useCallback((uri: string) => {
+    setSelectedVoiceURI(uri);
+    localStorage.setItem(VOICE_KEY, uri);
+    speakShout('안녕하세요', uri || undefined);
+  }, [speakShout]);
 
   const program = PROGRAMS.find(p => p.id === selectedProgram);
   const stages = program?.stages ?? [];
@@ -106,10 +126,83 @@ export default function VocalCoach({ onNavigate }: VocalCoachProps) {
     else setActiveStage(null);
   };
 
+  // ── 목소리 설정 패널 (공통) ──────────────────────────────────────
+  const koreanVoices = voices.filter(v => v.lang.startsWith('ko'));
+  const otherVoices = voices.filter(v => !v.lang.startsWith('ko'));
+  const VoicePanel = (
+    showVoiceSettings ? (
+      <div className="fixed inset-0 z-50 flex flex-col justify-end"
+        style={{ background: 'rgba(0,0,0,0.7)' }}
+        onClick={() => setShowVoiceSettings(false)}>
+        <div className="rounded-t-3xl p-5 max-h-[75vh] overflow-y-auto"
+          style={{ background: '#1A1A2E', border: '1px solid rgba(255,255,255,0.1)' }}
+          onClick={e => e.stopPropagation()}>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-bold text-white text-base">🎙️ 안내 목소리 선택</h3>
+            <button onClick={() => setShowVoiceSettings(false)}
+              className="w-8 h-8 rounded-full flex items-center justify-center"
+              style={{ background: 'rgba(255,255,255,0.1)', color: '#A8A8C0' }}>✕</button>
+          </div>
+          <p className="text-xs mb-3" style={{ color: '#A8A8C0' }}>탭하면 바로 테스트 재생됩니다. CoachVoice와 공유됩니다.</p>
+          <button onClick={() => handleSelectVoice('')}
+            className="w-full p-3 rounded-xl mb-2 text-left flex items-center gap-3"
+            style={{
+              background: !selectedVoiceURI ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.05)',
+              border: `1px solid ${!selectedVoiceURI ? '#6C63FF60' : 'transparent'}`,
+            }}>
+            <span className="text-lg">🤖</span>
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-white">자동 선택</p>
+              <p className="text-xs" style={{ color: '#A8A8C0' }}>기기 기본값</p>
+            </div>
+            {!selectedVoiceURI && <span style={{ color: '#6C63FF' }}>✓</span>}
+          </button>
+          {koreanVoices.length > 0 && (
+            <p className="text-xs font-semibold mb-2 mt-3" style={{ color: '#6C63FF' }}>한국어</p>
+          )}
+          {koreanVoices.map(v => (
+            <button key={v.voiceURI} onClick={() => handleSelectVoice(v.voiceURI)}
+              className="w-full p-3 rounded-xl mb-1.5 text-left flex items-center gap-3"
+              style={{
+                background: selectedVoiceURI === v.voiceURI ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.05)',
+                border: `1px solid ${selectedVoiceURI === v.voiceURI ? '#6C63FF60' : 'transparent'}`,
+              }}>
+              <span className="text-lg">{/female|여|woman/i.test(v.name) ? '👩' : '👨'}</span>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate">{v.name}</p>
+                <p className="text-xs" style={{ color: '#A8A8C0' }}>{v.lang}</p>
+              </div>
+              {selectedVoiceURI === v.voiceURI && <span style={{ color: '#6C63FF' }}>✓</span>}
+            </button>
+          ))}
+          {otherVoices.length > 0 && (
+            <p className="text-xs font-semibold mb-2 mt-3" style={{ color: '#A8A8C0' }}>기타 언어</p>
+          )}
+          {otherVoices.map(v => (
+            <button key={v.voiceURI} onClick={() => handleSelectVoice(v.voiceURI)}
+              className="w-full p-3 rounded-xl mb-1.5 text-left flex items-center gap-3"
+              style={{
+                background: selectedVoiceURI === v.voiceURI ? 'rgba(108,99,255,0.2)' : 'rgba(255,255,255,0.05)',
+                border: `1px solid ${selectedVoiceURI === v.voiceURI ? '#6C63FF60' : 'transparent'}`,
+              }}>
+              <span className="text-lg">🌐</span>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate">{v.name}</p>
+                <p className="text-xs" style={{ color: '#A8A8C0' }}>{v.lang}</p>
+              </div>
+              {selectedVoiceURI === v.voiceURI && <span style={{ color: '#6C63FF' }}>✓</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+    ) : null
+  );
+
   // ── Stage 운동 화면 ─────────────────────────────────────────────
   if (activeStage && currentStage && program) {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: '#0F0F1A' }}>
+        {VoicePanel}
         <div className="glass px-4 pt-10 pb-3 flex-shrink-0 flex items-center gap-3">
           <button onClick={() => setActiveStage(null)}
             className="w-10 h-10 rounded-full flex items-center justify-center text-white"
@@ -130,6 +223,9 @@ export default function VocalCoach({ onNavigate }: VocalCoachProps) {
               ))}
             </div>
           </div>
+          <button onClick={() => setShowVoiceSettings(true)}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-base"
+            style={{ background: 'rgba(255,255,255,0.1)', color: '#A8A8C0' }}>⚙️</button>
           <span className="text-xs px-2 py-1 rounded-full"
             style={{ background: `${currentStage.color}22`, color: currentStage.color }}>
             {currentStage.id}/3단계
@@ -143,6 +239,7 @@ export default function VocalCoach({ onNavigate }: VocalCoachProps) {
             completionMessage={currentStage.doneMsg}
             completionSub={currentStage.doneSub}
             onComplete={() => handleStageComplete(activeStage)}
+            voiceURI={selectedVoiceURI || undefined}
           />
         </div>
       </div>

@@ -26,39 +26,48 @@ type DrillStep = 'ready' | 'demo' | 'record' | 'feedback';
 
 const VOICE_STORAGE_KEY = 'voxy_coach_voice_uri';
 
-async function getAIFeedback(phrase: string, category: string, duration: number): Promise<string> {
-  const apiKey = import.meta.env.VITE_CLAUDE_API_KEY;
-  const prompt = `당신은 펜싱 코치 발성 트레이너입니다.
-코치가 "${phrase}" 구호를 ${duration}초간 외쳤습니다. (카테고리: ${category})
+// 카테고리별 다중 피드백 템플릿
+const FEEDBACK_POOL: Record<string, string[][]> = {
+  '기본': [
+    ['배 아래쪽에서 소리를 끌어올리세요. 복압을 높인 뒤 소리를 밀어내는 느낌이어야 합니다.', '마지막 음절을 또렷하게 끊어주세요. 선수들은 마지막 자음에서 구호를 구별합니다.', '목소리에 확신을 담으세요. 지시는 의문이 없어야 합니다.'],
+    ['숨을 들이쉴 때 배가 앞으로 나오는지 확인하세요. 가슴이 올라가면 배발성이 아닙니다.', '구호 전 짧은 침묵이 긴장감을 만듭니다. 외치기 직전 0.5초 멈추세요.', '볼륨보다 에너지가 중요합니다. 시합장 끝 선수까지 전달된다는 이미지로 외치세요.'],
+    ['발성 직전 빠르게 코로 들이쉬고 배로 소리를 쏘세요. 횡격막이 탄력있게 당겨져야 합니다.', '자음을 짧고 강하게. 특히 초성과 종성을 뚜렷이 발음하면 전달력이 크게 올라갑니다.', '한 번 외칠 때 모든 에너지를 담으세요. 흐지부지한 소리는 오히려 성대를 더 혹사합니다.'],
+  ],
+  '공격': [
+    ['공격 구호는 배에서 폭발하듯 나와야 합니다. 배를 빠르게 당기며 소리를 터뜨리세요.', '"지금이야!"는 강세가 "지금"에 있습니다. 강조 음절에 에너지를 집중하세요.', '공격 의도가 목소리에 담겨야 선수가 본능적으로 반응합니다. 더 공격적으로!'],
+    ['빠른 구호일수록 호흡 준비가 먼저입니다. 구호 전 순간적으로 복압을 채우세요.', '짧은 구호는 더 강하게 끊어야 합니다. 마치 총성처럼 순간적인 폭발력이 필요합니다.', '목소리 크기는 선수의 공격 속도에 영향을 줍니다. 더 크게, 더 빠르게!'],
+  ],
+  '방어': [
+    ['방어 구호는 낮고 단호해야 합니다. 배에서 누르듯 소리를 내려보내세요.', '구호가 흔들리면 선수도 흔들립니다. 끝음절까지 흔들림 없이 유지하세요.', '확신 없는 방어 지시는 선수를 혼란스럽게 합니다. 목소리에 100% 확신을 담으세요.'],
+    ['낮은 피치로 권위 있게 외치세요. 배에서 앞으로 밀어내듯 소리를 쏘세요.', '방어 타이밍 구호는 정확한 리듬감이 필요합니다. 구호의 음절 길이가 일정한지 확인하세요.', '선수는 코치 목소리의 긴장도를 느낍니다. 침착하되 단호한 에너지를 유지하세요.'],
+  ],
+  '교정': [
+    ['교정 구호는 명확하되 압박감이 없어야 합니다. 부드럽게 배에서 소리를 끌어내세요.', '발음이 뭉개지면 선수가 어느 부분을 교정해야 할지 모릅니다. 천천히 또렷하게.', '교정 후 즉각적인 격려가 효과를 높입니다. 교정 구호 다음엔 격려를 붙이세요.'],
+    ['천천히 명확하게. 교정 구호는 속도보다 정확한 전달이 우선입니다.', '핵심 단어에 강세를 두세요. 선수가 무엇을 바꿔야 하는지 단번에 알아야 합니다.', '반복할수록 소리가 줄어드는 경향이 있습니다. 3번째 교정에도 첫 번째만큼 에너지를 유지하세요.'],
+  ],
+  '격려': [
+    ['격려 구호는 따뜻하지만 힘있어야 합니다. 배에서 나오되, 미소가 담긴 소리로 외치세요.', '선수의 이름을 함께 부르면 효과가 2배입니다. 개인화된 격려가 집중력을 높입니다.', '승점 직후 빠른 격려가 선수의 자신감을 이어줍니다. 0.5초 내에 외치세요.'],
+    ['목소리에 기쁨이 담겨야 합니다. 코치가 진심으로 기뻐하는 소리는 선수에게 전염됩니다.', '격려는 크기보다 타이밍입니다. 선수가 가장 필요한 순간을 정확히 잡으세요.', '에너지가 넘치는 격려는 지친 선수의 체력을 회복시킵니다. 더 크게, 더 신나게!'],
+  ],
+  '전술': [
+    ['전술 구호는 침착하고 빠르게. 흥분하지 않고 배에서 정확하게 내보내세요.', '선수가 즉각 이해할 수 있도록 핵심 단어만 강하게 발음하세요.', '전술 변경 시 목소리의 톤이 바뀌면 상대에게 노출될 수 있습니다. 항상 같은 톤으로.'],
+    ['짧고 명확하게. 전술 구호는 길수록 전달이 안 됩니다. 핵심만 강하게.', '구호 전 선수와 눈을 맞추세요. 목소리와 시선이 함께 가야 선수가 집중합니다.', '여러 전술을 연속으로 외칠 때 호흡 사이클을 유지하세요. 각 구호 전 빠른 복식호흡.'],
+  ],
+};
 
-발성 개선 피드백을 딱 3줄로 주세요:
-1. 호흡/배에서 소리 내기
-2. 발음/전달력
-3. 에너지/강도
+function getFeedback(phrase: string, category: string, duration: number): { text: string; score: number } {
+  const pool = FEEDBACK_POOL[category] ?? FEEDBACK_POOL['기본'];
+  const set = pool[Math.floor(Math.random() * pool.length)];
 
-각 항목 한 줄씩, 구체적이고 실용적으로. 마지막에 점수: XX (100점 만점)`;
+  // 시간·카테고리 기반 점수
+  let base = 68;
+  if (duration >= 3) base += 5;
+  if (duration >= 5) base += 5;
+  if (category === '공격' || category === '방어') base += 3;
+  const score = Math.min(95, base + Math.floor(Math.random() * 8));
 
-  try {
-    if (!apiKey) throw new Error('no key');
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-calls': 'true',
-      },
-      body: JSON.stringify({
-        model: 'claude-3-haiku-20240307',
-        max_tokens: 300,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-    });
-    const data = await res.json();
-    return data.content?.[0]?.text ?? '';
-  } catch {
-    return `1. 배 근육을 사용해 소리를 밀어내듯 외치세요. 횡격막이 핵심입니다.\n2. 마지막 음절을 또렷하게 끊어주면 전달력이 올라갑니다.\n3. 더 강하게! 시합장 끝까지 들릴 정도의 에너지로 외치세요.\n\n점수: 72`;
-  }
+  const text = `1. ${set[0]}\n2. ${set[1]}\n3. ${set[2]}\n\n"${phrase}" — 점수: ${score}`;
+  return { text, score };
 }
 
 export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
@@ -138,15 +147,17 @@ export default function CoachVoice({ onNavigate }: CoachVoiceProps) {
     await startRecording();
   };
 
-  const handleStopRecord = async () => {
+  const handleStopRecord = () => {
     stopRecording();
     setIsAnalyzing(true);
     setStep('feedback');
-    const fb = await getAIFeedback(phrase.text, phrase.category, duration);
-    setFeedback(fb);
-    const m = fb.match(/점수[:\s]*(\d+)/);
-    if (m) setScore(parseInt(m[1]));
-    setIsAnalyzing(false);
+    // 짧은 딜레이 후 템플릿 피드백 생성 (API 불필요, 항상 작동)
+    setTimeout(() => {
+      const { text, score: s } = getFeedback(phrase.label, phrase.category, duration);
+      setFeedback(text);
+      setScore(s);
+      setIsAnalyzing(false);
+    }, 800);
   };
 
   if (!phrase) return null;

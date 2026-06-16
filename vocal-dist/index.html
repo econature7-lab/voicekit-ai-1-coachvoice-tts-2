@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0F0F1A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Voxy Vocal — 발성 훈련</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0F0F1A;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Noto Sans KR',sans-serif;min-height:100dvh;overflow-x:hidden}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{background:rgba(15,15,26,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:54px 16px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.hdr-row{display:flex;align-items:center;gap:10px}
+.btn-back{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-info{flex:1;min-width:0}
+.hdr-title{font-size:17px;font-weight:700}
+.hdr-sub{font-size:12px;color:#A8A8C0;margin-top:2px}
+.btn-gear{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#A8A8C0;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stage-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.stage-dots{display:flex;gap:3px;margin-top:8px}
+.sdot{height:4px;border-radius:4px;transition:all .3s}
+
+/* Content */
+.content{flex:1;overflow-y:auto;padding:16px 16px 32px}
+
+/* Program cards */
+.prog-card{display:block;width:100%;background:#1A1A2E;border-radius:22px;padding:22px;margin-bottom:14px;border:1.5px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .12s,opacity .12s;text-align:left}
+.prog-card:active{transform:scale(.97);opacity:.85}
+.prog-row{display:flex;gap:16px;align-items:flex-start}
+.prog-icon-box{width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.prog-right{flex:1;min-width:0}
+.prog-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:2px}
+.prog-who{font-size:13px;font-weight:600;margin-bottom:8px}
+.prog-desc{font-size:12px;color:#A8A8C0;line-height:1.55}
+.prog-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+.prog-segs{display:flex;gap:5px}
+.prog-seg{height:5px;width:32px;border-radius:10px;transition:background .3s}
+.prog-cta{font-size:13px;font-weight:700}
+
+/* Stage cards */
+.stage-card{display:block;width:100%;padding:22px;border-radius:22px;background:#1A1A2E;border:1.5px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .12s,opacity .12s;text-align:left;margin-bottom:10px}
+.stage-card:active{transform:scale(.97);opacity:.85}
+.stage-row{display:flex;gap:16px;align-items:flex-start}
+.stage-icon-box{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.stage-right{flex:1;min-width:0}
+.stage-name-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.stage-name{font-size:15px;font-weight:700;color:#fff}
+.stage-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px}
+.stage-desc{font-size:12px;color:#A8A8C0;margin-bottom:10px}
+.stage-ex-dots{display:flex;align-items:center;gap:5px}
+.stage-ex-dot{width:6px;height:6px;border-radius:50%}
+.stage-ex-count{font-size:12px}
+.stage-arrow{font-size:20px;align-self:center;flex-shrink:0;margin-left:4px}
+.stage-hint{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12px}
+
+/* All done banner */
+.done-banner{padding:20px;border-radius:16px;text-align:center;margin-top:4px}
+.done-banner p{font-size:15px;font-weight:700;margin:8px 0 14px}
+.btn-reset{background:rgba(255,255,255,.07);border:none;color:#A8A8C0;font-size:13px;padding:8px 20px;border-radius:20px;cursor:pointer}
+
+/* Exercise list */
+.ex-card{display:block;width:100%;padding:16px;border-radius:18px;background:#1A1A2E;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:transform .1s;text-align:left;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+.ex-card:active{transform:scale(.97)}
+.ex-icon-sm{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ex-info{flex:1;min-width:0}
+.ex-name-sm{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.ex-lvl{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.ex-sub-sm{font-size:12px;color:#A8A8C0}
+.ex-dur{font-size:13px;font-weight:600;flex-shrink:0}
+
+/* Active exercise */
+.timer-wrap{display:flex;justify-content:center;margin:4px 0 20px}
+.timer-circle{position:relative;width:130px;height:130px}
+.timer-circle svg{transform:rotate(-90deg)}
+.timer-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-num{font-size:42px;font-weight:800;line-height:1}
+.timer-lbl{font-size:12px;color:#A8A8C0;margin-top:2px}
+
+.active-hdr{text-align:center;margin-bottom:18px}
+.active-name{font-size:20px;font-weight:800}
+.active-sub{font-size:13px;color:#A8A8C0;margin-top:4px}
+
+.steps-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;transition:all .3s}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.step-txt{font-size:13px;line-height:1.6;padding-top:4px}
+
+.tip-box{background:rgba(255,255,255,.05);border-radius:12px;padding:12px;font-size:12px;color:#A8A8C0;margin-bottom:12px;line-height:1.6}
+
+/* Buttons */
+.btn{width:100%;padding:14px;border-radius:16px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .1s,transform .1s;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+.btn:active{opacity:.8;transform:scale(.98)}
+.btn:last-child{margin-bottom:0}
+.btn-primary{background:linear-gradient(135deg,#43D9AD,#6C63FF);color:#fff}
+.btn-tts{background:rgba(255,255,255,.08);color:#D0D0E8;border:1px solid rgba(255,255,255,.1)}
+.btn-tts.speaking{background:rgba(67,217,173,.15);color:#43D9AD;border-color:rgba(67,217,173,.3)}
+.btn-stop{background:rgba(255,101,132,.12);color:#FF6584}
+
+/* Completion screen */
+.compl-box{text-align:center;padding:32px 20px;border-radius:24px}
+.compl-emoji{font-size:54px;margin-bottom:14px}
+.compl-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.compl-sub{font-size:13px;color:#A8A8C0;margin-bottom:24px;line-height:1.5}
+.btn-next{background:linear-gradient(135deg,#43D9AD,#6C63FF);color:#fff;width:100%;padding:15px;border-radius:18px;border:none;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.btn-next:active{opacity:.85}
+.btn-redo{background:rgba(255,255,255,.07);color:#A8A8C0;width:100%;padding:12px;border-radius:14px;border:none;font-size:13px;cursor:pointer}
+
+/* Progress header bar */
+.prog-hdr-segs{display:flex;gap:3px;margin-top:8px}
+.phs{height:4px;border-radius:4px;transition:all .3s}
+
+/* Voice overlay */
+.voverlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);display:none;flex-direction:column;justify-content:flex-end}
+.voverlay.open{display:flex}
+.vsheet{background:#1A1A2E;border-radius:28px 28px 0 0;border-top:1px solid rgba(255,255,255,.1);padding:20px;max-height:75dvh;overflow-y:auto}
+.vsheet-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vsheet-title{font-size:16px;font-weight:700}
+.vsheet-hint{font-size:12px;color:#A8A8C0;margin-bottom:14px}
+.btn-vclose{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#A8A8C0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vlabel{font-size:11px;font-weight:700;color:#6C63FF;margin:12px 0 6px;letter-spacing:.4px}
+.vlabel.gray{color:#555}
+.vitem{width:100%;padding:12px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.05);display:flex;align-items:center;gap:12px;margin-bottom:6px;cursor:pointer;text-align:left;transition:all .15s}
+.vitem.sel{background:rgba(108,99,255,.2);border-color:rgba(108,99,255,.4)}
+.vitem-emo{font-size:20px;flex-shrink:0}
+.vitem-name{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vitem-lang{font-size:11px;color:#A8A8C0}
+.vcheck{color:#6C63FF;margin-left:auto;font-size:16px}
+
+/* Home header */
+.home-hdr{background:rgba(15,15,26,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:60px 20px 20px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.home-logo{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.home-logo-icon{font-size:30px}
+.home-logo-text{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.home-logo-sub{font-size:13px;color:#A8A8C0}
+.home-gear{margin-left:auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:#A8A8C0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="voverlay" id="voverlay" onclick="closeVoice(event)">
+  <div class="vsheet" onclick="event.stopPropagation()">
+    <div class="vsheet-hdr">
+      <span class="vsheet-title">🎙️ 안내 목소리 선택</span>
+      <button class="btn-vclose" onclick="closeVoice()">✕</button>
+    </div>
+    <p class="vsheet-hint">탭하면 바로 테스트 재생됩니다</p>
+    <div id="voice-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// EXERCISE DATA
+// ═══════════════════════════════════════════════════
+const WARMUP = [
+  { id:'w1', name:'복식호흡', subtitle:'발성의 기초', level:'준비', icon:'🌬️', color:'#43D9AD', duration:60,
+    steps:['코로 4박자 천천히 들이마시며 배를 내미세요','2박자 멈추세요. 배에 공기가 찬 느낌을 확인하세요','입으로 4박자 천천히 내쉬며 배가 들어가게 하세요','어깨가 올라가지 않는지 확인하세요. 8회 반복합니다'],
+    tip:'어깨가 올라가면 흉식호흡입니다. 배만 움직이게 하세요' },
+  { id:'w2', name:'립트릴', subtitle:'성대 이완', level:'준비', icon:'😤', color:'#6C63FF', duration:45,
+    steps:['입술을 살짝 모으고 브르르르 소리를 내세요','낮은 음에서 시작해 높은 음으로 올라가세요','다시 낮은 음으로 내려오세요','힘을 빼고 5회 반복합니다. 입술이 가볍게 떨려야 합니다'],
+    tip:'입술에 힘이 들어가면 안 됩니다. 바람이 새듯 편안하게' },
+  { id:'w3', name:'허밍', subtitle:'코 공명 활성화', level:'기본', icon:'🎵', color:'#FF6584', duration:60,
+    steps:['입을 가볍게 다물고 음 하고 허밍하세요','코 주변에 간질거리는 진동이 느껴지나요','낮은 음부터 중간 음까지 스케일 연습하세요','코를 손가락으로 가볍게 잡으면 진동을 확인할 수 있습니다'],
+    tip:'진동이 코에서 느껴지면 공명이 잘 되고 있는 겁니다' },
+  { id:'w4', name:'모음 발성', subtitle:'공명 위치 훈련', level:'기본', icon:'🗣️', color:'#FFB347', duration:60,
+    steps:['아 — 입을 크게 벌려 목구멍을 열고 3초 유지','에 — 입꼬리를 살짝 옆으로 당기며 3초','이 — 입술을 넓게 펴며 3초','오 → 둥글게 3초, 우 → 좁게 앞으로 내밀며 3초'],
+    tip:'각 모음마다 턱을 너무 내리지 마세요. 혀의 위치가 핵심' },
+  { id:'w5', name:'5음계 스케일', subtitle:'음역대 확장', level:'기본', icon:'🎼', color:'#C084FC', duration:90,
+    steps:['아 모음으로 도레미파솔 올라가세요','솔파미레도 내려오세요','반음씩 높여가며 반복하세요','무리한 느낌이 오면 즉시 멈추세요. 성대 보호가 우선입니다'],
+    tip:'자신의 최고음보다 항상 2~3음 아래까지만 연습하세요' },
+  { id:'w6', name:'혀 운동', subtitle:'발음 명확성', level:'심화', icon:'👅', color:'#43D9AD', duration:45,
+    steps:['혀를 최대한 길게 내밀었다가 당기기를 5회 반복','혀끝을 윗니 뒤에 붙였다 떼며 따따따따따 발음','라라라라라를 점점 빠르게 발음해보세요','마지막으로 혀를 좌우로 빠르게 움직이세요'],
+    tip:'혀가 꼬여도 괜찮습니다. 점점 빠르게 하는 것이 목표' },
+];
+
+const PRACTICE = [
+  { id:'p1', name:'배발성 기초', subtitle:'목이 아닌 배에서 소리 내기', level:'준비', icon:'🫁', color:'#6C63FF', duration:45,
+    steps:['배에 양손을 얹고 숨을 코로 깊이 들이쉬세요. 배가 부풀어야 합니다','입으로 "하!" 소리 내며 배를 빠르게 당기세요. 목이 아닌 배에서 소리가 나야 합니다','이 동작을 5회 반복하세요. 배가 펌프처럼 움직이는 게 느껴지면 정상입니다','이제 "하하하!" 연속으로 3회. 웃음처럼 배에서 튀어나오게 하세요'],
+    tip:'목에 손을 얹어 긴장감이 없어야 합니다. 목이 조이면 배발성이 아닙니다' },
+  { id:'p2', name:'가슴 공명 발성', subtitle:'가슴을 울려 목 부담 줄이기', level:'기본', icon:'🔔', color:'#FFB347', duration:45,
+    steps:['가슴에 손을 올리고 낮은 "음~" 소리를 내세요. 가슴의 진동이 느껴져야 합니다','진동이 느껴지면 "음~아~"로 전환하되, 진동이 그대로 유지되게 하세요','이제 "아~" 소리를 10초 유지. 목이 아닌 가슴이 울리는 느낌에 집중하세요','3회 반복. 소리가 크고 풍부해지면 공명이 제대로 된 것입니다'],
+    tip:'공명이 잘 되면 목소리가 앞으로 나오는 느낌이 납니다. 이게 "앞으로 내보내기"입니다' },
+  { id:'p3', name:'롱톤 지속력', subtitle:'한 호흡으로 오래 소리 유지하기', level:'기본', icon:'〰️', color:'#43D9AD', duration:60,
+    steps:['코로 깊게 숨을 들이쉬고 3초 참으세요. 배에 공기를 가득 채웁니다','"아~" 소리를 내며 최대한 길게 유지하세요. 8초 이상이 목표입니다','음이 흔들리지 않게, 음량도 일정하게. 끝까지 배로 밀어내세요','4회 반복. 매회마다 조금씩 더 길어지는 게 느껴질 거예요'],
+    tip:'음이 끊기는 것은 복압이 부족하다는 신호입니다. 배를 천천히 당기며 소리를 밀어내세요' },
+  { id:'p4', name:'강도 3단계 조절', subtitle:'목 조이지 않고 음량 조절하기', level:'심화', icon:'📢', color:'#FF6584', duration:45,
+    steps:['작은 소리로 "하나". 속삭이는 수준이지만 목이 아닌 배에서 내세요','중간 크기로 "둘". 강의할 때 정도의 볼륨. 여전히 배에서 조절하세요','큰 소리로 "셋!" — 목을 조이지 말고 배에서 압력을 높이세요','1-2-3 연속으로 5회. 볼륨이 달라져도 목의 긴장은 같아야 합니다'],
+    tip:'목이 아프면 배발성이 아닙니다. 발성 후 목이 시원한 느낌이 나야 정상입니다' },
+  { id:'p5', name:'코치 구호 실전', subtitle:'실제 코칭 상황 발성 연습', level:'심화', icon:'📣', color:'#C084FC', duration:60,
+    steps:['"집중!" — 배에서 소리를 터뜨리듯 외치세요. 목을 조이면 안 됩니다','"준비!" → "시작!" 연속으로. 구호 사이에 빠르게 배에 공기를 채우세요','"잘했어!" — 격려 구호도 배에서. 목소리가 따뜻하게 울려야 합니다','3분 코칭 상황을 상상하며 반복. 끝나도 목이 편안하면 성공입니다'],
+    tip:'성대 결절은 목으로 소리 지를 때 생깁니다. 오늘부터 모든 구호를 배에서 내세요' },
+];
+
+const COOLDOWN = [
+  { id:'c1', name:'허밍 이완', subtitle:'긴장된 성대 부드럽게 풀기', level:'준비', icon:'😌', color:'#43D9AD', duration:40,
+    steps:['입을 다물고 편하게 "음~" 허밍하세요. 턱과 목의 힘을 완전히 빼세요','허밍 소리가 코끝과 입술에서 느껴지면 정상. 가볍고 편안하게 유지하세요','천천히 음높이를 낮추세요. 높은 "음~"에서 낮은 "음~"으로 자연스럽게 내려가세요','가장 낮은 편안한 음에서 3초 유지 후 마무리. 성대가 쉬는 느낌이 납니다'],
+    tip:'허밍은 성대를 살짝만 진동시키기 때문에 가장 안전한 쿨다운 방법입니다' },
+  { id:'c2', name:'음계 내리기', subtitle:'고음에서 저음으로 서서히 이완', level:'준비', icon:'⬇️', color:'#87CEEB', duration:45,
+    steps:['"아~" 소리로 가장 편한 음높이에서 시작하세요','한 음씩 천천히 내려가세요. 억지로 내리지 말고 자연스럽게 흘러가게 하세요','가장 낮은 편안한 음에 도달하면 3초 유지하세요','2회 반복. 내려갈수록 몸이 이완되는 느낌에 집중하세요'],
+    tip:'무리하게 낮은 음까지 내릴 필요 없습니다. 불편하면 그 음에서 멈추세요' },
+  { id:'c3', name:'목·어깨 근육 이완', subtitle:'발성 근육 스트레칭', level:'준비', icon:'🧘', color:'#DDA0DD', duration:30,
+    steps:['고개를 천천히 오른쪽으로 기울이고 5초, 왼쪽으로 기울이고 5초 유지하세요','어깨를 귀 쪽으로 올렸다가 힘을 빼고 툭 내려놓으세요. 3회 반복','턱을 아래로 당기며 목 뒤를 늘려주세요. 10초 유지','두 손으로 목 뒤를 가볍게 주무르며 근육을 이완하세요'],
+    tip:'목소리를 많이 쓴 날은 목 뒤 근육이 뭉칩니다. 이 스트레칭으로 다음 날 목 피로를 줄여요' },
+  { id:'c4', name:'증기 호흡', subtitle:'성대 수분 공급', level:'기본', icon:'💧', color:'#6C63FF', duration:45,
+    steps:['따뜻한 물 한 컵을 준비하세요. 뜨겁지 않게, 온기가 느껴지는 정도면 충분합니다','컵을 코와 입 가까이 대고 증기를 천천히 들이쉬세요. 5초 들이쉬고 5초 내쉬세요','물이 없다면 손에 입김을 내쉬며 그 따뜻한 공기를 다시 들이쉬세요','3회 반복. 성대가 촉촉해지는 느낌에 집중하세요'],
+    tip:'수분 공급이 최고의 성대 보호입니다. 코칭 전후로 따뜻한 물 한 컵은 필수입니다' },
+  { id:'c5', name:'완전 묵음 휴식', subtitle:'1분간 성대 완전 휴식', level:'기본', icon:'🤫', color:'#FF6584', duration:60,
+    steps:['지금부터 1분간 절대 말하지 마세요. 속삭임도 성대를 사용합니다','따뜻한 물을 조금씩 마시며 편안하게 쉬세요','눈을 감고 오늘 수고한 목소리를 쉬게 해주세요','성대 결절의 가장 큰 원인은 쉬지 않는 것입니다. 오늘도 잘 하셨습니다'],
+    tip:'코칭 후 1시간 중 10분만 침묵해도 성대 회복 속도가 크게 빨라집니다' },
+];
+
+const SW = [
+  { id:'sw1', name:'립트릴', subtitle:'성대의 가장 부드러운 워밍업', level:'준비', icon:'💋', color:'#FF9FB2', duration:40,
+    steps:['입술을 가볍게 모으고 숨을 내쉬며 입술을 진동시키세요. 모터보트처럼 부르르르~','편안한 음으로 부르르르~ 10초 유지. 턱에 힘을 완전히 빼세요','낮은 음에서 높은 음으로 올리며 부르르르~ 끊기지 않게 이어가세요','다시 높은 음에서 낮은 음으로 내려오며 마무리하세요'],
+    tip:'립트릴이 어려우면 손가락으로 양 볼을 가볍게 받쳐주세요. 성대 부담이 가장 적은 워밍업입니다' },
+  { id:'sw2', name:'허밍 스케일', subtitle:'입 다물고 음계 부드럽게 올리기', level:'준비', icon:'🎵', color:'#FF9FB2', duration:50,
+    steps:['입을 다물고 편안한 음으로 음~ 허밍을 시작하세요','도-레-미-파-솔-파-미-레-도 음계를 허밍으로 올렸다 내리세요','반음씩 올려가며 3번 반복. 억지로 높이 올리지 마세요','허밍이 코와 이마에서 울리는 느낌이 나면 공명이 잘 된 것입니다'],
+    tip:'허밍 스케일은 성대를 부드럽게 준비시킵니다. 후두가 올라가지 않게 목을 편안히 유지하세요' },
+  { id:'sw3', name:'모음 공명 찾기', subtitle:'아이우에오 — 각 모음의 공명 위치', level:'준비', icon:'🔊', color:'#C084FC', duration:45,
+    steps:['"아~" 소리를 내며 공명이 어디서 울리는지 느껴보세요. 가슴과 목 사이에서 울려야 합니다','"이~" 소리. 공명이 입 앞쪽으로 이동합니다. 밝고 가볍게','"우~" 소리. 입술을 동그랗게. 목 안쪽 깊은 곳에서 울립니다','"에~" → "오~" 순서로 각 모음의 공명 위치를 확인하세요. 각 3초씩'],
+    tip:'모음마다 공명 위치가 다릅니다. 이 차이를 느끼는 것이 발성 훈련의 기초입니다' },
+  { id:'sw4', name:'턱·목 완전 이완', subtitle:'발성 근육 긴장 풀기', level:'준비', icon:'😌', color:'#FFB347', duration:35,
+    steps:['입을 크게 벌렸다 천천히 다물기를 5회 반복. 턱이 편안해야 합니다','혀를 앞으로 최대한 내밀고 5초 유지 후 집어넣기. 3회 반복','고개를 좌우로 천천히 돌리며 목 근육을 이완하세요','"야야야" 소리 내며 턱을 자연스럽게 움직여 보세요'],
+    tip:'발성 시 턱과 목에 힘이 들어가면 소리가 막힙니다. 항상 이완된 상태에서 소리 내세요' },
+  { id:'sw5', name:'호흡 지지력 준비', subtitle:'복식호흡으로 발성 기반 만들기', level:'기본', icon:'🌬️', color:'#43D9AD', duration:60,
+    steps:['배에 손을 얹고 코로 4박자 들이쉬세요. 배가 부풀어야 합니다. 가슴은 움직이지 마세요','4박자 참고, 8박자에 걸쳐 "ㅅ~" 소리로 천천히 내쉬세요','이번엔 "아~" 소리로 8박자 유지하며 내쉬세요','호흡이 끝날 때까지 음량이 일정하게 유지되면 성공입니다. 3회 반복'],
+    tip:'호흡이 발성의 연료입니다. 호흡 지지력이 충분하면 고음도 편안하게 낼 수 있습니다' },
+];
+
+const SV = [
+  { id:'sv1', name:'흉성 강화', subtitle:'가슴에서 울리는 풍부한 저음', level:'기본', icon:'💪', color:'#FF6584', duration:50,
+    steps:['가슴에 손을 얹고 낮은 "아~" 소리를 내세요. 가슴의 진동이 느껴져야 합니다','"아~오~아~오~" 반복하며 가슴 공명이 유지되는지 확인하세요','음을 조금씩 올려가다가, 가슴 공명이 사라지기 직전 음에서 멈추세요','그 한계음을 5초씩 3회 유지. 배로 지지하는 것 잊지 마세요'],
+    tip:'흉성은 따뜻하고 풍부한 음색의 원천입니다. 무리하게 높이 올리면 목이 상합니다' },
+  { id:'sv2', name:'두성 열기', subtitle:'머리에서 울리는 가벼운 고음', level:'기본', icon:'✨', color:'#C084FC', duration:50,
+    steps:['"음~" 허밍으로 높은 음을 찾으세요. 머리 위가 울리는 느낌이 납니다','"우~" 모음으로 두성을 유지하며 음계를 내려오세요. 두성이 무너지지 않게','"우~아~" 전환. 두성에서 모음이 바뀌어도 공명 위치가 유지되는지 확인하세요','"나나나" 높은 음계에서 두성으로 가볍게 흥얼거려 보세요'],
+    tip:'두성은 억지로 힘을 주면 나오지 않습니다. 가볍게 "위로 던지는" 느낌으로 접근하세요' },
+  { id:'sv3', name:'믹스 보이스', subtitle:'흉성과 두성을 매끄럽게 잇기', level:'심화', icon:'🔀', color:'#6C63FF', duration:60,
+    steps:['흉성이 편안한 낮은 음에서 "아~" 시작하세요','음을 올리면서 흉성에서 두성으로 자연스럽게 전환하세요. 단절되지 않게','전환점에서 목이 조이면 잠깐 쉬고 다시 시도. 절대 힘으로 극복하지 마세요','끊김 없이 연결되는 음역대가 믹스 보이스입니다. 이 구간을 집중적으로 반복하세요'],
+    tip:'믹스 보이스는 하루아침에 되지 않습니다. 매일 꾸준히 하면 2주 후부터 차이가 납니다' },
+  { id:'sv4', name:'팔세토 훈련', subtitle:'성대를 얇게 사용하는 가성', level:'기본', icon:'🪶', color:'#87CEEB', duration:45,
+    steps:['"후~" 또는 "히~" 소리로 높은 팔세토 음을 찾으세요. 바람 빠지는 느낌은 정상입니다','팔세토로 "후~" 10초 유지. 호흡으로 음이 떨리지 않게 지지하세요','팔세토에서 두성으로 전환 연습. 바람기가 사라지며 울림이 생기면 두성입니다','"나나나" 높은 음계에서 팔세토로 가볍게 흥얼거려 보세요'],
+    tip:'팔세토는 고음역을 확장하는 중요한 도구입니다. 두성으로 발전시킬 수 있습니다' },
+  { id:'sv5', name:'음역대 확장', subtitle:'편안한 최고음을 1~2도 올리기', level:'심화', icon:'📈', color:'#FFD700', duration:55,
+    steps:['현재 편안하게 낼 수 있는 최고음을 "아~"로 내세요','반음 올려서 시도하세요. 목에 힘이 들어가면 즉시 멈추세요','성공하면 다시 반음 올려도 좋습니다. 오늘의 목표는 1~2음만','음역대는 매일 조금씩만 넓히는 것이 핵심입니다. 오늘 무리하면 내일 후퇴합니다'],
+    tip:'음역대 확장은 3~6개월 장기 훈련입니다. 매일 5분이 1년 후 엄청난 차이를 만듭니다' },
+];
+
+const SE = [
+  { id:'se1', name:'다이나믹 훈련', subtitle:'여리고 강하게 — 음량 조절 기술', level:'기본', icon:'🎚️', color:'#43D9AD', duration:55,
+    steps:['"아~" 를 아주 작은 소리로 시작하세요. 속삭임보다 조금 큰 정도','8박자에 걸쳐 서서히 최대 볼륨까지 올리세요','다시 8박자에 걸쳐 처음 작은 소리로 줄여 오세요. 음이 끊기지 않게','음량이 달라져도 음정과 공명이 유지되는 게 핵심입니다. 3회 반복'],
+    tip:'다이나믹이 있는 노래가 감동을 줍니다. 크게만 부르는 것은 기술이 아닙니다' },
+  { id:'se2', name:'비브라토 기초', subtitle:'자연스러운 떨림 만들기', level:'심화', icon:'〰️', color:'#FF9FB2', duration:50,
+    steps:['"아~" 소리를 내며 배에 손을 대고 복근을 "헤헤헤헤" 하듯 빠르게 진동시키세요','이 진동이 소리에 전달되면 비브라토의 기초입니다. 목을 떨지 마세요','"아~" 5초 직음 → 비브라토 5초 전환을 3회 반복하세요','자연스러운 비브라토는 강요할 수 없습니다. 오늘은 느낌만 익히세요'],
+    tip:'목으로 억지로 흔드는 비브라토는 가짜입니다. 배의 진동에서 자연스럽게 나오는 것이 진짜입니다' },
+  { id:'se3', name:'딕션 훈련', subtitle:'자음을 명확하게 — 가사 전달력', level:'기본', icon:'🗣️', color:'#FFB347', duration:45,
+    steps:['"박-밥-박-밥" 반복. 파열음을 또렷하게, 턱은 편안하게','"달-달-달-다달" 반복. 혀 끝이 윗니 뒤를 정확하게 터치하는지 확인하세요','"날-랄-날-랄" 반복. ㄴ과 ㄹ의 차이를 명확하게','노래하는 음으로 "바달나라" 반복. 음정과 발음 동시에'],
+    tip:'관객은 가사를 듣고 감동합니다. 음정이 좋아도 가사가 들리지 않으면 반쪽입니다' },
+  { id:'se4', name:'감정 표현 훈련', subtitle:'소리에 감정 담기', level:'기본', icon:'🎭', color:'#C084FC', duration:40,
+    steps:['기쁜 감정으로 "아~" 소리 내기. 입꼬리를 올리면 소리가 밝아집니다','슬픈 감정으로 같은 "아~". 눈썹을 올리고 눈이 젖는 느낌으로','힘찬 감정으로 "아~". 배에서 에너지가 나오는 느낌으로','세 가지 감정을 번갈아 가며. 소리의 색깔이 달라지는 게 느껴지나요?'],
+    tip:'발성 기술이 아무리 좋아도 감정이 없으면 노래가 되지 않습니다. 감정이 먼저, 기술은 그 다음입니다' },
+  { id:'se5', name:'공연 전 최종 체크', subtitle:'무대 직전 성대 상태 확인', level:'준비', icon:'🎤', color:'#6C63FF', duration:60,
+    steps:['립트릴로 음역대 전체를 한 번 훑어보세요. 어느 부분이 걸리는지 확인하세요','걸리는 부분은 건너뛰고 편안한 음역에서만 워밍업. 공연 전엔 무리하지 마세요','"아이우에오" 모음으로 공명 위치 확인. 소리가 앞으로 나오는지 체크하세요','물을 마시고 5분 침묵. 성대를 마지막으로 쉬게 해주세요'],
+    tip:'공연 직전 과도한 워밍업은 오히려 독입니다. 가볍게 확인만 하고 목소리를 아껴두세요' },
+];
+
+const PROGRAMS = [
+  { id:'protection', icon:'🛡️', title:'성대 보호 프로그램', subtitle:'코치 · 강사 · 선생님', desc:'목소리를 많이 쓰는 분들을 위한 성대결절 예방 3단계 훈련', color:'#43D9AD',
+    stages:[
+      { id:1, icon:'🌡️', title:'성대 워밍업', desc:'발성 전 성대 준비 · 혈액순환', tag:'필수 먼저', color:'#43D9AD',
+        exercises:WARMUP, doneMsg:'워밍업 완료!', doneSub:'실전 배발성 훈련으로 이동하세요' },
+      { id:2, icon:'🎙️', title:'실전 배발성 훈련', desc:'코치·강사를 위한 성대결절 예방', tag:'핵심', color:'#6C63FF',
+        exercises:PRACTICE, doneMsg:'배발성 훈련 완료!', doneSub:'마무리 회복 운동으로 성대를 돌봐주세요' },
+      { id:3, icon:'🧘', title:'마무리 & 성대 회복', desc:'코칭 후 성대 쿨다운 · 결절 예방', tag:'마무리', color:'#C084FC',
+        exercises:COOLDOWN, doneMsg:'오늘 훈련 완료!', doneSub:'성대를 잘 돌봐주셨어요 💜 내일도 건강한 목소리로!' },
+    ]
+  },
+  { id:'singer', icon:'🎤', title:'발성 훈련 프로그램', subtitle:'가수 · 뮤지컬 배우 · 성악가', desc:'음역대 확장, 흉성·두성·믹스보이스, 표현력까지 완성하는 전문 발성 훈련', color:'#C084FC',
+    stages:[
+      { id:1, icon:'🎵', title:'발성 워밍업', desc:'공연·연습 전 성대 준비', tag:'시작', color:'#FF9FB2',
+        exercises:SW, doneMsg:'워밍업 완료!', doneSub:'음역대 & 발성 기법 훈련으로 이동하세요' },
+      { id:2, icon:'🎭', title:'음역대 & 발성 기법', desc:'흉성·두성·믹스보이스·팔세토', tag:'핵심', color:'#C084FC',
+        exercises:SV, doneMsg:'발성 기법 훈련 완료!', doneSub:'표현력 훈련으로 이동하세요' },
+      { id:3, icon:'✨', title:'표현력 & 완성도', desc:'다이나믹·비브라토·딕션·감정 표현', tag:'완성', color:'#FFD700',
+        exercises:SE, doneMsg:'오늘 훈련 완료! 🌟', doneSub:'훌륭해요! 꾸준히 하면 무대가 달라집니다' },
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const S = {
+  screen: 'home',   // home | stages | workout
+  programId: null,
+  stageId: null,
+  activeExId: null,
+  completed: {},     // { 'protection-1': Set<exId>, ... }
+  stageCompleted: {protection: new Set(), singer: new Set()},
+  timer: 0,
+  stepIdx: 0,
+  voiceURI: localStorage.getItem('voxy_vocal_voice') || '',
+  isSpeaking: false,
+  allDone: false,
+};
+
+let timerInterval = null;
+let spokenStepIdx = -1;
+let voices = [];
+
+function getKey(pId, sId) { return `${pId}-${sId}`; }
+function getCompleted(pId, sId) {
+  const k = getKey(pId, sId);
+  if (!S.completed[k]) S.completed[k] = new Set();
+  return S.completed[k];
+}
+function program() { return PROGRAMS.find(p => p.id === S.programId); }
+function stage() { return program()?.stages.find(s => s.id === S.stageId); }
+function activeEx() { return stage()?.exercises.find(e => e.id === S.activeExId); }
+
+// ═══════════════════════════════════════════════════
+// TTS
+// ═══════════════════════════════════════════════════
+function loadVoices() {
+  voices = window.speechSynthesis?.getVoices() || [];
+  if (document.getElementById('voice-list')) renderVoiceList();
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.88; u.pitch = 1.0; u.volume = 1.0;
+  if (S.voiceURI) {
+    const v = voices.find(v => v.voiceURI === S.voiceURI);
+    if (v) u.voice = v;
+  } else {
+    const ko = voices.find(v => v.lang.startsWith('ko'));
+    if (ko) u.voice = ko;
+  }
+  u.onstart = () => { S.isSpeaking = true; updateTtsBtn(); };
+  u.onend = u.onerror = () => { S.isSpeaking = false; updateTtsBtn(); };
+  window.speechSynthesis.speak(u);
+}
+function stopTTS() {
+  window.speechSynthesis?.cancel();
+  S.isSpeaking = false;
+  updateTtsBtn();
+}
+function updateTtsBtn() {
+  const btn = document.getElementById('tts-btn');
+  if (!btn) return;
+  if (S.isSpeaking) {
+    btn.className = 'btn btn-tts speaking';
+    btn.innerHTML = '🔊 재생 중... (탭하면 중지)';
+  } else {
+    btn.className = 'btn btn-tts';
+    btn.innerHTML = '🔁 현재 단계 다시 듣기';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════
+function startTimer(duration) {
+  clearInterval(timerInterval);
+  S.timer = duration;
+  S.stepIdx = 0;
+  spokenStepIdx = -1;
+  S.allDone = false;
+  timerInterval = setInterval(tick, 1000);
+  speakCurrentStep();
+}
+
+function tick() {
+  if (S.timer <= 0) { clearInterval(timerInterval); finishEx(); return; }
+  S.timer--;
+  if (S.timer <= 0) { clearInterval(timerInterval); finishEx(); return; }
+  const ex = activeEx();
+  if (!ex) return;
+  const stepDur = ex.duration / ex.steps.length;
+  const elapsed = ex.duration - S.timer;
+  const idx = Math.min(Math.floor(elapsed / stepDur), ex.steps.length - 1);
+  if (idx !== S.stepIdx) {
+    S.stepIdx = idx;
+    speakCurrentStep();
+  }
+  updateTimerUI();
+}
+
+function speakCurrentStep() {
+  const ex = activeEx();
+  if (!ex || S.stepIdx === spokenStepIdx) return;
+  spokenStepIdx = S.stepIdx;
+  setTimeout(() => speak(ex.steps[S.stepIdx]), 300);
+}
+
+function finishEx() {
+  stopTTS();
+  const ex = activeEx();
+  if (!ex) return;
+  const done = getCompleted(S.programId, S.stageId);
+  done.add(ex.id);
+  const st = stage();
+  if (done.size >= st.exercises.length) {
+    S.allDone = true;
+    S.activeExId = null;
+    renderWorkout();
+  } else {
+    S.activeExId = null;
+    renderWorkout();
+  }
+}
+
+function updateTimerUI() {
+  const ex = activeEx();
+  if (!ex) return;
+  const num = document.getElementById('timer-num');
+  const ring = document.getElementById('timer-ring');
+  if (num) num.textContent = S.timer;
+  if (ring) {
+    const circ = 2 * Math.PI * 54;
+    const progress = S.timer / ex.duration;
+    ring.style.strokeDashoffset = circ * (1 - progress);
+  }
+  // Update steps highlight
+  const steps = document.querySelectorAll('.step-item');
+  steps.forEach((el, i) => {
+    if (i === S.stepIdx) {
+      el.style.background = ex.color + '20';
+      el.style.borderColor = ex.color + '50';
+      el.style.border = `1px solid ${ex.color}50`;
+      el.style.opacity = '1';
+      el.querySelector('.step-txt').style.color = '#fff';
+      el.querySelector('.step-num').style.background = ex.color;
+      el.querySelector('.step-num').style.color = '#0F0F1A';
+      el.querySelector('.step-num').textContent = i + 1;
+    } else if (i < S.stepIdx) {
+      el.style.background = 'rgba(255,255,255,.03)';
+      el.style.border = '1px solid transparent';
+      el.style.opacity = '0.45';
+      el.querySelector('.step-num').style.background = ex.color;
+      el.querySelector('.step-num').style.color = '#0F0F1A';
+      el.querySelector('.step-num').textContent = '✓';
+    } else {
+      el.style.background = 'rgba(255,255,255,.03)';
+      el.style.border = '1px solid transparent';
+      el.style.opacity = '1';
+      el.querySelector('.step-num').style.background = 'rgba(255,255,255,.1)';
+      el.querySelector('.step-num').style.color = '#A8A8C0';
+      el.querySelector('.step-num').textContent = i + 1;
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function goHome() {
+  clearInterval(timerInterval);
+  stopTTS();
+  S.screen = 'home'; S.programId = null; S.stageId = null; S.activeExId = null; S.allDone = false;
+  render();
+}
+function goStages(progId) {
+  S.programId = progId; S.screen = 'stages'; S.stageId = null; S.activeExId = null; S.allDone = false;
+  render();
+}
+function goWorkout(stageId) {
+  clearInterval(timerInterval);
+  stopTTS();
+  S.stageId = stageId; S.screen = 'workout'; S.activeExId = null; S.allDone = false;
+  const done = getCompleted(S.programId, stageId);
+  const st = stage();
+  if (done.size >= st.exercises.length) S.allDone = true;
+  render();
+}
+function startEx(exId) {
+  stopTTS();
+  S.activeExId = exId;
+  const ex = activeEx();
+  renderWorkout();
+  startTimer(ex.duration);
+}
+function stopEx() {
+  clearInterval(timerInterval);
+  stopTTS();
+  S.activeExId = null; S.allDone = false;
+  const done = getCompleted(S.programId, S.stageId);
+  const st = stage();
+  if (done.size >= st.exercises.length) S.allDone = true;
+  renderWorkout();
+}
+function completeStage() {
+  S.stageCompleted[S.programId].add(S.stageId);
+  const next = S.stageId + 1;
+  if (next <= 3) goWorkout(next);
+  else goStages(S.programId);
+}
+function resetStage() {
+  const k = getKey(S.programId, S.stageId);
+  S.completed[k] = new Set();
+  S.allDone = false;
+  renderWorkout();
+}
+function resetProgram(progId) {
+  const prog = PROGRAMS.find(p => p.id === progId);
+  prog.stages.forEach(s => { S.completed[getKey(progId, s.id)] = new Set(); });
+  S.stageCompleted[progId] = new Set();
+  renderStages();
+}
+
+// ═══════════════════════════════════════════════════
+// VOICE PANEL
+// ═══════════════════════════════════════════════════
+function openVoice() { document.getElementById('voverlay').classList.add('open'); renderVoiceList(); }
+function closeVoice(e) {
+  if (e && e.target !== document.getElementById('voverlay')) return;
+  document.getElementById('voverlay').classList.remove('open');
+}
+function selectVoice(uri) {
+  S.voiceURI = uri;
+  localStorage.setItem('voxy_vocal_voice', uri);
+  speak('안녕하세요');
+  renderVoiceList();
+}
+function renderVoiceList() {
+  const el = document.getElementById('voice-list');
+  if (!el) return;
+  const ko = voices.filter(v => v.lang.startsWith('ko'));
+  const other = voices.filter(v => !v.lang.startsWith('ko'));
+  let h = `<button class="vitem ${!S.voiceURI?'sel':''}" onclick="selectVoice('')">
+    <span class="vitem-emo">🤖</span>
+    <div><div class="vitem-name">자동 선택</div><div class="vitem-lang">기기 기본값</div></div>
+    ${!S.voiceURI?'<span class="vcheck">✓</span>':''}
+  </button>`;
+  if (ko.length) h += `<div class="vlabel">한국어</div>`;
+  ko.forEach(v => {
+    const sel = S.voiceURI === v.voiceURI;
+    const emo = /female|여|woman/i.test(v.name) ? '👩' : '👨';
+    h += `<button class="vitem ${sel?'sel':''}" onclick="selectVoice('${v.voiceURI.replace(/'/g,"\\'")}')">
+      <span class="vitem-emo">${emo}</span>
+      <div style="flex:1;min-width:0"><div class="vitem-name">${v.name}</div><div class="vitem-lang">${v.lang}</div></div>
+      ${sel?'<span class="vcheck">✓</span>':''}
+    </button>`;
+  });
+  if (other.length) h += `<div class="vlabel gray">기타 언어</div>`;
+  other.forEach(v => {
+    const sel = S.voiceURI === v.voiceURI;
+    h += `<button class="vitem ${sel?'sel':''}" onclick="selectVoice('${v.voiceURI.replace(/'/g,"\\'")}')">
+      <span class="vitem-emo">🌐</span>
+      <div style="flex:1;min-width:0"><div class="vitem-name">${v.name}</div><div class="vitem-lang">${v.lang}</div></div>
+      ${sel?'<span class="vcheck">✓</span>':''}
+    </button>`;
+  });
+  el.innerHTML = h;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+const LEVEL_COLOR = { '준비':'#43D9AD', '기본':'#FFB347', '심화':'#C084FC' };
+
+function render() {
+  if (S.screen === 'home') renderHome();
+  else if (S.screen === 'stages') renderStages();
+  else renderWorkout();
+}
+
+function renderHome() {
+  const app = document.getElementById('app');
+  let h = `<div class="home-hdr">
+    <div class="hdr-row">
+      <div class="home-logo">
+        <span class="home-logo-icon">🎤</span>
+        <div>
+          <div class="home-logo-text">Voxy Vocal</div>
+          <div class="home-logo-sub">프로 발성 훈련 프로그램</div>
+        </div>
+      </div>
+      <button class="home-gear" onclick="openVoice()">⚙️</button>
+    </div>
+  </div>
+  <div class="content">`;
+  PROGRAMS.forEach(p => {
+    const done = S.stageCompleted[p.id].size;
+    h += `<button class="prog-card" onclick="goStages('${p.id}')">
+      <div class="prog-row">
+        <div class="prog-icon-box" style="background:${p.color}18">${p.icon}</div>
+        <div class="prog-right">
+          <div class="prog-name">${p.title}${done>0?`<span class="badge" style="background:${p.color}20;color:${p.color}">${done}/3</span>`:''}</div>
+          <div class="prog-who" style="color:${p.color}">${p.subtitle}</div>
+          <div class="prog-desc">${p.desc}</div>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <div class="prog-segs">${[1,2,3].map(i=>`<div class="prog-seg" style="background:${S.stageCompleted[p.id].has(i)?p.color:p.color+'22'}"></div>`).join('')}</div>
+        <span class="prog-cta" style="color:${p.color}">시작하기 →</span>
+      </div>
+    </button>`;
+  });
+  h += `</div>`;
+  app.innerHTML = h;
+}
+
+function renderStages() {
+  const prog = program();
+  if (!prog) { renderHome(); return; }
+  const done = S.stageCompleted[prog.id].size;
+  const app = document.getElementById('app');
+  let h = `<div class="hdr">
+    <div class="hdr-row">
+      <button class="btn-back" onclick="goHome()">←</button>
+      <div class="hdr-info">
+        <div class="hdr-title">${prog.icon} ${prog.title}</div>
+        <div class="hdr-sub" style="color:${prog.color}">${prog.subtitle}</div>
+      </div>
+      ${done>0?`<span class="stage-tag" style="background:${prog.color}18;color:${prog.color}">${done}/3 완료</span>`:''}
+    </div>
+  </div>
+  <div class="content">`;
+
+  prog.stages.forEach((st, idx) => {
+    const isDone = S.stageCompleted[prog.id].has(st.id);
+    const isNext = !isDone && (idx === 0 || S.stageCompleted[prog.id].has(prog.stages[idx-1].id));
+    const stDone = getCompleted(prog.id, st.id);
+    h += `<button class="stage-card" style="background:${isDone?st.color+'12':'#1A1A2E'};border-color:${isDone?st.color+'50':isNext?st.color+'30':'rgba(255,255,255,.08)'}" onclick="goWorkout(${st.id})">
+      <div class="stage-row">
+        <div class="stage-icon-box" style="background:${st.color}18">${isDone?'✅':st.icon}</div>
+        <div class="stage-right">
+          <div class="stage-name-row">
+            <span class="stage-name">${st.title}</span>
+            <span class="stage-badge" style="background:${st.color}18;color:${st.color}">${isDone?'완료 ✓':st.tag}</span>
+          </div>
+          <div class="stage-desc">${st.desc}</div>
+          <div class="stage-ex-dots">
+            ${st.exercises.map(()=>`<div class="stage-ex-dot" style="background:${st.color}50"></div>`).join('')}
+            <span class="stage-ex-count" style="color:${st.color}">${st.exercises.length}개 운동${stDone.size>0?` · ${stDone.size}개 완료`:''}</span>
+          </div>
+        </div>
+        <span class="stage-arrow" style="color:${isNext?st.color:'#444'}">›</span>
+      </div>
+      ${isNext&&!isDone?`<div class="stage-hint" style="border-color:${st.color}20;color:${st.color}">▶ ${idx===0?'여기서 시작하세요':'이전 단계 완료 후 진행하세요'}</div>`:''}
+    </button>`;
+  });
+
+  if (done === 3) {
+    h += `<div class="done-banner" style="background:${prog.color}10;border:1px solid ${prog.color}30">
+      <div style="font-size:36px">🌟</div>
+      <p>오늘 훈련 모두 완료!</p>
+      <button class="btn-reset" onclick="event.stopPropagation();resetProgram('${prog.id}')">🔄 처음부터 다시</button>
+    </div>`;
+  }
+  h += `</div>`;
+  app.innerHTML = h;
+}
+
+function renderWorkout() {
+  const prog = program();
+  const st = stage();
+  if (!prog || !st) { renderStages(); return; }
+  const ex = activeEx();
+  const done = getCompleted(prog.id, st.id);
+  const app = document.getElementById('app');
+
+  // Progress dots for header
+  const dots = st.exercises.map((e,i) => {
+    const isDone = done.has(e.id);
+    const isActive = e.id === S.activeExId;
+    const w = isActive ? '22px' : '8px';
+    const bg = isDone ? st.color : isActive ? st.color : 'rgba(255,255,255,.15)';
+    return `<div class="sdot" style="width:${w};background:${bg};opacity:${isActive?1:.6}"></div>`;
+  }).join('');
+
+  let h = `<div class="hdr">
+    <div class="hdr-row">
+      <button class="btn-back" onclick="${ex?'stopEx()':'goStages(S.programId)'}">←</button>
+      <div class="hdr-info">
+        <div class="hdr-title">${st.icon} ${st.title}</div>
+        <div class="stage-dots">${dots}</div>
+      </div>
+      <button class="btn-gear" onclick="openVoice()">⚙️</button>
+      <span class="stage-tag" style="background:${st.color}18;color:${st.color}">${st.id}/3</span>
+    </div>
+  </div>
+  <div class="content">`;
+
+  if (ex) {
+    // Active exercise
+    const circ = 2 * Math.PI * 54;
+    h += `<div class="active-hdr">
+      <div style="font-size:26px;display:inline">${ex.icon}</div>
+      <span class="active-name"> ${ex.name}</span>
+      <div class="active-sub">${ex.subtitle}</div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-circle">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
+          <circle id="timer-ring" cx="65" cy="65" r="54" fill="none" stroke="${ex.color}" stroke-width="9"
+            stroke-linecap="round"
+            stroke-dasharray="${circ}"
+            stroke-dashoffset="${circ*(1-S.timer/ex.duration)}"
+            style="transition:stroke-dashoffset 1s linear"/>
+        </svg>
+        <div class="timer-text">
+          <span class="timer-num" id="timer-num">${S.timer}</span>
+          <span class="timer-lbl">초</span>
+        </div>
+      </div>
+    </div>
+    <div class="steps-list">`;
+    ex.steps.forEach((step, i) => {
+      const isActive = i === S.stepIdx;
+      const isPast = i < S.stepIdx;
+      h += `<div class="step-item" style="background:${isActive?ex.color+'20':'rgba(255,255,255,.03)'};border:1px solid ${isActive?ex.color+'50':'transparent'};opacity:${isPast?.45:1}">
+        <div class="step-num" style="background:${i<=S.stepIdx?ex.color:'rgba(255,255,255,.1)'};color:${i<=S.stepIdx?'#0F0F1A':'#A8A8C0'}">${isPast?'✓':i+1}</div>
+        <div class="step-txt" style="color:${isActive?'#fff':'#A8A8C0'}">${step}</div>
+      </div>`;
+    });
+    h += `</div>
+    <button id="tts-btn" class="btn ${S.isSpeaking?'btn-tts speaking':'btn-tts'}" onclick="${S.isSpeaking?'stopTTS()':'speak(activeEx().steps[S.stepIdx])'}">
+      ${S.isSpeaking?'🔊 재생 중... (탭하면 중지)':'🔁 현재 단계 다시 듣기'}
+    </button>
+    <div class="tip-box">💡 ${ex.tip}</div>
+    <button class="btn btn-stop" onclick="stopEx()">✕ 중단하기</button>`;
+
+  } else if (S.allDone || done.size >= st.exercises.length) {
+    // Stage complete
+    h += `<div class="compl-box" style="background:${st.color}10;border:1px solid ${st.color}25">
+      <div class="compl-emoji">🎉</div>
+      <div class="compl-title">${st.doneMsg}</div>
+      <div class="compl-sub">${st.doneSub}</div>
+      ${st.id < 3 ?
+        `<button class="btn-next" onclick="completeStage()">다음 단계로 →</button>` :
+        `<button class="btn-next" onclick="completeStage()">훈련 완료 🌟</button>`
+      }
+      <button class="btn-redo" onclick="resetStage()">🔄 다시 하기</button>
+    </div>`;
+
+  } else {
+    // Exercise list
+    h += `<div style="text-align:center;margin-bottom:16px;padding-top:4px">
+      <div style="font-size:16px;font-weight:700;color:#fff">${st.title}</div>
+      <div style="font-size:12px;color:#A8A8C0;margin-top:3px">운동을 선택해 시작하세요</div>
+    </div>
+    ${done.size>0?`<div style="text-align:center;font-size:13px;color:${st.color};margin-bottom:14px">${done.size}/${st.exercises.length} 완료 🎉</div>`:''}`;
+    st.exercises.forEach(e => {
+      const isDone = done.has(e.id);
+      h += `<button class="ex-card" style="background:${isDone?e.color+'12':'#1A1A2E'};border-color:${isDone?e.color+'50':'rgba(255,255,255,.07)'}" onclick="startEx('${e.id}')">
+        <div class="ex-icon-sm" style="background:${e.color}18">${isDone?'✅':e.icon}</div>
+        <div class="ex-info">
+          <div class="ex-name-sm">${e.name}<span class="ex-lvl" style="background:${LEVEL_COLOR[e.level]}18;color:${LEVEL_COLOR[e.level]}">${e.level}</span></div>
+          <div class="ex-sub-sm">${e.subtitle}</div>
+        </div>
+        <div class="ex-dur" style="color:${e.color}">${e.duration}초</div>
+      </button>`;
+    });
+  }
+
+  h += `</div>`;
+  app.innerHTML = h;
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
